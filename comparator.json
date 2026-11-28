@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GoldbachResidueCoverings.paper_thm_exact_values",
+    "GoldbachResidueCoverings.theorem1_exact_values",
+    "GoldbachResidueCoverings.proposition1_small_values",
+    "GoldbachResidueCoverings.ZStrict_7_lt_zStar_7",
+    "GoldbachResidueCoverings.ZStrict_3_lt_zStar_3",
+    "GoldbachResidueCoverings.zStar_plateau_identities",
+    "GoldbachResidueCoverings.paper_prop_crt_lift",
+    "GoldbachResidueCoverings.paper_lem_bnb_soundness",
+    "GoldbachResidueCoverings.paired_jacobsthal_upper_bound",
+    "GoldbachResidueCoverings.pairedJacobsthal_three",
+    "GoldbachResidueCoverings.exists_uncovered_odd_prime",
+    "GoldbachResidueCoverings.brute_force_vector_counts",
+    "GoldbachResidueCoverings.worked_example_y3",
+    "GoldbachResidueCoverings.worked_example_y7_goldbach_98",
+    "GoldbachResidueCoverings.worked_example_y41_relaxed_vs_strict",
+    "GoldbachResidueCoverings.headline_crt_lifts_composite"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

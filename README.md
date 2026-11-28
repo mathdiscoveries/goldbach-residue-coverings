@@ -1,0 +1,22 @@
+# Exact Residue Coverings of the Odd Primes for Moduli up to 53
+
+Pure-kernel Lean 4.35 + Mathlib formalization of **all 5 of 5 proved main results** (`168` axiom-audited declarations, `16` compared theorems in `Challenge.lean` / `Solution.lean`, zero `sorry`, zero `native_decide`, standard axioms `propext`, `Classical.choice`, and `Quot.sound` only).
+
+- **Companion preprint, interactive Lean 4 Proof Blueprint, and verification archive:** https://mathdiscoveries.org/results/goldbach-residue-coverings
+- **Author:** Tyler B. Hughes (AI-assisted mathematical research and formalization; unrefereed)
+
+## Summary of Formalized Theorems
+
+1. **Theorem 1 (`paper_thm_exact_values`, `theorem1_exact_values`):** Exact relaxed and strict odd-prime residue-covering maxima $z^*(41) = Z(41) = 317$, $z^*(43) = Z(43) = 409$, $z^*(47) = Z(47) = 491$, and $z^*(53) = Z(53) = 607$ ($65, 79, 93, 110$ odd primes covered; explicit strict witnesses with $1 \le a_q < q$; universal relaxed infeasibility at $331, 419, 499, 613$ proved unconditionally inside Lean's kernel via compact `RefuteCert` Farkas/modulus-splitting trees).
+2. **Proposition 2 (`proposition1_small_values`, `ZStrict_7_lt_zStar_7`, `ZStrict_3_lt_zStar_3`, `zStar_plateau_identities`):** Exact $z^*(y)$ and $Z(y)$ for all $y \in \{3, 5, 7, 11, 13, 17, 19, 29, 37\}$, including the strict separations $Z(3) = 0 < 3 = z^*(3)$ and $Z(7) = 11 < 17 = z^*(7)$.
+3. **Proposition 3 (`paper_prop_crt_lift`):** Monotonicity $Z(y) \le z^*(y)$, equality under strict/nonzero maximizers, unique CRT lifting into $(z + y, z + y + Q(y)]$, compositeness of $n - p$ for all odd primes $p \le z$, and $p(n) > z$ for even $n$ admitting a Goldbach representation.
+4. **Lemma 4 (`paper_lem_bnb_soundness`):** Disjoint-union partition branching, zero-candidate infeasibility, admissible capacity-sum pruning, inductive refutation soundness, and root-level infeasibility ($z^*(y) < T$).
+5. **Proposition 5 (`paired_jacobsthal_upper_bound`, `pairedJacobsthal_three`):** $z^*(p_n) < h_2(n)$ whenever $h_2(n)$ is even and $h_2(n) + 1 < p_{n+1}^2$, plus exact pure-kernel sanity witness $h_2(3) = 18$.
+
+## Verification
+
+```sh
+lake build Challenge Solution
+```
+
+These finite-$y$ covering results do not move asymptotic bounds on Goldbach's conjecture. No human mathematician has yet refereed the proof.

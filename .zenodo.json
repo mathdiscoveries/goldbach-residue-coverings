@@ -1,0 +1,30 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact Residue Coverings of the Odd Primes for Moduli up to 53 (Lean 4 Formalization)",
+  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results (168 audited declarations in GoldbachResidueCoverings.VerifyDraft2, 16 compared theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only). Conjecture 6 (moduli y >= 59 and asymptotic scaling) remains open. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "Goldbach partitions",
+    "residue coverings",
+    "Jacobsthal function",
+    "Chinese remainder theorem"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/goldbach-residue-coverings",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+}

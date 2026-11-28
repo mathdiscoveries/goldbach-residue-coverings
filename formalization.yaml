@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Residue Coverings of the Odd Primes for Moduli up to 53"
+  description: >-
+    Determines exact relaxed and strict odd-prime residue-covering maxima z*(41) = Z(41) = 317,
+    z*(43) = Z(43) = 409, z*(47) = Z(47) = 491, and z*(53) = Z(53) = 607 (65, 79, 93, and 110
+    odd primes covered; infeasibility at 331, 419, 499, and 613 certified inside Lean's kernel by
+    compact Farkas and modulus-splitting trees), together with exact values for all smaller moduli
+    y <= 37 including strict separation Z(7) = 11 < 17 = z*(7). Also proves Chinese Remainder
+    Theorem lifting to even n forcing least Goldbach prime p(n) > z, partitioned branch-and-bound
+    soundness, the paired-Jacobsthal upper bound z*(p_n) < h_2(n), and h_2(3) = 18. Pure-kernel
+    Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results (168 audited
+    declarations, 16 compared theorems, zero sorry, zero native_decide, standard axioms only).
+    Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion paper and verification
+    archive: https://mathdiscoveries.org/results/goldbach-residue-coverings.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11A07", "11Y99", "68V20"]
+
+sources:
+  - title: "Exact Residue Coverings of the Odd Primes for Moduli up to 53"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/goldbach-residue-coverings"
+    type: paper
+    location: "https://mathdiscoveries.org/results/goldbach-residue-coverings"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion Draft 2 preprint. All 5 of 5 proved main results (Theorem 1, Proposition 2,
+      Proposition 3, Lemma 4, and Proposition 5; Conjecture 6 is explicitly open) are formalized
+      unconditionally in pure-kernel Lean 4 (168 audited declarations in
+      GoldbachResidueCoverings.VerifyDraft2, 16 compared theorems). Generated and checked by AI
+      research agents built and directed by Tyler B. Hughes. No human mathematician has yet
+      refereed the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 16 compared theorems in comparator.json and all 168 public declarations in
+    GoldbachResidueCoverings.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with
+    Mathlib, zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
+    Quot.sound]. sorry_count does not count the sorry bodies of the statements in Challenge.lean,
+    which Solution.lean proves. Conjecture 6 (moduli y >= 59 and asymptotic scaling) remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 5 proved main results; blind cross-family statement-fidelity audits graded all 5 main results exact. Conjecture 6 (y >= 59 and asymptotic scaling) remains open."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 5 proved main results passed independent cross-family statement-fidelity audits and
+    axiom verification in GoldbachResidueCoverings/VerifyDraft2.lean (168/168 declarations). No
+    human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "GoldbachResidueCoverings"
+  statements:
+    - source: "paper_thm_exact_values"
+      lean: "GoldbachResidueCoverings.paper_thm_exact_values"
+      module: "Solution"
+      status: proved
+    - source: "theorem1_exact_values"
+      lean: "GoldbachResidueCoverings.theorem1_exact_values"
+      module: "Solution"
+      status: proved
+    - source: "proposition1_small_values"
+      lean: "GoldbachResidueCoverings.proposition1_small_values"
+      module: "Solution"
+      status: proved
+    - source: "ZStrict_7_lt_zStar_7"
+      lean: "GoldbachResidueCoverings.ZStrict_7_lt_zStar_7"
+      module: "Solution"
+      status: proved
+    - source: "ZStrict_3_lt_zStar_3"
+      lean: "GoldbachResidueCoverings.ZStrict_3_lt_zStar_3"
+      module: "Solution"
+      status: proved
+    - source: "zStar_plateau_identities"
+      lean: "GoldbachResidueCoverings.zStar_plateau_identities"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop_crt_lift"
+      lean: "GoldbachResidueCoverings.paper_prop_crt_lift"
+      module: "Solution"
+      status: proved
+    - source: "paper_lem_bnb_soundness"
+      lean: "GoldbachResidueCoverings.paper_lem_bnb_soundness"
+      module: "Solution"
+      status: proved
+    - source: "paired_jacobsthal_upper_bound"
+      lean: "GoldbachResidueCoverings.paired_jacobsthal_upper_bound"
+      module: "Solution"
+      status: proved
+    - source: "pairedJacobsthal_three"
+      lean: "GoldbachResidueCoverings.pairedJacobsthal_three"
+      module: "Solution"
+      status: proved
+    - source: "exists_uncovered_odd_prime"
+      lean: "GoldbachResidueCoverings.exists_uncovered_odd_prime"
+      module: "Solution"
+      status: proved
+    - source: "brute_force_vector_counts"
+      lean: "GoldbachResidueCoverings.brute_force_vector_counts"
+      module: "Solution"
+      status: proved
+    - source: "worked_example_y3"
+      lean: "GoldbachResidueCoverings.worked_example_y3"
+      module: "Solution"
+      status: proved
+    - source: "worked_example_y7_goldbach_98"
+      lean: "GoldbachResidueCoverings.worked_example_y7_goldbach_98"
+      module: "Solution"
+      status: proved
+    - source: "worked_example_y41_relaxed_vs_strict"
+      lean: "GoldbachResidueCoverings.worked_example_y41_relaxed_vs_strict"
+      module: "Solution"
+      status: proved
+    - source: "headline_crt_lifts_composite"
+      lean: "GoldbachResidueCoverings.headline_crt_lifts_composite"
+      module: "Solution"
+      status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib."
