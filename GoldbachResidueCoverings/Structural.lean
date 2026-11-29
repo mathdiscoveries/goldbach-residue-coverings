@@ -1,3 +1,6 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+-/
 module
 
 public import GoldbachResidueCoverings.Defs
@@ -245,7 +248,7 @@ and forbids `t % q_ℓ` for every earlier candidate modulus `ℓ < j`. -/
 def partitionChild {y T : ℕ} (s : SearchState y T) (t : ℕ)
     (j : Fin (candidateModuli s t).length) : SearchState y T :=
   let cands := candidateModuli s t
-  let qj := cands[j]
+  let qj := cands[j]'j.2
   { L := s.L.filter (fun p => p % qj ≠ t % qj)
     D := insert qj s.D
     A := Function.update s.A qj (t % qj)
