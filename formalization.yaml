@@ -12,7 +12,7 @@ project:
     Theorem lifting to even n forcing least Goldbach prime p(n) > z, partitioned branch-and-bound
     soundness, the paired-Jacobsthal upper bound z*(p_n) < h_2(n), and h_2(3) = 18. Pure-kernel
     Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results (168 audited
-    declarations, 16 compared theorems, zero sorry, zero native_decide, standard axioms only).
+    declarations, 18 compared theorems, zero sorry, zero native_decide, standard axioms only).
     Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion paper and verification
     archive: https://mathdiscoveries.org/results/goldbach-residue-coverings.
   authors:
@@ -38,7 +38,7 @@ sources:
       Companion Draft 2 preprint. All 5 of 5 proved main results (Theorem 1, Proposition 2,
       Proposition 3, Lemma 4, and Proposition 5; Conjecture 6 is explicitly open) are formalized
       unconditionally in pure-kernel Lean 4 (168 audited declarations in
-      GoldbachResidueCoverings.VerifyDraft2, 16 compared theorems). Generated and checked by AI
+      GoldbachResidueCoverings.VerifyDraft2, 18 compared theorems). Generated and checked by AI
       research agents built and directed by Tyler B. Hughes. No human mathematician has yet
       refereed the proof.
 
@@ -46,7 +46,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    All 16 compared theorems in comparator.json and all 168 public declarations in
+    All 18 compared theorems in comparator.json and all 168 public declarations in
     GoldbachResidueCoverings.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with
     Mathlib, zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
     Quot.sound]. sorry_count does not count the sorry bodies of the statements in Challenge.lean,
@@ -126,6 +126,14 @@ alignment:
       status: proved
     - source: "exists_uncovered_odd_prime"
       lean: "GoldbachResidueCoverings.exists_uncovered_odd_prime"
+      module: "Solution"
+      status: proved
+    - source: "exists_strictly_uncovered_odd_prime"
+      lean: "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime"
+      module: "Solution"
+      status: proved
+    - source: "exists_pairedCoprimeWindow"
+      lean: "GoldbachResidueCoverings.exists_pairedCoprimeWindow"
       module: "Solution"
       status: proved
     - source: "brute_force_vector_counts"

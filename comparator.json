@@ -13,6 +13,8 @@
     "GoldbachResidueCoverings.paired_jacobsthal_upper_bound",
     "GoldbachResidueCoverings.pairedJacobsthal_three",
     "GoldbachResidueCoverings.exists_uncovered_odd_prime",
+    "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime",
+    "GoldbachResidueCoverings.exists_pairedCoprimeWindow",
     "GoldbachResidueCoverings.brute_force_vector_counts",
     "GoldbachResidueCoverings.worked_example_y3",
     "GoldbachResidueCoverings.worked_example_y7_goldbach_98",
