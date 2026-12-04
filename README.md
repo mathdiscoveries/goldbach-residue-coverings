@@ -20,3 +20,10 @@ lake build Challenge Solution
 ```
 
 These finite-$y$ covering results do not move asymptotic bounds on Goldbach's conjecture. No human mathematician has yet refereed the proof.
+
+## Prior Work and Antecedents
+
+- *"Ziller and Morack, arXiv 1706.00317"* (`arXiv:1706.00317`).
+- *"[OEIS A048670](https://oeis.org/A048670),"* ([OEIS A048670](https://oeis.org/A048670),).
+- *"Hagedorn, Math. Comp. 78 (2009), 1073–1087."* (Hagedorn, Math. Comp. 78 (2009), 1073–1087.).
+- *"Standalone Lean 4 Palomar repository on GitHub"*.

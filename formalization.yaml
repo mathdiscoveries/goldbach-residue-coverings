@@ -41,6 +41,42 @@ sources:
       GoldbachResidueCoverings.VerifyDraft2, 18 compared theorems). Generated and checked by AI
       research agents built and directed by Tyler B. Hughes. No human mathematician has yet
       refereed the proof.
+  - title: "Ziller and Morack, arXiv 1706.00317"
+    authors:
+      - "Cited author"
+    id: "arXiv:1706.00317"
+    type: paper
+    location: "https://arxiv.org/abs/1706.00317"
+    relationship: background
+    author_endorsement: n/a
+    note: "Ziller and Morack, arXiv 1706.00317"
+  - title: "[OEIS A048670](https://oeis.org/A048670),"
+    authors:
+      - "Cited author"
+    id: "[OEIS A048670](https://oeis.org/A048670),"
+    type: paper
+    location: "[OEIS A048670](https://oeis.org/A048670),"
+    relationship: background
+    author_endorsement: n/a
+    note: "[OEIS A048670](https://oeis.org/A048670),"
+  - title: "Hagedorn, Math. Comp. 78 (2009), 1073–1087."
+    authors:
+      - "Cited author"
+    id: "Hagedorn, Math. Comp. 78 (2009), 1073–1087."
+    type: paper
+    location: "Hagedorn, Math. Comp. 78 (2009), 1073–1087."
+    relationship: background
+    author_endorsement: n/a
+    note: "Hagedorn, Math. Comp. 78 (2009), 1073–1087."
+  - title: "Standalone Lean 4 Palomar repository on GitHub"
+    authors:
+      - "Cited author"
+    id: "https://github.com/mathdiscoveries/goldbach-residue-coverings"
+    type: paper
+    location: "https://github.com/mathdiscoveries/goldbach-residue-coverings"
+    relationship: background
+    author_endorsement: n/a
+    note: "Standalone Lean 4 Palomar repository on GitHub"
 
 related_formalizations: []
 
