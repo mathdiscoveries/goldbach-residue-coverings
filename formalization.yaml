@@ -38,45 +38,46 @@ sources:
       Companion Draft 2 preprint. All 5 of 5 proved main results (Theorem 1, Proposition 2,
       Proposition 3, Lemma 4, and Proposition 5; Conjecture 6 is explicitly open) are formalized
       unconditionally in pure-kernel Lean 4 (168 audited declarations in
-      GoldbachResidueCoverings.VerifyDraft2, 18 compared theorems). Generated and checked by AI
-      research agents built and directed by Tyler B. Hughes. No human mathematician has yet
+      GoldbachResidueCoverings.VerifyDraft2, 18 compared theorems). Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet
       refereed the proof.
-  - title: "Ziller and Morack, arXiv 1706.00317"
+  - title: "Divisibility in paired progressions, Goldbach's conjecture, and the infinitude of prime pairs"
     authors:
-      - "Cited author"
-    id: "arXiv:1706.00317"
+      - "Mario Ziller"
+      - "John F. Morack"
+    id: "https://arxiv.org/abs/1706.00317"
     type: paper
     location: "https://arxiv.org/abs/1706.00317"
     relationship: background
     author_endorsement: n/a
-    note: "Ziller and Morack, arXiv 1706.00317"
-  - title: "[OEIS A048670](https://oeis.org/A048670),"
+    note: "Ziller and Morack (2017, arXiv:1706.00317) introduce paired residue coverings and the generalized Jacobsthal function h_2(n) for Goldbach-type paired progressions."
+  - title: "A short note on the computation of the generalised Jacobsthal function for paired progressions"
     authors:
-      - "Cited author"
-    id: "[OEIS A048670](https://oeis.org/A048670),"
+      - "Mario Ziller"
+      - "John F. Morack"
+    id: "https://arxiv.org/abs/1706.03668"
     type: paper
-    location: "[OEIS A048670](https://oeis.org/A048670),"
+    location: "https://arxiv.org/abs/1706.03668"
     relationship: background
     author_endorsement: n/a
-    note: "[OEIS A048670](https://oeis.org/A048670),"
-  - title: "Hagedorn, Math. Comp. 78 (2009), 1073–1087."
+    note: "Ziller and Morack (2017, arXiv:1706.03668; OEIS A288815) compute exact values of the paired Jacobsthal function h_2(n)."
+  - title: "Computation of Jacobsthal's function h(n) for n < 50"
     authors:
-      - "Cited author"
-    id: "Hagedorn, Math. Comp. 78 (2009), 1073–1087."
+      - "Thomas R. Hagedorn"
+    id: "https://doi.org/10.1090/S0025-5718-08-02166-2"
     type: paper
-    location: "Hagedorn, Math. Comp. 78 (2009), 1073–1087."
+    location: "https://doi.org/10.1090/S0025-5718-08-02166-2"
     relationship: background
     author_endorsement: n/a
-    note: "Hagedorn, Math. Comp. 78 (2009), 1073–1087."
-  - title: "Standalone Lean 4 Palomar repository on GitHub"
+    note: "Hagedorn (2009), Math. Comp. 78(266), 1073-1087 (DOI 10.1090/S0025-5718-08-02166-2), computes Jacobsthal's function h(n) for primorials (OEIS A048670; bibliographic metadata and exact values verified via OpenAlex/OEIS, publisher PDF paywalled)."
+  - title: "OEIS A048670: Jacobsthal's function h(n) evaluated at primorials"
     authors:
-      - "Cited author"
-    id: "https://github.com/mathdiscoveries/goldbach-residue-coverings"
-    type: paper
-    location: "https://github.com/mathdiscoveries/goldbach-residue-coverings"
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A048670"
+    type: other
+    location: "https://oeis.org/A048670"
     relationship: background
     author_endorsement: n/a
-    note: "Standalone Lean 4 Palomar repository on GitHub"
+    note: "OEIS A048670 (alongside A288815 and A072753) records Jacobsthal's primorial covering function compared against the odd-prime covering function studied here."
 
 related_formalizations: []
 
@@ -95,15 +96,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 5 proved main results; blind cross-family statement-fidelity audits graded all 5 main results exact. Conjecture 6 (y >= 59 and asymptotic scaling) remains open."

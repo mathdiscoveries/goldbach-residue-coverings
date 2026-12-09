@@ -23,7 +23,7 @@ These finite-$y$ covering results do not move asymptotic bounds on Goldbach's co
 
 ## Prior Work and Antecedents
 
-- *"Ziller and Morack, arXiv 1706.00317"* (`arXiv:1706.00317`).
-- *"[OEIS A048670](https://oeis.org/A048670),"* ([OEIS A048670](https://oeis.org/A048670),).
-- *"Hagedorn, Math. Comp. 78 (2009), 1073–1087."* (Hagedorn, Math. Comp. 78 (2009), 1073–1087.).
-- *"Standalone Lean 4 Palomar repository on GitHub"*.
+- **Mario Ziller, John F. Morack**, *"Divisibility in paired progressions, Goldbach's conjecture, and the infinitude of prime pairs"* ([arXiv:1706.00317](https://arxiv.org/abs/1706.00317)) — Ziller and Morack (2017, arXiv:1706.00317) introduce paired residue coverings and the generalized Jacobsthal function h_2(n) for Goldbach-type paired progressions.
+- **Mario Ziller, John F. Morack**, *"A short note on the computation of the generalised Jacobsthal function for paired progressions"* ([arXiv:1706.03668](https://arxiv.org/abs/1706.03668)) — Ziller and Morack (2017, arXiv:1706.03668; OEIS A288815) compute exact values of the paired Jacobsthal function h_2(n).
+- **Thomas R. Hagedorn**, *"Computation of Jacobsthal's function h(n) for n < 50"* ([doi:10.1090/S0025-5718-08-02166-2](https://doi.org/10.1090/S0025-5718-08-02166-2)) — Hagedorn (2009), Math. Comp. 78(266), 1073-1087 (DOI 10.1090/S0025-5718-08-02166-2), computes Jacobsthal's function h(n) for primorials (OEIS A048670; bibliographic metadata and exact values verified via OpenAlex/OEIS, publisher PDF paywalled).
+- **OEIS Foundation Inc.**, *"OEIS A048670: Jacobsthal's function h(n) evaluated at primorials"* ([OEIS A048670](https://oeis.org/A048670)) — OEIS A048670 (alongside A288815 and A072753) records Jacobsthal's primorial covering function compared against the odd-prime covering function studied here.
