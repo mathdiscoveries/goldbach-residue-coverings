@@ -131,6 +131,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Full text read (author PDF scan). Background covering bounds for the least prime in arithmetic progressions cited in the companion paper."
+  - title: "Additive complements to the primes and large gaps between Romanoff numbers"
+    authors:
+      - "Artyom Radomskii"
+    id: "arXiv:2610.14127"
+    type: paper
+    location: "https://arxiv.org/abs/2610.14127"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Statements read (arXiv v3, abstract and Section 1). Background: for every set B of nonnegative integers, long blocks of integers outside the sums of a prime and an element of B (Theorem 1.1), cited in Section 6 of the companion paper as a neighbouring asymptotic question."
 
 related_formalizations: []
 
