@@ -1,0 +1,1139 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "strict_5_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_7_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_11_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_13_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_17_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_19_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_29_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_37_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_41_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_43_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_47_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict_53_nonzero_and_strict",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rel41_same_reach_as_strict41",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_matches_witness_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_vs_relaxed_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_matches_witness_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_vs_relaxed_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_matches_witness_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_vs_relaxed_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_matches_witness_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_vs_relaxed_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_matches_witness_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_vs_relaxed_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_matches_witness_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_vs_relaxed_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_value_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_value_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_value_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_value_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_value_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bf_strict_value_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "separation_y7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "separation_y3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "crt7_diffs_composite",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "crt7_partner_prime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "crt7_is_record",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "vec41_differ_in_two",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "a31_covers_37",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "a37_unique_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "q41_single_unique",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "profile53_total",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "perturb_41_all_drop",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "perturb_43_all_drop",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "perturb_47_all_drop",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "perturb_53_all_drop",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bnb_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bnb_29",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bnb_37",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bnb_41_infeasible",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bnb_43_infeasible",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bnb_47_infeasible",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bnb_53_infeasible",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "faults_caught",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "faults_baseline",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_29",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_37",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_41",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_43",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_47",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_hyp_53",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ln2y_max_at_53",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zstar_exceeds_h",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box1",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "jac53",
+      "note": "input_param:OEIS A048670 h(Q(53))",
+      "raw": "106"
+    },
+    {
+      "key": "rec53_n",
+      "note": "input_param:OEIS A025018 record n",
+      "raw": "3526958"
+    },
+    {
+      "key": "rec53_p",
+      "note": "input_param:OEIS A025019 record p(n)",
+      "raw": "727"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tab_infeas": "19 & 101 & 103 & --- & 222 & 0 \\\\\n29 & 179 & 181 & --- & 780 & 0 \\\\\n37 & 269 & 271 & --- & 13{,}031 & 0 \\\\\n41 & 317 & 331 & 1{,}310 & 47{,}640 & 0 \\\\\n43 & 409 & 419 & 1{,}705 & 90{,}352 & 0 \\\\\n47 & 491 & 499 & 2{,}172 & 288{,}340 & 0 \\\\\n53 & 607 & 613 & 2{,}717 & 1{,}066{,}513 & 0 \\\\",
+    "tab_summary": "5 & 2 & 5 & 5 & 7 & 0.621 & 0.386 & 3.40 & 6 & 18 & $n = 30$ ($p = 7$) \\\\\n7 & 3 & 17 & 11 & 19 & 1.248 & 0.641 & 5.35 & 10 & 30 & $n = 98$ ($p = 19$) \\\\\n11 & 4 & 29 & 29 & 31 & 1.099 & 0.459 & 7.75 & 14 & 66 & $n = 308$ ($p = 31$) \\\\\n13 & 5 & 41 & 41 & 43 & 1.230 & 0.479 & 10.31 & 22 & 150 & $n = 556$ ($p = 47$) \\\\\n17 & 6 & 61 & 61 & 67 & 1.266 & 0.447 & 13.14 & 26 & 192 & $n = 992$ ($p = 73$) \\\\\n19 & 7 & 101 & 101 & 103 & 1.805 & 0.613 & 16.09 & 34 & 258 & $n = 2{,}642$ ($p = 103$) \\\\\n29 & 9 & 179 & 179 & 181 & 1.833 & 0.544 & 22.59 & 46 & 450 & $n = 43{,}532$ ($p = 211$) \\\\\n37 & 11 & 269 & 269 & 271 & 2.013 & 0.558 & 29.64 & 66 & 708 & $n = 63{,}274$ ($p = 293$) \\\\\n41 & 12 & 317 & 317 & 331 & 2.082 & 0.561 & 33.35 & 74 & 894 & $n = 128{,}168$ ($p = 331$) \\\\\n43 & 13 & 409 & 409 & 419 & 2.529 & 0.672 & 37.11 & 90 & 1{,}044 & $n = 503{,}222$ ($p = 523$) \\\\\n47 & 14 & 491 & 491 & 499 & 2.713 & 0.705 & 40.96 & 100 & 1{,}284 & $n = 503{,}222$ ($p = 523$) \\\\\n53 & 15 & 607 & 607 & 613 & 2.885 & 0.727 & 44.93 & 106 & 1{,}422 & $n = 3{,}526{,}958$ ($p = 727$) \\\\",
+    "tab_witnesses": "3 & 1 & 3 & 1 & 5 & No ($Z=0$) & $(0)$ \\\\\n5 & 2 & 5 & 2 & 7 & Yes & $(2, 3)$ \\\\\n7 & 3 & 17 & 6 & 19 & No ($Z=11$) & $(2, 3, 0)$ \\ [strict max: $(2, 2, 3) \\to 11$] \\\\\n11 & 4 & 29 & 9 & 31 & Yes & $(2, 3, 5, 7)$ \\\\\n13 & 5 & 41 & 12 & 43 & Yes & $(2, 2, 3, 2, 6)$ \\\\\n17 & 6 & 61 & 17 & 67 & Yes & $(2, 3, 5, 4, 5, 7)$ \\\\\n19 & 7 & 101 & 25 & 103 & Yes & $(2, 2, 3, 2, 6, 9, 4)$ \\\\\n29 & 9 & 179 & 40 & 181 & Yes & $(2, 2, 5, 7, 5, 9, 3, 13, 18)$ \\\\\n37 & 11 & 269 & 56 & 271 & Yes & $(2, 3, 4, 9, 1, 3, 2, 15, 7, 19, 16)$ \\\\\n41 & 12 & 317 & 65 & 331 & No ($a_{37}=0$) & $(2, 3, 3, 6, 8, 7, 10, 1, 10, 19, 0, 38)$ \\\\\n41 & 12 & 317 & 65 & 331 & \\textbf{Yes} & $(2, 3, 3, 6, 8, 7, 10, 1, 10, 6, 19, 38)$ \\\\\n43 & 13 & 409 & 79 & 419 & \\textbf{Yes} & $(1, 3, 1, 4, 11, 13, 17, 18, 21, 14, 5, 19, 11)$ \\\\\n47 & 14 & 491 & 93 & 499 & \\textbf{Yes} & $(2, 2, 5, 2, 4, 3, 14, 7, 2, 8, 3, 29, 30, 40)$ \\\\\n53 & 15 & 607 & 110 & 613 & \\textbf{Yes} & $(2, 2, 6, 10, 8, 11, 8, 18, 19, 3, 14, 31, 34, 23, 8)$ \\\\"
+  },
+  "values": {
+    "Q53_sci": {
+      "auxiliary": false,
+      "key": "Q53_sci",
+      "note": "primorial Q(53)",
+      "ratio": null,
+      "raw": "32589158477190044730",
+      "tex": "3.26 \\times 10^{19}",
+      "word": null
+    },
+    "Z7": {
+      "auxiliary": true,
+      "key": "Z7",
+      "note": "strict Z(7)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "a31_str": {
+      "auxiliary": true,
+      "key": "a31_str",
+      "note": "strict a_31",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "a37_covers": {
+      "auxiliary": false,
+      "key": "a37_covers",
+      "note": "odd primes <= 317 covered by a_37 = 19",
+      "ratio": null,
+      "raw": "19, 167, 241",
+      "tex": "19, 167, 241",
+      "word": null
+    },
+    "a37_str": {
+      "auxiliary": true,
+      "key": "a37_str",
+      "note": "strict a_37",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "a41_str": {
+      "auxiliary": false,
+      "key": "a41_str",
+      "note": "strict a_41",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "bf_vectors_11": {
+      "auxiliary": false,
+      "key": "bf_vectors_11",
+      "note": "residue vectors at y = 11",
+      "ratio": null,
+      "raw": "1155",
+      "tex": "1155",
+      "word": "one thousand one hundred fifty-five"
+    },
+    "bf_vectors_13": {
+      "auxiliary": false,
+      "key": "bf_vectors_13",
+      "note": "residue vectors at y = 13",
+      "ratio": null,
+      "raw": "15015",
+      "tex": "15{,}015",
+      "word": "fifteen thousand fifteen"
+    },
+    "bf_vectors_17": {
+      "auxiliary": false,
+      "key": "bf_vectors_17",
+      "note": "residue vectors at y = 17",
+      "ratio": null,
+      "raw": "255255",
+      "tex": "255{,}255",
+      "word": "two hundred fifty-five thousand two hundred fifty-five"
+    },
+    "bf_vectors_3": {
+      "auxiliary": false,
+      "key": "bf_vectors_3",
+      "note": "residue vectors at y = 3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "bf_vectors_5": {
+      "auxiliary": false,
+      "key": "bf_vectors_5",
+      "note": "residue vectors at y = 5",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "bf_vectors_7": {
+      "auxiliary": false,
+      "key": "bf_vectors_7",
+      "note": "residue vectors at y = 7",
+      "ratio": null,
+      "raw": "105",
+      "tex": "105",
+      "word": "one hundred five"
+    },
+    "bnb_nodes_19": {
+      "auxiliary": true,
+      "key": "bnb_nodes_19",
+      "note": "unpartitioned B&B nodes at y = 19, T = p+ (Table 2)",
+      "ratio": null,
+      "raw": "222",
+      "tex": "222",
+      "word": "two hundred twenty-two"
+    },
+    "bnb_nodes_29": {
+      "auxiliary": true,
+      "key": "bnb_nodes_29",
+      "note": "unpartitioned B&B nodes at y = 29, T = p+ (Table 2)",
+      "ratio": null,
+      "raw": "780",
+      "tex": "780",
+      "word": "seven hundred eighty"
+    },
+    "bnb_nodes_37": {
+      "auxiliary": true,
+      "key": "bnb_nodes_37",
+      "note": "unpartitioned B&B nodes at y = 37, T = p+ (Table 2)",
+      "ratio": null,
+      "raw": "13031",
+      "tex": "13{,}031",
+      "word": "thirteen thousand thirty-one"
+    },
+    "bnb_nodes_41": {
+      "auxiliary": false,
+      "key": "bnb_nodes_41",
+      "note": "partitioned nodes at y = 41 (Table 2)",
+      "ratio": null,
+      "raw": "47640",
+      "tex": "47{,}640",
+      "word": "forty-seven thousand six hundred forty"
+    },
+    "bnb_nodes_43": {
+      "auxiliary": true,
+      "key": "bnb_nodes_43",
+      "note": "partitioned nodes at y = 43 (Table 2)",
+      "ratio": null,
+      "raw": "90352",
+      "tex": "90{,}352",
+      "word": "ninety thousand three hundred fifty-two"
+    },
+    "bnb_nodes_47": {
+      "auxiliary": true,
+      "key": "bnb_nodes_47",
+      "note": "partitioned nodes at y = 47 (Table 2)",
+      "ratio": null,
+      "raw": "288340",
+      "tex": "288{,}340",
+      "word": "two hundred eighty-eight thousand three hundred forty"
+    },
+    "bnb_nodes_53": {
+      "auxiliary": false,
+      "key": "bnb_nodes_53",
+      "note": "partitioned nodes at y = 53 (Table 2)",
+      "ratio": null,
+      "raw": "1066513",
+      "tex": "1{,}066{,}513",
+      "word": null
+    },
+    "bnb_tasks_41": {
+      "auxiliary": true,
+      "key": "bnb_tasks_41",
+      "note": "depth-3 tasks at y = 41 (Table 2)",
+      "ratio": null,
+      "raw": "1310",
+      "tex": "1310",
+      "word": "one thousand three hundred ten"
+    },
+    "bnb_tasks_43": {
+      "auxiliary": true,
+      "key": "bnb_tasks_43",
+      "note": "depth-3 tasks at y = 43 (Table 2)",
+      "ratio": null,
+      "raw": "1705",
+      "tex": "1705",
+      "word": "one thousand seven hundred five"
+    },
+    "bnb_tasks_47": {
+      "auxiliary": true,
+      "key": "bnb_tasks_47",
+      "note": "depth-3 tasks at y = 47 (Table 2)",
+      "ratio": null,
+      "raw": "2172",
+      "tex": "2172",
+      "word": "two thousand one hundred seventy-two"
+    },
+    "bnb_tasks_53": {
+      "auxiliary": true,
+      "key": "bnb_tasks_53",
+      "note": "depth-3 tasks at y = 53 (Table 2)",
+      "ratio": null,
+      "raw": "2717",
+      "tex": "2717",
+      "word": "two thousand seven hundred seventeen"
+    },
+    "bnb_unfinished_41": {
+      "auxiliary": true,
+      "key": "bnb_unfinished_41",
+      "note": "unfinished tasks at y = 41",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bnb_unfinished_43": {
+      "auxiliary": true,
+      "key": "bnb_unfinished_43",
+      "note": "unfinished tasks at y = 43",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bnb_unfinished_47": {
+      "auxiliary": true,
+      "key": "bnb_unfinished_47",
+      "note": "unfinished tasks at y = 47",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "bnb_unfinished_53": {
+      "auxiliary": true,
+      "key": "bnb_unfinished_53",
+      "note": "unfinished tasks at y = 53",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "box1_nps": {
+      "auxiliary": false,
+      "key": "box1_nps",
+      "note": "odd primes 3..331 in Box 1",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "cov7": {
+      "auxiliary": false,
+      "key": "cov7",
+      "note": "odd primes covered by (2,3,0) at y=7",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "cov7_str": {
+      "auxiliary": false,
+      "key": "cov7_str",
+      "note": "odd primes strictly covered at y=7",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "crt3": {
+      "auxiliary": false,
+      "key": "crt3",
+      "note": "CRT lift of (0) at y = 3",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "crt7": {
+      "auxiliary": false,
+      "key": "crt7",
+      "note": "CRT lift of (2,3,0) at y = 7",
+      "ratio": null,
+      "raw": "98",
+      "tex": "98",
+      "word": "ninety-eight"
+    },
+    "crt7_diffs": {
+      "auxiliary": false,
+      "key": "crt7_diffs",
+      "note": "n - p for odd primes p <= 17 at n = 98 (all composite)",
+      "ratio": null,
+      "raw": "95, 93, 91, 87, 85, 81",
+      "tex": "95, 93, 91, 87, 85, 81",
+      "word": null
+    },
+    "crt7_partner": {
+      "auxiliary": false,
+      "key": "crt7_partner",
+      "note": "98 - 19, a prime",
+      "ratio": null,
+      "raw": "79",
+      "tex": "79",
+      "word": "seventy-nine"
+    },
+    "crt7_threshold": {
+      "auxiliary": false,
+      "key": "crt7_threshold",
+      "note": "z + y at y = 7",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "faults_drop": {
+      "auxiliary": false,
+      "key": "faults_drop",
+      "note": "drop_last_branch fault caught",
+      "ratio": "8/8",
+      "raw": "8/8",
+      "tex": "8/8",
+      "word": null
+    },
+    "faults_prune": {
+      "auxiliary": false,
+      "key": "faults_prune",
+      "note": "bad_prune fault caught",
+      "ratio": "8/8",
+      "raw": "8/8",
+      "tex": "8/8",
+      "word": null
+    },
+    "frontier_depth": {
+      "auxiliary": false,
+      "key": "frontier_depth",
+      "note": "frontier split depth",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "h2_ratio_max": {
+      "auxiliary": false,
+      "key": "h2_ratio_max",
+      "note": "max h_2/z* over 13 <= y <= 53",
+      "ratio": null,
+      "raw": "3.7",
+      "tex": "3.7",
+      "word": null
+    },
+    "h2_ratio_min": {
+      "auxiliary": false,
+      "key": "h2_ratio_min",
+      "note": "min h_2/z* over 13 <= y <= 53",
+      "ratio": null,
+      "raw": "2.3",
+      "tex": "2.3",
+      "word": null
+    },
+    "jac53": {
+      "auxiliary": false,
+      "key": "jac53",
+      "note": "input_param:OEIS A048670 h(Q(53))",
+      "ratio": null,
+      "raw": "106",
+      "tex": "106",
+      "word": "one hundred six"
+    },
+    "k41": {
+      "auxiliary": false,
+      "key": "k41",
+      "note": "odd prime moduli q <= 41",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "load41_3": {
+      "auxiliary": false,
+      "key": "load41_3",
+      "note": "primes covered by q=3",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "load41_5": {
+      "auxiliary": false,
+      "key": "load41_5",
+      "note": "primes covered by q=5",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "load41_7": {
+      "auxiliary": false,
+      "key": "load41_7",
+      "note": "primes covered by q=7",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "load41_top": {
+      "auxiliary": true,
+      "key": "load41_top",
+      "note": "primes covered by q = 41",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "load53_3": {
+      "auxiliary": true,
+      "key": "load53_3",
+      "note": "primes covered by q=3",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "load53_5": {
+      "auxiliary": true,
+      "key": "load53_5",
+      "note": "primes covered by q=5",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "load53_53": {
+      "auxiliary": false,
+      "key": "load53_53",
+      "note": "primes covered by q=53",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "multi41": {
+      "auxiliary": false,
+      "key": "multi41",
+      "note": "multiply covered primes, y = 41 strict",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "multi53": {
+      "auxiliary": true,
+      "key": "multi53",
+      "note": "multiply covered primes, y = 53",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "n_crt_lifts": {
+      "auxiliary": true,
+      "key": "n_crt_lifts",
+      "note": "CRT lifts verified (one per witness)",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "n_sep_moduli": {
+      "auxiliary": true,
+      "key": "n_sep_moduli",
+      "note": "moduli with Z(y) < z*(y) among tabulated y",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "n_summary_rows": {
+      "auxiliary": false,
+      "key": "n_summary_rows",
+      "note": "rows of Table 3",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "n_vec41_diff": {
+      "auxiliary": true,
+      "key": "n_vec41_diff",
+      "note": "coordinates changed between relaxed and strict y=41",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "n_witnesses": {
+      "auxiliary": false,
+      "key": "n_witnesses",
+      "note": "explicit witness vectors checked",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "perturb_41": {
+      "auxiliary": false,
+      "key": "perturb_41",
+      "note": "+1 perturbations dropping reach at y = 41",
+      "ratio": "12/12",
+      "raw": "12/12",
+      "tex": "12/12",
+      "word": null
+    },
+    "perturb_43": {
+      "auxiliary": false,
+      "key": "perturb_43",
+      "note": "+1 perturbations dropping reach at y = 43",
+      "ratio": "13/13",
+      "raw": "13/13",
+      "tex": "13/13",
+      "word": null
+    },
+    "perturb_47": {
+      "auxiliary": false,
+      "key": "perturb_47",
+      "note": "+1 perturbations dropping reach at y = 47",
+      "ratio": "14/14",
+      "raw": "14/14",
+      "tex": "14/14",
+      "word": null
+    },
+    "perturb_53": {
+      "auxiliary": false,
+      "key": "perturb_53",
+      "note": "+1 perturbations dropping reach at y = 53",
+      "ratio": "15/15",
+      "raw": "15/15",
+      "tex": "15/15",
+      "word": null
+    },
+    "q41_prime": {
+      "auxiliary": false,
+      "key": "q41_prime",
+      "note": "the single prime covered by q = 41",
+      "ratio": null,
+      "raw": "79",
+      "tex": "79",
+      "word": "seventy-nine"
+    },
+    "ratio_ln2y_max": {
+      "auxiliary": false,
+      "key": "ratio_ln2y_max",
+      "note": "max z*/(y ln^2 y)",
+      "ratio": null,
+      "raw": "0.727",
+      "tex": "0.727",
+      "word": null
+    },
+    "ratio_ln2y_min": {
+      "auxiliary": false,
+      "key": "ratio_ln2y_min",
+      "note": "min z*/(y ln^2 y)",
+      "ratio": null,
+      "raw": "0.386",
+      "tex": "0.386",
+      "word": null
+    },
+    "ratio_lny_first": {
+      "auxiliary": false,
+      "key": "ratio_lny_first",
+      "note": "z*/(y ln y) at y = 5",
+      "ratio": null,
+      "raw": "0.621",
+      "tex": "0.621",
+      "word": null
+    },
+    "ratio_lny_last": {
+      "auxiliary": false,
+      "key": "ratio_lny_last",
+      "note": "z*/(y ln y) at y = 53",
+      "ratio": null,
+      "raw": "2.885",
+      "tex": "2.885",
+      "word": null
+    },
+    "rec53_n": {
+      "auxiliary": false,
+      "key": "rec53_n",
+      "note": "input_param:OEIS A025018 record n",
+      "ratio": null,
+      "raw": "3526958",
+      "tex": "3{,}526{,}958",
+      "word": null
+    },
+    "rec53_p": {
+      "auxiliary": false,
+      "key": "rec53_p",
+      "note": "input_param:OEIS A025019 record p(n)",
+      "ratio": null,
+      "raw": "727",
+      "tex": "727",
+      "word": "seven hundred twenty-seven"
+    },
+    "rel41_strict_miss": {
+      "auxiliary": true,
+      "key": "rel41_strict_miss",
+      "note": "least strictly uncovered prime of the relaxed y=41 vector",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "rel41_strict_reach": {
+      "auxiliary": false,
+      "key": "rel41_strict_reach",
+      "note": "strict reach of the relaxed y=41 vector",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "theta53": {
+      "auxiliary": false,
+      "key": "theta53",
+      "note": "ln Q(53)",
+      "ratio": null,
+      "raw": "44.93",
+      "tex": "44.93",
+      "word": null
+    },
+    "uniq41": {
+      "auxiliary": false,
+      "key": "uniq41",
+      "note": "uniquely covered primes, y = 41 strict",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "uniq41_3": {
+      "auxiliary": false,
+      "key": "uniq41_3",
+      "note": "unique covers by q=3",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "uniq41_5": {
+      "auxiliary": false,
+      "key": "uniq41_5",
+      "note": "unique covers by q=5",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "uniq41_7": {
+      "auxiliary": false,
+      "key": "uniq41_7",
+      "note": "unique covers by q=7",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "uniq53": {
+      "auxiliary": false,
+      "key": "uniq53",
+      "note": "uniquely covered primes, y = 53",
+      "ratio": null,
+      "raw": "68",
+      "tex": "68",
+      "word": "sixty-eight"
+    },
+    "uniq53_3": {
+      "auxiliary": true,
+      "key": "uniq53_3",
+      "note": "unique covers by q=3",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "uniq53_5": {
+      "auxiliary": true,
+      "key": "uniq53_5",
+      "note": "unique covers by q=5",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "uniq53_53": {
+      "auxiliary": true,
+      "key": "uniq53_53",
+      "note": "unique covers by q=53",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "vec41_new_pair": {
+      "auxiliary": false,
+      "key": "vec41_new_pair",
+      "note": "(a_31, a_37) in the strict vector",
+      "ratio": null,
+      "raw": "(6, 19)",
+      "tex": "(6, 19)",
+      "word": null
+    },
+    "vec41_old_pair": {
+      "auxiliary": false,
+      "key": "vec41_old_pair",
+      "note": "(a_31, a_37) in the relaxed vector",
+      "ratio": null,
+      "raw": "(19, 0)",
+      "tex": "(19, 0)",
+      "word": null
+    },
+    "vec41_rel": {
+      "auxiliary": false,
+      "key": "vec41_rel",
+      "note": "relaxed y=41 vector",
+      "ratio": null,
+      "raw": "(2, 3, 3, 6, 8, 7, 10, 1, 10, 19, 0, 38)",
+      "tex": "(2, 3, 3, 6, 8, 7, 10, 1, 10, 19, 0, 38)",
+      "word": null
+    },
+    "vec41_str": {
+      "auxiliary": false,
+      "key": "vec41_str",
+      "note": "strict y=41 vector",
+      "ratio": null,
+      "raw": "(2, 3, 3, 6, 8, 7, 10, 1, 10, 6, 19, 38)",
+      "tex": "(2, 3, 3, 6, 8, 7, 10, 1, 10, 6, 19, 38)",
+      "word": null
+    },
+    "vec7_rel": {
+      "auxiliary": false,
+      "key": "vec7_rel",
+      "note": "relaxed maximizer at y = 7",
+      "ratio": null,
+      "raw": "(2, 3, 0)",
+      "tex": "(2, 3, 0)",
+      "word": null
+    },
+    "vec7_str": {
+      "auxiliary": false,
+      "key": "vec7_str",
+      "note": "strict maximizer at y = 7",
+      "ratio": null,
+      "raw": "(2, 2, 3)",
+      "tex": "(2, 2, 3)",
+      "word": null
+    },
+    "vectors7": {
+      "auxiliary": false,
+      "key": "vectors7",
+      "note": "3 * 5 * 7 residue vectors at y = 7",
+      "ratio": null,
+      "raw": "105",
+      "tex": "105",
+      "word": "one hundred five"
+    }
+  }
+}
