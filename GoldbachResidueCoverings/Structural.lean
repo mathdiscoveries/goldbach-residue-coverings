@@ -8,7 +8,11 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Int.GCD
 public import Mathlib.Data.Finset.Sort
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.WLOG
 
 /-!
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
@@ -171,7 +175,7 @@ theorem crt_lift_leastGoldbachPrime_gt {y z n : ℕ} {a : ℕ → ℕ}
     exact (crt_lift_composite hcov hn_gt hmod p hp_mem).2 hspec.2.1
 
 /-- **Proposition 3 (`prop:crt-lift`, bundled statement)**:
-(1) `Z(y) ≤ z*(y)` with equality whenever some maximizing relaxed covering strictly covers up to `z*(y)` (in particular whenever `a q % q ≠ 0` for all `q ∈ 𝒫_y`);
+(1) `Z(y) ≤ z*(y)` with equality whenever some maximizing relaxed covering strictly covers up to `z*(y)` (the case of nonzero residues is the separate theorem `ZStrict_eq_zStar_of_nonzero_maximizer`);
 (2) any covering reaching `z` lifts to a unique even `n ∈ (z + y, z + y + Q(y)]` with `n - p` composite for all odd primes `p ≤ z` and `z < leastGoldbachPrime n hgb` whenever `y ≥ 3` and `n` admits a Goldbach representation. -/
 theorem proposition2_crt_lift (y z : ℕ) (a : ℕ → ℕ) :
     ZStrict y ≤ zStar y ∧
@@ -526,7 +530,7 @@ def IsPairedCoprimeWindow (n m : ℕ) : Prop :=
       Int.gcd (a + i) (primorial (nthPrime n)) = 1 ∧
       Int.gcd (b + i) (primorial (nthPrime n)) = 1
 
-/-- Unconditional existence of a paired coprime window of length `m = Q(p_n)`. -/
+/-- Unconditional existence of a paired coprime window (the proof uses the length `m = Q(p_n)`). -/
 theorem exists_pairedCoprimeWindow (n : ℕ) : ∃ m, IsPairedCoprimeWindow n m := by
   let Q := primorial (nthPrime n)
   have hQpos : 0 < Q := primorial_pos _

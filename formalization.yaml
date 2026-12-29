@@ -9,9 +9,9 @@ project:
     odd primes covered; infeasibility at 331, 419, 499, and 613 kernel-certified by Farkas and
     modulus-splitting trees), together with exact values for the smaller cutoffs
     y in {3, 5, 7, 11, 13, 17, 19, 29, 37} (excluding 23 and 31), including strict separation
-    Z(7) = 11 < 17 = z*(7). Also proves that for y >= 3 the even Chinese Remainder Theorem lift n
-    of a covering through z has least Goldbach prime p(n) > z whenever n admits a Goldbach
-    representation, partitioned branch-and-bound soundness, the conditional paired-Jacobsthal bound
+    Z(7) = 11 < 17 = z*(7). Also proves that for y >= 3 every even Chinese Remainder Theorem lift
+    n > z+y of a relaxed covering through z has least Goldbach prime p(n) > z whenever p(n)
+    exists, partitioned branch-and-bound soundness, the conditional paired-Jacobsthal bound
     z*(p_n) < h_2(n) for n >= 3 whenever h_2(n) is even and h_2(n) + 1 < p_{n+1}^2, and
     h_2(3) = 18. Pure-kernel Lean 4.35 + Mathlib formalization of all 5 proved main results (168
     audited declarations, 18 compared theorems, zero sorry, zero native_decide, standard axioms
@@ -105,9 +105,9 @@ sources:
     note: "Partial full text read (pp. 201-213 and 236-237 via author PDF scan). Background reference on large prime gaps cited in the companion paper."
   - title: "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4 * 10^18"
     authors:
-      - "T. Oliveira e Silva"
-      - "S. Herzog"
-      - "S. Pardi"
+      - "Tomás Oliveira e Silva"
+      - "Siegfried Herzog"
+      - "Silvio Pardi"
     id: "https://doi.org/10.1090/S0025-5718-2013-02787-1"
     type: paper
     location: "Mathematics of Computation 83 (2014), no. 288, 2033-2060"
@@ -131,7 +131,7 @@ sources:
     location: "https://arxiv.org/abs/2610.14127"
     relationship: background
     author_endorsement: not-contacted
-    note: "Statements read (arXiv v3, abstract and Section 1). Background: for every set B of nonnegative integers, long blocks of integers outside the sums of a prime and an element of B (Theorem 1.1), cited in Section 6 of the companion paper as a neighbouring asymptotic question."
+    note: "Statements read (arXiv v3, abstract and Section 1). Background: for every set B of nonnegative integers and sufficiently large X, a block of floor(c log X log log X / (B(X) + 1)) consecutive integers in [X/2, X] outside the sums of a prime and an element of B whenever this length is positive (Theorem 1.1, with c > 0 absolute and B(X) = |B ∩ [0, X]|), cited in Section 6 of the companion paper as a neighbouring asymptotic question."
   - title: "A short note on the computation of the generalised Jacobsthal function for paired progressions"
     authors:
       - "Mario Ziller"
@@ -139,9 +139,9 @@ sources:
     id: "https://arxiv.org/abs/1706.03668"
     type: paper
     location: "Preprint (2017), arXiv:1706.03668"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Full text read (arXiv v1 PDF, 3 pp.). Background computation of the generalized Jacobsthal function for paired progressions cited in the companion paper."
+    note: "Full text read (arXiv v1 PDF, 3 pp.). C13 (pairedJacobsthal_three) independently proves the paired Jacobsthal value h₂(3) = 18 reported in Table 1 of this note."
 
 related_formalizations: []
 

@@ -14,7 +14,8 @@ public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Nat.Prime.Nth
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
-import Mathlib.Tactic
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Int.GCD
 
 /-!
 # Exact Residue Coverings of the Odd Primes for Moduli up to 53 — Palomar Challenge Specification

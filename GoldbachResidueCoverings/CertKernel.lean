@@ -516,7 +516,7 @@ decreasing_by
   · exact hlt_sub
   · exact hlt_rest
 
-/-! ## 5. Pure-Kernel Witness Verification & Trial-Division Odd Primes -/
+/-! ## 5. Pure-Kernel Witness Verification -/
 
 /-- Whether residue pairs `qa = [(q, a_q), ...]` cover target `p`. -/
 def witnessCovers (strict : Bool) (p : Nat) : List (Nat × Nat) → Bool

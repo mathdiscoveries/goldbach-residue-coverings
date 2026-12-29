@@ -12,7 +12,10 @@ public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Nat.Prime.Nth
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Tauto
 import GoldbachResidueCoverings.Cert53
 
 /-!

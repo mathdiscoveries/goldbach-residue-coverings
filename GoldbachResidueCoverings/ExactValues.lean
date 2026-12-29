@@ -12,7 +12,9 @@ public import GoldbachResidueCoverings.Cert53
 public import GoldbachResidueCoverings.Defs
 public import GoldbachResidueCoverings.Structural
 
-import Mathlib.Tactic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
@@ -294,7 +296,7 @@ theorem not_strictCovers_of_witnessCovers_false {y p : ℕ} {qa : List (ℕ × �
   rw [hmiss] at htrue
   exact Bool.false_ne_true htrue
 
-/-! ## 3. All 15 Explicit Covering Witnesses (Table 1 & `recompute.py`) -/
+/-! ## 3. All 15 Explicit Covering Witnesses (Table 1 and the `WITNESSES` input in `compute.py`) -/
 
 def wit3Rel : List (ℕ × ℕ) := [(3, 0)]
 def wit5Str : List (ℕ × ℕ) := [(3, 2), (5, 3)]
@@ -801,7 +803,7 @@ theorem headline_crt_lifts_composite :
       (Q := 32589158477190044730) (qa := wit53Str) (by omega) (by omega)
       (by decide +kernel) (by decide +kernel) (by decide +kernel)).2.2.2.2⟩
 
-/-- All 15 explicit CRT lifts from `recompute.out` pass the exact range and congruence check. -/
+/-- All 15 explicit CRT lifts (also computed by `compute.py` in `witness_rows`) pass the exact range and congruence check. -/
 theorem all_15_crt_lifts_verified :
     checkCrtLift 3 3 12 6 wit3Rel = true ∧
     checkCrtLift 5 5 38 30 wit5Str = true ∧

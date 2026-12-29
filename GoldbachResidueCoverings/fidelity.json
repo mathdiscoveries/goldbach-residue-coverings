@@ -1,277 +1,321 @@
 {
   "schema_version": 2,
-  "target": "GoldbachResidueCoverings",
-  "sources_sha256": "b927e0d5c1fc72e4dda2349a55010901baa438ed67531e29ad8722e112ed49fd",
+  "discipline": "pure-math",
+  "sources_sha256": "63357118fab52c24b08153027904fd36a9b2b603fe811810a0eebed3aa176beb",
+  "scope": {
+    "axiom_reports": 168,
+    "compared_theorems": 18,
+    "supporting": 150,
+    "note": "GoldbachResidueCoverings/Verify.lean runs #print axioms on 168 declarations: the 18 library theorems that prove the statements compared in Challenge.lean and 150 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "claims": [
     {
       "claim_id": "C1",
       "informal_statement": "For every modulus bound `y : Nat` and every residue assignment `a : Nat -> Nat`, there exists an odd prime `p >= 3` not relaxed-covered by `(y, a)`.",
       "lean_theorem": "GoldbachResidueCoverings.exists_uncovered_odd_prime",
       "lean_statement_sha256": "24715e5a376f31b870bfb9fa218e7b6274def8ab14e2123086082448dd09c343",
-      "nonvacuous_witness": "GoldbachResidueCoverings.exists_uncovered_odd_prime_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Both y and the total assignment are arbitrary. The prime witness is at least 3 and misses every selected congruence, including the self modulus when present. Defs.lean constructs a coprime progression by CRT and applies Nat.forall_exists_prime_gt_and_modEq inside the proof."
     },
     {
       "claim_id": "C2",
       "informal_statement": "For every modulus bound `y : Nat` and every residue assignment `a : Nat -> Nat`, there exists an odd prime `p >= 3` not strictly covered by `(y, a)`.",
       "lean_theorem": "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime",
       "lean_statement_sha256": "077ae6528333dc18cd3604f41a48b6ec1127cc8c4b2f8afb112f40baf2d2ef75",
-      "nonvacuous_witness": "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The same unrestricted quantifiers precede a prime at least 3 outside StrictCovers, which excludes q = p. A relaxed miss remains a strict miss by StrictCovers.toRelaxed."
     },
     {
       "claim_id": "C3",
       "informal_statement": "For every `n : Nat`, there exists a positive integer `m` satisfying `IsPairedCoprimeWindow n m`.",
       "lean_theorem": "GoldbachResidueCoverings.exists_pairedCoprimeWindow",
       "lean_statement_sha256": "e2e2c8c0c1db9b52db06583a471739df5978e2b35d5b22eda017c9c8b1ac186a",
-      "nonvacuous_witness": "GoldbachResidueCoverings.exists_pairedCoprimeWindow_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "IsPairedCoprimeWindow includes 1 ≤ m. For each n, even at index zero, Structural.lean takes m = primorial (nthPrime n) before quantifying over signed starts of equal parity. One shift in [1,m] must work for both gcds."
     },
     {
       "claim_id": "C4",
       "informal_statement": "For `y in {41, 43, 47, 53}`: `zStar y = ZStrict y` equals `317, 409, 491, 607` respectively; `oddPrimeCount` at those reaches equals `65, 79, 93, 110`; the explicit strict witness lists `wit41Str, wit43Str, wit47Str, wit53Str` satisfy `1 <= a_q < q`, strictly cover all odd primes up to `317, 409, 491, 607`, and have least strictly uncovered odd primes `331, 419, 499, 613`; and no residue assignment `a : Nat -> Nat` relaxed-covers all odd primes up to `331, 419, 499, 613` respectively.",
       "lean_theorem": "GoldbachResidueCoverings.paper_thm_exact_values",
       "lean_statement_sha256": "c486c50e11cdd8726b74c4b3d2096ddd89dc308cdcbf06a5fe83efb12446e5e5",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The conjunction pairs each cutoff with both maxima, the inclusive count, entrywise nonzero bounds, strict prefix coverage, the first strict miss and universal relaxed failure through that miss. The proof supplies the full ordered prime keys to strictCoversUpTo_of_checkWitness. They are distinct, so evalVec reads every intended residue. The exclusions range over all total assignments."
     },
     {
       "claim_id": "C5",
       "informal_statement": "`zStar 41 = 317`, `ZStrict 41 = 317`, `zStar 43 = 409`, `ZStrict 43 = 409`, `zStar 47 = 491`, `ZStrict 47 = 491`, `zStar 53 = 607`, and `ZStrict 53 = 607`.",
       "lean_theorem": "GoldbachResidueCoverings.theorem1_exact_values",
       "lean_statement_sha256": "20ba1273b87cd3be295bdb73e3eb3b6ab331fb19782d81dc630fc1d8a6961dce",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The eight equalities assemble exact_41, exact_43, exact_47 and exact_53. Each combines a strict lower witness with relaxed infeasibility through the next prime, giving the stated common optimum. This is the numerical part of C4."
     },
     {
       "claim_id": "C6",
       "informal_statement": "Exact values of `zStar y` and `ZStrict y` for `y in {3, 5, 7, 11, 13, 17, 19, 29, 37}`: `(3, 0)`, `(5, 5)`, `(17, 11)`, `(29, 29)`, `(41, 41)`, `(61, 61)`, `(101, 101)`, `(179, 179)`, and `(269, 269)`.",
       "lean_theorem": "GoldbachResidueCoverings.proposition1_small_values",
       "lean_statement_sha256": "05fe038d0d4f7412280f1d731748cdf5cdd8dc02d698ca58e7036fdad1d63bf8",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The ordered relaxed and strict pairs match all nine listed cutoffs. At 3 the only modulus cannot strictly cover itself, so the first strict miss gives reach zero. At 7 separate strict and relaxed refutations give the different optima. No intervening cutoff is asserted."
     },
     {
       "claim_id": "C7",
       "informal_statement": "Strict separation `ZStrict 7 < zStar 7`.",
       "lean_theorem": "GoldbachResidueCoverings.ZStrict_7_lt_zStar_7",
       "lean_statement_sha256": "ddfbf2182d739d3d62a0e9b5ca0587555e9bbe168ac06932f0a16e8dcd04c802",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Rewriting the independent maxima at 7 with ZStrict_7 and zStar_7 gives 11 < 17 in the claimed direction."
     },
     {
       "claim_id": "C8",
       "informal_statement": "Strict separation `ZStrict 3 < zStar 3`.",
       "lean_theorem": "GoldbachResidueCoverings.ZStrict_3_lt_zStar_3",
       "lean_statement_sha256": "ac9b409210aa3fa30bbe069ba91406a513c4c3c7e7df466379aebf439a3e0818",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ZStrict_3 and zStar_3 yield 0 < 3. The empty set of odd primes below the first strict miss has natural supremum zero."
     },
     {
       "claim_id": "C9",
       "informal_statement": "Plateau identities `zStar 20 = zStar 19`, `zStar 30 = zStar 29`, and `zStar 40 = zStar 37`.",
       "lean_theorem": "GoldbachResidueCoverings.zStar_plateau_identities",
       "lean_statement_sha256": "6e40383ed6034e5f684625e0a2f7f26fa5cd1a98897b92ef7ab9c58ccb68b6ed",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Each pair of cutoffs has the same set of available odd primes. The proof applies zStar_eq_of_oddPrimesUpTo_eq for 20 and 19, 30 and 29, and 40 and 37, precisely the three relaxed equalities."
     },
     {
       "claim_id": "C10",
       "informal_statement": "For all `y, z : Nat` and `a : Nat -> Nat`: `ZStrict y <= zStar y`; if `StrictCoversUpTo y a (zStar y)` then `ZStrict y = zStar y`; if `RelaxedCoversUpTo y a (zStar y)` and `a q % q != 0` for every `q in oddPrimesUpTo y` then `ZStrict y = zStar y`; there exists a unique `n` with `z + y < n <= z + y + primorial y`, `n = 0 (mod 2)`, and `n = a q (mod q)` for all `q in oddPrimesUpTo y`; and if `RelaxedCoversUpTo y a z`, then every such even `n > z + y` satisfying those congruences has `IsComposite (n - p)` for all `p in oddPrimesUpTo z` and (for `3 <= y`) satisfies `z < leastGoldbachPrime n hgb` for every Goldbach representation `hgb`.",
       "lean_theorem": "GoldbachResidueCoverings.paper_prop_crt_lift",
       "lean_statement_sha256": "4b919a09aa5d31e9398f3ec9354085b99a6709017b740d997150d91a24f826cc",
-      "nonvacuous_witness": "GoldbachResidueCoverings.paper_prop_crt_lift_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The wrapper includes both equality criteria at the relaxed optimum and ZStrict ≤ zStar. The unique even solution in the left-open, right-closed interval needs no coverage. Given coverage, compositeness holds for every congruent even n above z + y without an upper cutoff. Only the least-prime clause adds y ≥ 3 and a proof of a representation."
     },
     {
       "claim_id": "C11",
       "informal_statement": "For any `SearchState y T` and `t in s.L`, branching into `partitionChild s t j` partitions `StateCompatible s a` disjointly across children (with no compatible `a` when `candidateModuli s t` is empty); `capacitySum s < s.L.card` precludes any compatible `a`; any `BnBRefutation y T s` precludes any compatible `a`; and for any odd prime `T >= 3`, `BnBRefutation y T (rootState y T)` implies `not (RelaxedCoversUpTo y a T)` for all `a` and `zStar y < T`.",
       "lean_theorem": "GoldbachResidueCoverings.paper_lem_bnb_soundness",
       "lean_statement_sha256": "83828de1d18437d9108e867699d7a0bf0ba7acbb404a3e22e2cb377637473708",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The partition equivalence, pairwise disjointness and empty-list implication apply to any t in L. The strict capacity test and induction on BnBRefutation each exclude compatibility. Branch nodes use the minimum remaining target. With T prime and at least 3, root soundness gives universal relaxed failure and zStar y < T."
     },
     {
       "claim_id": "C12",
       "informal_statement": "For every `n >= 3`, if `pairedJacobsthal n` is even and `pairedJacobsthal n + 1 < (nthPrime (n + 1))^2`, then `zStar (nthPrime n) < pairedJacobsthal n`.",
       "lean_theorem": "GoldbachResidueCoverings.paired_jacobsthal_upper_bound",
       "lean_statement_sha256": "725bbc53d241a23002da95b032168d0eb6ccb3dab95a07c3fceb05a3dfb82799",
-      "nonvacuous_witness": "GoldbachResidueCoverings.paired_jacobsthal_upper_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "justification": "All three premises occur together, with n ≥ 3, even pairedJacobsthal n and its successor strictly below the square of the next prime. The result strictly bounds the relaxed maximum at the current prime. Sanity.lean witnesses the premises at n = 3 using 18 and 19 < 7².",
+      "nonvacuous_witness": "GoldbachResidueCoverings.paired_jacobsthal_upper_bound_nonvacuous"
     },
     {
       "claim_id": "C13",
       "informal_statement": "`pairedJacobsthal 3 = 18`.",
       "lean_theorem": "GoldbachResidueCoverings.pairedJacobsthal_three",
       "lean_statement_sha256": "7703882e2059878681d69351f318c4547956e2f0c707b7b5c309b6ca5f849c21",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Nat.find minimizes the positive common window. At the third prime the modulus is 30. The proof transfers the upper bound from equal-parity residues to arbitrary integers and uses (13,29) to rule out every shift from 1 through 17."
     },
     {
       "claim_id": "C14",
       "informal_statement": "Cardinalities of `residueVectors y` for `y in {3, 5, 7, 11, 13, 17}` equal `3, 15, 105, 1155, 15015, 255255`.",
       "lean_theorem": "GoldbachResidueCoverings.brute_force_vector_counts",
       "lean_statement_sha256": "a62eab0497b1c45907e92847566af9a885fb4fe89440f535de93f99ae19472c1",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "card_residueVectors counts the full dependent product of ranges from zero through q − 1 over odd primes. Evaluating the product at the six specified cutoffs gives exactly the listed cardinalities."
     },
     {
       "claim_id": "C15",
       "informal_statement": "`primorial 3 = 6`, `12 % 2 = 0`, `12 % 3 = 0`, and `IsComposite (12 - 3)`.",
       "lean_theorem": "GoldbachResidueCoverings.worked_example_y3",
       "lean_statement_sha256": "a56a5cb2b2bf3d544785992655ef40317d2bc3a7cc45cf35cb7e67ce7978fe49",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The four conjuncts give twice the odd-prime product at 3, both specified zero remainders and compositeness of 9. The divisor 3 is prime and strictly below 9."
     },
     {
       "claim_id": "C16",
       "informal_statement": "There exists `hgb : HasGoldbachRep 98` with `leastGoldbachPrime 98 hgb = 19`.",
       "lean_theorem": "GoldbachResidueCoverings.worked_example_y7_goldbach_98",
       "lean_statement_sha256": "a8df62933e5b8b3567f4be41da3ad286e58db62ad90596f612ed7b3ea30a7cb3",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The existential supplies a representation of 98 by 19 and 79. The lift from wit7Rel excludes a least summand through 17, including 2, and 18 is composite. The minimum over all eligible primes is therefore 19."
     },
     {
       "claim_id": "C17",
       "informal_statement": "`relaxedReach 41 (evalVec wit41Rel) = 317`, `strictReach 41 (evalVec wit41Rel) = 31`, and `strictReach 41 (evalVec wit41Str) = 317`.",
       "lean_theorem": "GoldbachResidueCoverings.worked_example_y41_relaxed_vs_strict",
       "lean_statement_sha256": "fccb33050e06c508327c81ea8fbf8e735d4166d5d25cff26dd4140dcf44c495c",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The proof checks the relaxed and strict first misses of wit41Rel as 331 and 37 and the strict first miss of wit41Str as 331. Taking the preceding odd primes gives exactly 317, 31 and 317 for the specified lookups."
     },
     {
       "claim_id": "C18",
       "informal_statement": "For the four explicit CRT lifts (`144519147931868`, `6814588972726858`, `566671167283642412`, `20515530269698679522`), `n - p` is composite for every odd prime `p` up to `317, 409, 491, 607` respectively.",
       "lean_theorem": "GoldbachResidueCoverings.headline_crt_lifts_composite",
       "lean_statement_sha256": "b94b60a8d24236afad4a64547133268f9a9eea0e770ede002e3922e9a3f8663e",
-      "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "All four literals and inclusive prime cutoffs match in order. For each difference Lean proves both the lower bound 4 and nonprimality. The proof projects compositeness from crt_lift_composite_of_check using the corresponding strict vector and checked lift data."
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.HasGoldbachRep",
-      "justification": "n - p sits beside the conjunct p <= n in the same existential, so whenever the predicate holds the subtraction is exact and n = p + (n - p) is a true two-prime sum. No truncated value can make the predicate true."
+      "kind": "nat_truncating_sub",
+      "justification": "HasGoldbachRep includes p ≤ n alongside primality of both summands. A larger p would give truncated zero, which also fails primality."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.IsPairedCoprimeWindow",
-      "justification": "False positive: a and b are bound as integers (a b : Z), so b - a is integer subtraction and a + i, b + i are integer sums with i cast from Nat. The definition has no Nat subtraction, so nothing can truncate."
+      "kind": "nat_truncating_sub",
+      "justification": "The static subtraction warning concerns b − a in ℤ. Signed subtraction preserves negative differences, so the parity condition works in either order."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "GoldbachResidueCoverings.StateCompatible",
-      "justification": "a q % q appears only for q in s.D or s.free, both subsets of oddPrimesUpTo y, so q >= 3 and there is never a % 0 junk case. a q % q is exactly the residue class of a q, the only data that covering (p = a q mod q) depends on. If a state stored A q >= q, compatibility could only fail, which errs toward fewer compatible a. Reachable states never store that: rootState has D empty, and partitionChild stores t % q_j < q_j."
+      "kind": "modulo_operator",
+      "justification": "Assigned moduli lie in oddPrimesUpTo y by hD. Free moduli belong to the same prime set by set difference. Both remainder tests have q ≥ 3, and the assigned value A q is compared as written."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "GoldbachResidueCoverings.ZStrict",
-      "justification": "Finset.sup over residueVectors y, which is never empty (each range q with q >= 3 is nonempty, and for y < 3 it is the singleton empty function). The bottom element 0 is also a genuine value: strictReach is 0 exactly when 3 is not strictly covered. So the sup is a true maximum of meaningful values. Since covering depends only on a q mod q, the max over v_q in [0, q) equals the max over all a : Nat -> Nat. ZStrict 3 = 0 is correct and not junk: with y = 3 the only modulus is 3, which cannot strictly cover p = 3."
-    },
-    {
       "kind": "junk_value_api",
-      "declaration": "GoldbachResidueCoverings.bestGain",
-      "justification": "Finset.sup over unbanned residues r < q of the count of L elements congruent to r mod q. If every residue is banned, the sup is empty and gives 0, which is the correct capacity: such a modulus can cover nothing compatible. It is only used in capacitySum over s.free, so q >= 3. The value is an upper bound on what the modulus can contribute, which is the direction prune soundness needs."
+      "justification": "residueVectors_nonempty provides the zero vector for every y, including an empty modulus domain. exists_ZStrict_maximizer attains the finite supremum of strict reaches, even when that value is zero."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "GoldbachResidueCoverings.bestGain",
-      "justification": "p % q with q an odd prime >= 3 (callers sum over s.free), and the residues range over Finset.range q, the exact image of x % q. So it agrees with the StateCompatible test a q % q not in B q and with p = a q mod q. No division-by-zero junk is reachable."
+      "kind": "junk_value_api",
+      "justification": "bestGain takes the natural supremum of counts for allowed classes. The empty allowed set contributes zero as stipulated, and otherwise a class realizes the maximum."
     },
     {
+      "declaration": "GoldbachResidueCoverings.bestGain",
       "kind": "modulo_operator",
+      "justification": "bestGain accepts any natural q. For q = 0 the range is empty, so no count contributes. In capacitySum every q is a free odd prime and every tested class is below q."
+    },
+    {
       "declaration": "GoldbachResidueCoverings.candidateModuli",
-      "justification": "t % q for q in s.free, odd primes >= 3. t % q is the class t would force on modulus q if q covers t. Filtering q by t % q not in s.B q keeps exactly the free moduli that may still cover t under the StateCompatible ban rule. No truncation or junk."
+      "kind": "modulo_operator",
+      "justification": "candidateModuli filters the free subset of oddPrimesUpTo y. Thus t % q is taken at q ≥ 3, even for a target supplied independently of L."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.headline_crt_lifts_composite",
-      "justification": "The minuends are 144519147931868, 6814588972726858, 566671167283642412 and 20515530269698679522, all larger than 10^14, while p <= 607. The Nat subtraction is exact. I recomputed every n - p, and each is composite and >= 4."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "GoldbachResidueCoverings.leastGoldbachPrime",
-      "justification": "Nat.find takes an explicit proof h : HasGoldbachRep n, so it is only ever applied to a satisfiable predicate. It returns the genuine least p (prime, n - p prime, p <= n). Nat.find is proof-irrelevant, so quantifying over every hgb (C10) or one hgb (C16) gives the same value. There is no default value."
-    },
-    {
       "kind": "nat_truncating_sub",
-      "declaration": "GoldbachResidueCoverings.leastGoldbachPrime",
-      "justification": "The n - p inside the Nat.find predicate comes from HasGoldbachRep, where p <= n is a conjunct. Every p it accepts has n - p exact."
+      "justification": "Each p lies at most at its row's cutoff, which is strictly smaller than the displayed lift. All four natural differences agree with ordinary subtraction."
     },
     {
+      "declaration": "GoldbachResidueCoverings.leastGoldbachPrime",
       "kind": "junk_value_api",
+      "justification": "leastGoldbachPrime takes h : HasGoldbachRep n explicitly. Nat.find h minimizes an inhabited predicate, with its properties and minimality proved by leastGoldbachPrime_spec and leastGoldbachPrime_le."
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.leastGoldbachPrime",
+      "kind": "nat_truncating_sub",
+      "justification": "The predicate minimized by Nat.find includes p ≤ n. leastGoldbachPrime_spec preserves this bound at the selected p, so n − p cannot underflow there."
+    },
+    {
       "declaration": "GoldbachResidueCoverings.leastUncoveredRelaxed",
-      "justification": "Nat.find over the predicate (Nat.Prime p and 3 <= p and not RelaxedCovers y a p), with existence supplied by the compared theorem exists_uncovered_odd_prime (C1). It returns the true least relaxed-uncovered odd prime, with no junk branch. Sanity calibrates it as leastUncoveredRelaxed 3 (fun _ => 0) = 5. I also recomputed the downstream values (C6, C17)."
+      "kind": "junk_value_api",
+      "justification": "exists_uncovered_odd_prime y a gives Nat.find a prime at least 3 missing relaxed coverage for every input. The search has no artificial endpoint or fallback."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "GoldbachResidueCoverings.leastUncoveredStrict",
-      "justification": "Nat.find over (Nat.Prime p and 3 <= p and not StrictCovers y a p), with existence from C2. It returns the true least strictly uncovered odd prime. Sanity calibrates it as leastUncoveredStrict 3 (fun _ => 0) = 3. C4 values 331/419/499/613 were recomputed from the witnesses."
+      "kind": "junk_value_api",
+      "justification": "exists_strictly_uncovered_odd_prime supplies a strict miss for every assignment. Nat.find selects the first such odd prime, even if it is already 3."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.nthPrime",
-      "justification": "n - 1 is evaluated only in the else-branch of if n = 0, so n >= 1 and the subtraction is exact. nthPrime is the 1-indexed prime (nthPrime 3 = 5). The n = 0 value 0 is never used in a compared theorem with n = 0 except vacuously in C3, where primorial 0 = 2 and the statement stays true and meaningful. C12 assumes n >= 3, and C13 uses n = 3."
+      "kind": "nat_truncating_sub",
+      "justification": "nthPrime defines index zero separately as zero. In the other branch n ≥ 1, so n − 1 gives the intended zero-based prime index without truncation."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "GoldbachResidueCoverings.pairedJacobsthal",
-      "justification": "Nat.find over IsPairedCoprimeWindow n m, with existence from the compared theorem exists_pairedCoprimeWindow (C3). The predicate builds in 1 <= m, so the result is the genuine least positive window length and never a default. I checked externally pairedJacobsthal 3 = 18 by exhausting all same-parity residue pairs mod 30."
+      "kind": "junk_value_api",
+      "justification": "exists_pairedCoprimeWindow constructs a positive window at every n. Nat.find chooses the least valid length, with pairedJacobsthal_spec giving the required property."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "GoldbachResidueCoverings.paper_prop_crt_lift",
-      "justification": "a q % q != 0 is applied only to q in oddPrimesUpTo y (q >= 3), so it says exactly that a q is not 0 mod q, i.e. modulus q never uses the class of q itself. That is precisely the condition turning a relaxed cover into a strict one. The [MOD 2] and [MOD q] congruences are Nat.ModEq with nonzero moduli."
+      "kind": "modulo_operator",
+      "justification": "The nonzero premise tests the actual remainder a q % q at odd primes q ≥ 3. The parity congruence has modulus 2 and the other congruences use those same positive primes."
     },
     {
+      "declaration": "GoldbachResidueCoverings.paper_prop_crt_lift",
       "kind": "nat_truncating_sub",
-      "declaration": "GoldbachResidueCoverings.paper_prop_crt_lift",
-      "justification": "In IsComposite (n - p), p ranges over oddPrimesUpTo z, so p <= z, and the hypothesis is z + y < n. Hence p < n, the subtraction is exact, and n - p > y. When y >= 3 this gives n - p >= 4, as IsComposite needs. When y < 3, RelaxedCoversUpTo y a z forces z < 3, so the quantifier over p is empty. No truncated value can satisfy or falsify the clause spuriously."
+      "justification": "Membership in oddPrimesUpTo z gives p ≤ z. The lower bound z + y < n implies n − p > y, so the composite difference is the ordinary positive difference."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "GoldbachResidueCoverings.partitionChild",
-      "justification": "p % q_j, t % q_j and t % q use moduli drawn from candidateModuli, which is a subset of s.free (odd primes >= 3). The L filter p % q_j != t % q_j removes exactly the primes covered once q_j takes the class of t. A q_j := t % q_j stores a reduced residue, and the earlier-candidate ban t % q matches the StateCompatible test a q % q not in B q. All consistent with p = a q mod q, and with no a % 0 case."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "GoldbachResidueCoverings.prevOddPrime",
-      "justification": "Finset.sup id over primes in [3, m). It is empty exactly when m <= 3 and then gives 0. It is applied only to a least uncovered odd prime (>= 3), so 0 arises exactly when 3 itself is uncovered, meaning no odd prime is covered. It cannot be mistaken for a real reach because every real reach is an odd prime >= 3. Calibrated by prevOddPrime 7 = 5 and strictReach 3 (fun _ => 0) = 0."
-    },
-    {
       "kind": "modulo_operator",
-      "declaration": "GoldbachResidueCoverings.worked_example_y3",
-      "justification": "12 % 2 and 12 % 3 are closed numerals with nonzero moduli, both 0, exactly as the claim states."
+      "justification": "The Fin index picks a member of the sorted free primes. The update of bans uses only earlier entries of that list, so the chosen modulus and every modulus receiving a new ban are at least 3."
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "GoldbachResidueCoverings.worked_example_y3",
-      "justification": "12 - 3 is a closed numeral subtraction with 3 <= 12, so it equals 9 exactly. IsComposite 9 holds (9 >= 4, 9 = 3 * 3)."
-    },
-    {
+      "declaration": "GoldbachResidueCoverings.prevOddPrime",
       "kind": "junk_value_api",
+      "justification": "The filtered interval [3,m) excludes m. Its supremum is the greatest preceding odd prime when present and zero for an empty interval, exactly the reach convention at a first miss of 3."
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.worked_example_y3",
+      "kind": "modulo_operator",
+      "justification": "The remainders of 12 are taken at the positive constants 2 and 3. Both are zero by divisibility."
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.worked_example_y3",
+      "kind": "nat_truncating_sub",
+      "justification": "Since 3 ≤ 12, the natural subtraction is the ordinary difference 9, with proper prime divisor 3."
+    },
+    {
       "declaration": "GoldbachResidueCoverings.zStar",
-      "justification": "Finset.sup over the never-empty residueVectors y, with the same argument as ZStrict. Values are relaxedReach, an odd prime or a genuine 0, so the sup is a true maximum. Restricting to v_q in [0, q) loses nothing because RelaxedCovers depends only on a q mod q. Calibrated by zStar 3 = 3, and recomputed for y <= 13."
+      "kind": "junk_value_api",
+      "justification": "The all-zero vector belongs to residueVectors y for every y, including when there are no coordinates. exists_zStar_maximizer proves attainment of the relaxed supremum."
     }
-  ],
-  "shipped_source_files": 13
+  ]
 }

@@ -6,7 +6,7 @@ Authors: Tyler B. Hughes
 module
 
 public import GoldbachResidueCoverings
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
 
 /-!
 # Definition Sanity and Outer-Binder Checks for `GoldbachResidueCoverings`

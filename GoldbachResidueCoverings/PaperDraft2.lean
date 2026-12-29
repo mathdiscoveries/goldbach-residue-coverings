@@ -13,7 +13,10 @@ public import GoldbachResidueCoverings.Defs
 public import GoldbachResidueCoverings.Structural
 public import GoldbachResidueCoverings.ExactValues
 
-import Mathlib.Tactic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Push
 
 /-!
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.

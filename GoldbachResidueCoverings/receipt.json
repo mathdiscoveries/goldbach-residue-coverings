@@ -1,12 +1,13 @@
 {
   "status": "PASS",
-  "verify_file": "GoldbachResidueCoverings/VerifyDraft2.lean",
-  "print_axioms_statements": 168,
+  "verify_file": "GoldbachResidueCoverings/Verify.lean",
+  "declarations_verified": 168,
+  "axioms_stdout_sha256": "dbf0187991a1af59052dcbc8c6816b0a5254c9309054969c858ef02a3067c37f",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 121,
+      "line": 122,
       "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.HasGoldbachRep",
       "snippet": "∃ p, Nat.Prime p ∧ Nat.Prime (n - p) ∧ p ≤ n",
@@ -20,7 +21,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 189,
+      "line": 190,
       "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.IsPairedCoprimeWindow",
       "snippet": "1 ≤ m ∧ ∀ a b : ℤ, (2 : ℤ) ∣ (b - a) →",
@@ -112,7 +113,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 124,
+      "line": 125,
       "kind": "junk_value_api",
       "declaration": "GoldbachResidueCoverings.leastGoldbachPrime",
       "api": "Nat.find",
@@ -140,7 +141,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 94,
+      "line": 95,
       "kind": "junk_value_api",
       "declaration": "GoldbachResidueCoverings.leastUncoveredRelaxed",
       "api": "Nat.find",
@@ -155,7 +156,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 97,
+      "line": 98,
       "kind": "junk_value_api",
       "declaration": "GoldbachResidueCoverings.leastUncoveredStrict",
       "api": "Nat.find",
@@ -170,7 +171,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 186,
+      "line": 187,
       "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.nthPrime",
       "snippet": "if n = 0 then 0 else Nat.nth Nat.Prime (n - 1)",
@@ -184,7 +185,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 199,
+      "line": 200,
       "kind": "junk_value_api",
       "declaration": "GoldbachResidueCoverings.pairedJacobsthal",
       "api": "Nat.find",
@@ -213,7 +214,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 294,
+      "line": 295,
       "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.paper_prop_crt_lift",
       "snippet": "(∀ p ∈ oddPrimesUpTo z, IsComposite (n - p)) ∧",
@@ -268,7 +269,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 335,
+      "line": 336,
       "kind": "nat_truncating_sub",
       "declaration": "GoldbachResidueCoverings.worked_example_y3",
       "snippet": "primorial 3 = 6 ∧ (12 : ℕ) % 2 = 0 ∧ (12 : ℕ) % 3 = 0 ∧ IsComposite (12 - 3)",
@@ -311,1271 +312,6 @@
     },
     "errors": []
   },
-  "target": "GoldbachResidueCoverings",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "GoldbachResidueCoverings/Sanity.lean",
-  "source_files": 13,
-  "sources_sha256": "b927e0d5c1fc72e4dda2349a55010901baa438ed67531e29ad8722e112ed49fd",
-  "per_file_sha256": {
-    "GoldbachResidueCoverings.lean": "31cdce9bcfa4d466aa3c93a3c72d863e2997dea9c46a1114dc4d116a8d5df641",
-    "GoldbachResidueCoverings/Cert41.lean": "beec590cf8cc7de728f8b600b5d8fd4306a44f62c002dc4943b0ccf8d4990275",
-    "GoldbachResidueCoverings/Cert43.lean": "7bd302dd87c32d944ab1f2ea68db4f1056a054b59fc17db34a852439f78fb1d2",
-    "GoldbachResidueCoverings/Cert47.lean": "0b5c314d9d3c21ee4e00a7c938db1aaace532673bc8ea76adae62bebe17d419b",
-    "GoldbachResidueCoverings/Cert53.lean": "433e267e0005e10f354d23bf332fb0b8961a25aa5d0a9b53d1625f692b03f589",
-    "GoldbachResidueCoverings/CertKernel.lean": "64166019fc86f61e8ea9a94e745255414ea5050d56cf27434adb9b31df254494",
-    "GoldbachResidueCoverings/CertSmall.lean": "d3d3bc0a9551b5f62bb4bdbd65394aa4af6370db1e2e433e46864aef1c829e29",
-    "GoldbachResidueCoverings/Defs.lean": "ebe77e9a08f5b5761f1f6bf648052046e1b05ad7617e1dc11bd47263c9627f2a",
-    "GoldbachResidueCoverings/ExactValues.lean": "5a5c1167ab50b6323e42e06f19222d778d55f97f11108f5da592d3a7872315be",
-    "GoldbachResidueCoverings/PaperDraft2.lean": "1ec6a7b06e50da24e36257e179c25a61bb8c64b1ac0f5243cc7b0699ebab7892",
-    "GoldbachResidueCoverings/Sanity.lean": "1c4e0c86351445ba77a5ccb0199dade7bc92b19024396a6028f0081718d8bcf2",
-    "GoldbachResidueCoverings/Structural.lean": "030d065cf2c88e24ccc02a9c6c9d34629ae2a1b4a2138d0120c3588666a0345b",
-    "GoldbachResidueCoverings/VerifyDraft2.lean": "f42546ba8aeefe06604283e9cac4176d9b8b970c8c27e5591715cacedab52fad"
-  },
-  "inputs_sha256": {
-    "GoldbachResidueCoverings/VerifyDraft2.lean": "f42546ba8aeefe06604283e9cac4176d9b8b970c8c27e5591715cacedab52fad",
-    "GoldbachResidueCoverings.lean": "31cdce9bcfa4d466aa3c93a3c72d863e2997dea9c46a1114dc4d116a8d5df641",
-    "GoldbachResidueCoverings/Cert41.lean": "beec590cf8cc7de728f8b600b5d8fd4306a44f62c002dc4943b0ccf8d4990275",
-    "GoldbachResidueCoverings/Cert43.lean": "7bd302dd87c32d944ab1f2ea68db4f1056a054b59fc17db34a852439f78fb1d2",
-    "GoldbachResidueCoverings/Cert47.lean": "0b5c314d9d3c21ee4e00a7c938db1aaace532673bc8ea76adae62bebe17d419b",
-    "GoldbachResidueCoverings/Cert53.lean": "433e267e0005e10f354d23bf332fb0b8961a25aa5d0a9b53d1625f692b03f589",
-    "GoldbachResidueCoverings/CertKernel.lean": "64166019fc86f61e8ea9a94e745255414ea5050d56cf27434adb9b31df254494",
-    "GoldbachResidueCoverings/CertSmall.lean": "d3d3bc0a9551b5f62bb4bdbd65394aa4af6370db1e2e433e46864aef1c829e29",
-    "GoldbachResidueCoverings/Defs.lean": "ebe77e9a08f5b5761f1f6bf648052046e1b05ad7617e1dc11bd47263c9627f2a",
-    "GoldbachResidueCoverings/ExactValues.lean": "5a5c1167ab50b6323e42e06f19222d778d55f97f11108f5da592d3a7872315be",
-    "GoldbachResidueCoverings/PaperDraft2.lean": "1ec6a7b06e50da24e36257e179c25a61bb8c64b1ac0f5243cc7b0699ebab7892",
-    "GoldbachResidueCoverings/Structural.lean": "030d065cf2c88e24ccc02a9c6c9d34629ae2a1b4a2138d0120c3588666a0345b",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "ed6e925d7a9d3e2fbae2564f754dbf0c03ffd0b1805d6bdc29435076d37f12e9"
-  },
-  "per_file_code_signatures": {
-    "GoldbachResidueCoverings.lean": {
-      "code_sha256": "e0e7c205570b4ec52aa20c0a687d9589e126c88bb58a0a92ac02d2c476fd0e69",
-      "code_lines": 11,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/Cert41.lean": {
-      "code_sha256": "cc9ff83646ad0f971b0fc48cd4f8e4326c5258215eb31cbce4df8ea20a1ca3b9",
-      "code_lines": 93,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/Cert43.lean": {
-      "code_sha256": "ae3862369b5eb6ec3bc430712c13b96038b7025fc11b8a51209bbf0567c70651",
-      "code_lines": 107,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/Cert47.lean": {
-      "code_sha256": "230959634b5f12a2bc5dddf566d997bd04adb85d8d63fd60d66b9eda9c6e029b",
-      "code_lines": 112,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/Cert53.lean": {
-      "code_sha256": "7b45d982309dc225365ebc92d5e7640c479138d212e4e00d6bdee8e60b33e127",
-      "code_lines": 141,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/CertKernel.lean": {
-      "code_sha256": "33ab57b55015ad6cabca47a2371cd3615be2bbdb9331b62d95411feb60c85c39",
-      "code_lines": 468,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "mod_doc"
-        ],
-        [
-          128,
-          false,
-          "mod_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "mod_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          198,
-          false,
-          "decl_doc"
-        ],
-        [
-          339,
-          false,
-          "decl_doc"
-        ],
-        [
-          414,
-          false,
-          "mod_doc"
-        ],
-        [
-          414,
-          false,
-          "decl_doc"
-        ],
-        [
-          431,
-          false,
-          "decl_doc"
-        ],
-        [
-          443,
-          false,
-          "decl_doc"
-        ],
-        [
-          464,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/CertSmall.lean": {
-      "code_sha256": "ed100163108c83ed355f6d76b20158cd6129920af27bab384418a40f6c397731",
-      "code_lines": 128,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/Defs.lean": {
-      "code_sha256": "67b8d4a09ccb1d092d76801b7fa44c536c49eebdc96c6075047e5ee88f3c3ca5",
-      "code_lines": 486,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "mod_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
-          false,
-          "decl_doc"
-        ],
-        [
-          118,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "mod_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "mod_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          214,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          296,
-          false,
-          "decl_doc"
-        ],
-        [
-          309,
-          false,
-          "decl_doc"
-        ],
-        [
-          311,
-          false,
-          "decl_doc"
-        ],
-        [
-          345,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
-          false,
-          "decl_doc"
-        ],
-        [
-          399,
-          false,
-          "decl_doc"
-        ],
-        [
-          412,
-          false,
-          "decl_doc"
-        ],
-        [
-          425,
-          false,
-          "decl_doc"
-        ],
-        [
-          455,
-          false,
-          "mod_doc"
-        ],
-        [
-          455,
-          false,
-          "decl_doc"
-        ],
-        [
-          472,
-          false,
-          "decl_doc"
-        ],
-        [
-          474,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/ExactValues.lean": {
-      "code_sha256": "1ad1dc36e49db51ca6e8ab5d6b28923f2e39475c17bec76d1466efb257df6d0b",
-      "code_lines": 661,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "mod_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          166,
-          false,
-          "decl_doc"
-        ],
-        [
-          186,
-          false,
-          "decl_doc"
-        ],
-        [
-          206,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "mod_doc"
-        ],
-        [
-          254,
-          false,
-          "mod_doc"
-        ],
-        [
-          273,
-          false,
-          "decl_doc"
-        ],
-        [
-          341,
-          false,
-          "decl_doc"
-        ],
-        [
-          354,
-          false,
-          "decl_doc"
-        ],
-        [
-          364,
-          false,
-          "mod_doc"
-        ],
-        [
-          388,
-          false,
-          "decl_doc"
-        ],
-        [
-          394,
-          false,
-          "mod_doc"
-        ],
-        [
-          394,
-          false,
-          "decl_doc"
-        ],
-        [
-          404,
-          false,
-          "decl_doc"
-        ],
-        [
-          417,
-          false,
-          "decl_doc"
-        ],
-        [
-          425,
-          false,
-          "decl_doc"
-        ],
-        [
-          438,
-          false,
-          "decl_doc"
-        ],
-        [
-          445,
-          false,
-          "decl_doc"
-        ],
-        [
-          466,
-          false,
-          "decl_doc"
-        ],
-        [
-          523,
-          false,
-          "decl_doc"
-        ],
-        [
-          557,
-          false,
-          "decl_doc"
-        ],
-        [
-          561,
-          false,
-          "decl_doc"
-        ],
-        [
-          563,
-          false,
-          "decl_doc"
-        ],
-        [
-          569,
-          false,
-          "decl_doc"
-        ],
-        [
-          573,
-          false,
-          "decl_doc"
-        ],
-        [
-          578,
-          false,
-          "decl_doc"
-        ],
-        [
-          591,
-          false,
-          "decl_doc"
-        ],
-        [
-          626,
-          false,
-          "decl_doc"
-        ],
-        [
-          643,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/PaperDraft2.lean": {
-      "code_sha256": "2e4be2c154007862f18a16911b61a7ae1fc0a019b77f67ffa23b5f154eb29e42",
-      "code_lines": 195,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "mod_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "mod_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "mod_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/Sanity.lean": {
-      "code_sha256": "86e3075ec366de74c63838dbe20d7afd6d3012b1ba5aa3594df67b6d8edfc5ce",
-      "code_lines": 235,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          30,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/Structural.lean": {
-      "code_sha256": "c466014e4cf2cb5ca18f468457c97db61693223b4680cc43cb57551188d8a011",
-      "code_lines": 617,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "mod_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          312,
-          false,
-          "decl_doc"
-        ],
-        [
-          318,
-          false,
-          "decl_doc"
-        ],
-        [
-          320,
-          false,
-          "decl_doc"
-        ],
-        [
-          322,
-          false,
-          "decl_doc"
-        ],
-        [
-          340,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
-          false,
-          "decl_doc"
-        ],
-        [
-          356,
-          false,
-          "decl_doc"
-        ],
-        [
-          362,
-          false,
-          "mod_doc"
-        ],
-        [
-          362,
-          false,
-          "decl_doc"
-        ],
-        [
-          397,
-          false,
-          "decl_doc"
-        ],
-        [
-          402,
-          false,
-          "decl_doc"
-        ],
-        [
-          521,
-          false,
-          "decl_doc"
-        ],
-        [
-          526,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GoldbachResidueCoverings/VerifyDraft2.lean": {
-      "code_sha256": "f43ad6cbbb82aafe90582aceb814509201c503253a8df52fb95c4ad10098bed7",
-      "code_lines": 170,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "ed6e925d7a9d3e2fbae2564f754dbf0c03ffd0b1805d6bdc29435076d37f12e9",
-    "lakefile.toml": "c0e89f2ea0c5b7781e12545e496a9f95979a055c4ed502a4d9b89b1c77504a62"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "GoldbachResidueCoverings.exists_uncovered_odd_prime_nonvacuous",
-      "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime_nonvacuous",
-      "GoldbachResidueCoverings.exists_pairedCoprimeWindow_nonvacuous",
-      "GoldbachResidueCoverings.paper_prop_crt_lift_nonvacuous",
-      "GoldbachResidueCoverings.paired_jacobsthal_upper_bound_nonvacuous",
-      "GoldbachResidueCoverings.evalVec_ground",
-      "GoldbachResidueCoverings.evalVec_mutant",
-      "GoldbachResidueCoverings.oddPrimesUpTo_ground",
-      "GoldbachResidueCoverings.oddPrimesUpTo_mutant",
-      "GoldbachResidueCoverings.oddPrimeCount_ground",
-      "GoldbachResidueCoverings.oddPrimeCount_mutant",
-      "GoldbachResidueCoverings.primorial_ground",
-      "GoldbachResidueCoverings.primorial_mutant",
-      "GoldbachResidueCoverings.relaxedCovers_ground",
-      "GoldbachResidueCoverings.relaxedCovers_mutant",
-      "GoldbachResidueCoverings.strictCovers_ground",
-      "GoldbachResidueCoverings.strictCovers_mutant",
-      "GoldbachResidueCoverings.relaxedCoversUpTo_ground",
-      "GoldbachResidueCoverings.relaxedCoversUpTo_mutant",
-      "GoldbachResidueCoverings.strictCoversUpTo_ground",
-      "GoldbachResidueCoverings.strictCoversUpTo_mutant",
-      "GoldbachResidueCoverings.prevOddPrime_ground",
-      "GoldbachResidueCoverings.prevOddPrime_mutant",
-      "GoldbachResidueCoverings.leastUncoveredRelaxed_ground",
-      "GoldbachResidueCoverings.leastUncoveredRelaxed_mutant",
-      "GoldbachResidueCoverings.leastUncoveredStrict_ground",
-      "GoldbachResidueCoverings.leastUncoveredStrict_mutant",
-      "GoldbachResidueCoverings.relaxedReach_ground",
-      "GoldbachResidueCoverings.relaxedReach_mutant",
-      "GoldbachResidueCoverings.strictReach_ground",
-      "GoldbachResidueCoverings.strictReach_mutant",
-      "GoldbachResidueCoverings.residueVectors_ground",
-      "GoldbachResidueCoverings.residueVectors_mutant",
-      "GoldbachResidueCoverings.extendVec_ground",
-      "GoldbachResidueCoverings.extendVec_mutant",
-      "GoldbachResidueCoverings.zStar_ground",
-      "GoldbachResidueCoverings.zStar_mutant",
-      "GoldbachResidueCoverings.ZStrict_ground",
-      "GoldbachResidueCoverings.ZStrict_mutant",
-      "GoldbachResidueCoverings.isComposite_ground",
-      "GoldbachResidueCoverings.isComposite_mutant",
-      "GoldbachResidueCoverings.hasGoldbachRep_ground",
-      "GoldbachResidueCoverings.hasGoldbachRep_mutant",
-      "GoldbachResidueCoverings.leastGoldbachPrime_ground",
-      "GoldbachResidueCoverings.leastGoldbachPrime_mutant",
-      "GoldbachResidueCoverings.searchStateFree_ground",
-      "GoldbachResidueCoverings.searchStateFree_mutant",
-      "GoldbachResidueCoverings.rootState_ground",
-      "GoldbachResidueCoverings.rootState_mutant",
-      "GoldbachResidueCoverings.stateCompatible_ground",
-      "GoldbachResidueCoverings.stateCompatible_mutant",
-      "GoldbachResidueCoverings.candidateModuli_ground",
-      "GoldbachResidueCoverings.candidateModuli_mutant",
-      "GoldbachResidueCoverings.partitionChild_ground",
-      "GoldbachResidueCoverings.partitionChild_mutant",
-      "GoldbachResidueCoverings.bestGain_ground",
-      "GoldbachResidueCoverings.bestGain_mutant",
-      "GoldbachResidueCoverings.capacitySum_ground",
-      "GoldbachResidueCoverings.capacitySum_mutant",
-      "GoldbachResidueCoverings.bnbRefutation_ground",
-      "GoldbachResidueCoverings.bnbRefutation_mutant",
-      "GoldbachResidueCoverings.nthPrime_ground",
-      "GoldbachResidueCoverings.nthPrime_mutant",
-      "GoldbachResidueCoverings.isPairedCoprimeWindow_ground",
-      "GoldbachResidueCoverings.isPairedCoprimeWindow_mutant",
-      "GoldbachResidueCoverings.pairedJacobsthal_ground",
-      "GoldbachResidueCoverings.pairedJacobsthal_mutant",
-      "GoldbachResidueCoverings.wit41Rel_ground",
-      "GoldbachResidueCoverings.wit41Rel_mutant",
-      "GoldbachResidueCoverings.wit41Str_ground",
-      "GoldbachResidueCoverings.wit41Str_mutant",
-      "GoldbachResidueCoverings.wit43Str_ground",
-      "GoldbachResidueCoverings.wit43Str_mutant",
-      "GoldbachResidueCoverings.wit47Str_ground",
-      "GoldbachResidueCoverings.wit47Str_mutant",
-      "GoldbachResidueCoverings.wit53Str_ground",
-      "GoldbachResidueCoverings.wit53Str_mutant"
-    ],
-    "nonvacuous_witnesses": 5,
-    "positive_tests": 38,
-    "negative_tests": 34,
-    "errors": []
-  },
-  "declarations_verified": 168,
-  "axioms_stdout_sha256": "dbf0187991a1af59052dcbc8c6816b0a5254c9309054969c858ef02a3067c37f",
-  "axioms_out": "GoldbachResidueCoverings/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1748,6 +484,7 @@
       "GoldbachResidueCoverings.paper_lem_bnb_soundness": "And   (∀ {y T : Nat} (s : GoldbachResidueCoverings.SearchState y T) {t : Nat},     SetLike.instMembership.mem s.L t →       And         (∀ (a : Nat → Nat),           Iff (GoldbachResidueCoverings.StateCompatible s a)             (Exists fun j =>               GoldbachResidueCoverings.StateCompatible (GoldbachResidueCoverings.partitionChild s t j) a))         (And           (∀ (j₁ j₂ : Fin (GoldbachResidueCoverings.candidateModuli s t).length),             Ne j₁ j₂ →               ∀ (a : Nat → Nat),                 Not                   (And (GoldbachResidueCoverings.StateCompatible (GoldbachResidueCoverings.partitionChild s t j₁) a)                     (GoldbachResidueCoverings.StateCompatible (GoldbachResidueCoverings.partitionChild s t j₂) a)))           (Eq (GoldbachResidueCoverings.candidateModuli s t).length 0 →             ∀ (a : Nat → Nat), Not (GoldbachResidueCoverings.StateCompatible s a))))   (And     (∀ {y T : Nat} (s : GoldbachResidueCoverings.SearchState y T),       instLTNat.lt (GoldbachResidueCoverings.capacitySum s) s.L.card →         ∀ (a : Nat → Nat), Not (GoldbachResidueCoverings.StateCompatible s a))     (And       (∀ {y T : Nat} {s : GoldbachResidueCoverings.SearchState y T},         GoldbachResidueCoverings.BnBRefutation y T s →           ∀ (a : Nat → Nat), Not (GoldbachResidueCoverings.StateCompatible s a))       (∀ {y T : Nat},         Nat.Prime T →           instLENat.le 3 T →             GoldbachResidueCoverings.BnBRefutation y T (GoldbachResidueCoverings.rootState y T) →               And (∀ (a : Nat → Nat), Not (GoldbachResidueCoverings.RelaxedCoversUpTo y a T))                 (instLTNat.lt (GoldbachResidueCoverings.zStar y) T))))",
       "GoldbachResidueCoverings.pairedJacobsthal_three": "Eq (GoldbachResidueCoverings.pairedJacobsthal 3) 18"
     },
+    "verify_axiom_queries_count": 168,
     "trusted_definition_surface": [
       "GoldbachResidueCoverings.BnBRefutation (GoldbachResidueCoverings.Structural)",
       "GoldbachResidueCoverings.Cert.Compatible (GoldbachResidueCoverings.CertKernel)",
@@ -1928,7 +665,13 @@
       "GoldbachResidueCoverings.zStar (GoldbachResidueCoverings.Defs)"
     ],
     "custom_definition_count": 177,
-    "spec_comparator_checked": 71,
+    "spec_comparator_checked": 73,
+    "spec_comparator_theorems_checked": 18,
+    "spec_comparator_definitions_checked": 55,
+    "spec_helpers_compared": [
+      "GoldbachResidueCoverings.SearchState.hD",
+      "GoldbachResidueCoverings.SearchState.hL"
+    ],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1995,6 +738,26 @@
       "GoldbachResidueCoverings.worked_example_y41_relaxed_vs_strict": 0,
       "GoldbachResidueCoverings.headline_crt_lifts_composite": 0
     },
+    "witness_coverage": {
+      "GoldbachResidueCoverings.exists_uncovered_odd_prime": "inapplicable",
+      "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime": "inapplicable",
+      "GoldbachResidueCoverings.exists_pairedCoprimeWindow": "inapplicable",
+      "GoldbachResidueCoverings.paper_thm_exact_values": "inapplicable",
+      "GoldbachResidueCoverings.theorem1_exact_values": "inapplicable",
+      "GoldbachResidueCoverings.proposition1_small_values": "inapplicable",
+      "GoldbachResidueCoverings.ZStrict_7_lt_zStar_7": "inapplicable",
+      "GoldbachResidueCoverings.ZStrict_3_lt_zStar_3": "inapplicable",
+      "GoldbachResidueCoverings.zStar_plateau_identities": "inapplicable",
+      "GoldbachResidueCoverings.paper_prop_crt_lift": "inapplicable",
+      "GoldbachResidueCoverings.paper_lem_bnb_soundness": "inapplicable",
+      "GoldbachResidueCoverings.paired_jacobsthal_upper_bound": "required",
+      "GoldbachResidueCoverings.pairedJacobsthal_three": "inapplicable",
+      "GoldbachResidueCoverings.brute_force_vector_counts": "inapplicable",
+      "GoldbachResidueCoverings.worked_example_y3": "inapplicable",
+      "GoldbachResidueCoverings.worked_example_y7_goldbach_98": "inapplicable",
+      "GoldbachResidueCoverings.worked_example_y41_relaxed_vs_strict": "inapplicable",
+      "GoldbachResidueCoverings.headline_crt_lifts_composite": "inapplicable"
+    },
     "nonvacuity": {
       "GoldbachResidueCoverings.exists_uncovered_odd_prime": "∃ (y : ℕ) (a : ℕ → ℕ), True",
       "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime": "∃ (y : ℕ) (a : ℕ → ℕ), True",
@@ -2019,26 +782,16 @@
       "GoldbachResidueCoverings.ZStrict_3_lt_zStar_3": [],
       "GoldbachResidueCoverings.ZStrict_7_lt_zStar_7": [],
       "GoldbachResidueCoverings.brute_force_vector_counts": [],
-      "GoldbachResidueCoverings.exists_pairedCoprimeWindow": [
-        "GoldbachResidueCoverings.exists_pairedCoprimeWindow_nonvacuous"
-      ],
-      "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime": [
-        "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime_nonvacuous",
-        "GoldbachResidueCoverings.exists_uncovered_odd_prime_nonvacuous"
-      ],
-      "GoldbachResidueCoverings.exists_uncovered_odd_prime": [
-        "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime_nonvacuous",
-        "GoldbachResidueCoverings.exists_uncovered_odd_prime_nonvacuous"
-      ],
+      "GoldbachResidueCoverings.exists_pairedCoprimeWindow": [],
+      "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime": [],
+      "GoldbachResidueCoverings.exists_uncovered_odd_prime": [],
       "GoldbachResidueCoverings.headline_crt_lifts_composite": [],
       "GoldbachResidueCoverings.pairedJacobsthal_three": [],
       "GoldbachResidueCoverings.paired_jacobsthal_upper_bound": [
         "GoldbachResidueCoverings.paired_jacobsthal_upper_bound_nonvacuous"
       ],
       "GoldbachResidueCoverings.paper_lem_bnb_soundness": [],
-      "GoldbachResidueCoverings.paper_prop_crt_lift": [
-        "GoldbachResidueCoverings.paper_prop_crt_lift_nonvacuous"
-      ],
+      "GoldbachResidueCoverings.paper_prop_crt_lift": [],
       "GoldbachResidueCoverings.paper_thm_exact_values": [],
       "GoldbachResidueCoverings.proposition1_small_values": [],
       "GoldbachResidueCoverings.theorem1_exact_values": [],
@@ -2085,6 +838,45 @@
       "GoldbachResidueCoverings.candidateModuli",
       "GoldbachResidueCoverings.SearchState.free",
       "GoldbachResidueCoverings.BnBRefutation.capacityPrune",
+      "GoldbachResidueCoverings.capacitySum",
+      "GoldbachResidueCoverings.bestGain",
+      "GoldbachResidueCoverings.StateCompatible",
+      "GoldbachResidueCoverings.pairedJacobsthal",
+      "GoldbachResidueCoverings.wit41Rel"
+    ],
+    "domain_model_surface": [
+      "GoldbachResidueCoverings.RelaxedCovers",
+      "GoldbachResidueCoverings.oddPrimesUpTo",
+      "GoldbachResidueCoverings.StrictCovers",
+      "GoldbachResidueCoverings.IsPairedCoprimeWindow",
+      "GoldbachResidueCoverings.nthPrime",
+      "GoldbachResidueCoverings.primorial",
+      "GoldbachResidueCoverings.RelaxedCoversUpTo",
+      "GoldbachResidueCoverings.leastUncoveredStrict",
+      "GoldbachResidueCoverings.Cert.evalVec",
+      "GoldbachResidueCoverings.StrictCoversUpTo",
+      "GoldbachResidueCoverings.wit53Str",
+      "GoldbachResidueCoverings.wit47Str",
+      "GoldbachResidueCoverings.wit43Str",
+      "GoldbachResidueCoverings.wit41Str",
+      "GoldbachResidueCoverings.oddPrimeCount",
+      "GoldbachResidueCoverings.ZStrict",
+      "GoldbachResidueCoverings.extendVec",
+      "GoldbachResidueCoverings.strictReach",
+      "GoldbachResidueCoverings.prevOddPrime",
+      "GoldbachResidueCoverings.residueVectors",
+      "GoldbachResidueCoverings.zStar",
+      "GoldbachResidueCoverings.relaxedReach",
+      "GoldbachResidueCoverings.leastUncoveredRelaxed",
+      "GoldbachResidueCoverings.leastGoldbachPrime",
+      "GoldbachResidueCoverings.HasGoldbachRep",
+      "GoldbachResidueCoverings.IsComposite",
+      "GoldbachResidueCoverings.rootState",
+      "GoldbachResidueCoverings.SearchState",
+      "GoldbachResidueCoverings.BnBRefutation",
+      "GoldbachResidueCoverings.partitionChild",
+      "GoldbachResidueCoverings.candidateModuli",
+      "GoldbachResidueCoverings.SearchState.free",
       "GoldbachResidueCoverings.capacitySum",
       "GoldbachResidueCoverings.bestGain",
       "GoldbachResidueCoverings.StateCompatible",
@@ -3339,6 +2131,1361 @@
         "name": "GoldbachResidueCoverings.isPairedCoprimeWindow_ground",
         "statement": "GoldbachResidueCoverings.IsPairedCoprimeWindow 3 18"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "GoldbachResidueCoverings.ZStrict_ground",
+        "GoldbachResidueCoverings.bestGain_ground",
+        "GoldbachResidueCoverings.bnbRefutation_ground",
+        "GoldbachResidueCoverings.candidateModuli_ground",
+        "GoldbachResidueCoverings.capacitySum_ground",
+        "GoldbachResidueCoverings.evalVec_ground",
+        "GoldbachResidueCoverings.extendVec_ground",
+        "GoldbachResidueCoverings.hasGoldbachRep_ground",
+        "GoldbachResidueCoverings.isComposite_ground",
+        "GoldbachResidueCoverings.isPairedCoprimeWindow_ground",
+        "GoldbachResidueCoverings.leastGoldbachPrime_ground",
+        "GoldbachResidueCoverings.leastUncoveredRelaxed_ground",
+        "GoldbachResidueCoverings.leastUncoveredStrict_ground",
+        "GoldbachResidueCoverings.nthPrime_ground",
+        "GoldbachResidueCoverings.oddPrimeCount_ground",
+        "GoldbachResidueCoverings.oddPrimesUpTo_ground",
+        "GoldbachResidueCoverings.pairedJacobsthal_ground",
+        "GoldbachResidueCoverings.partitionChild_ground",
+        "GoldbachResidueCoverings.prevOddPrime_ground",
+        "GoldbachResidueCoverings.primorial_ground",
+        "GoldbachResidueCoverings.relaxedCoversUpTo_ground",
+        "GoldbachResidueCoverings.relaxedCovers_ground",
+        "GoldbachResidueCoverings.relaxedReach_ground",
+        "GoldbachResidueCoverings.residueVectors_ground",
+        "GoldbachResidueCoverings.rootState_ground",
+        "GoldbachResidueCoverings.searchStateFree_ground",
+        "GoldbachResidueCoverings.stateCompatible_ground",
+        "GoldbachResidueCoverings.strictCoversUpTo_ground",
+        "GoldbachResidueCoverings.strictCovers_ground",
+        "GoldbachResidueCoverings.strictReach_ground",
+        "GoldbachResidueCoverings.wit41Rel_ground",
+        "GoldbachResidueCoverings.wit41Str_ground",
+        "GoldbachResidueCoverings.wit43Str_ground",
+        "GoldbachResidueCoverings.wit47Str_ground",
+        "GoldbachResidueCoverings.wit53Str_ground",
+        "GoldbachResidueCoverings.zStar_ground"
+      ],
+      "negative": [
+        "GoldbachResidueCoverings.ZStrict_mutant",
+        "GoldbachResidueCoverings.bestGain_mutant",
+        "GoldbachResidueCoverings.bnbRefutation_mutant",
+        "GoldbachResidueCoverings.candidateModuli_mutant",
+        "GoldbachResidueCoverings.capacitySum_mutant",
+        "GoldbachResidueCoverings.evalVec_mutant",
+        "GoldbachResidueCoverings.extendVec_mutant",
+        "GoldbachResidueCoverings.hasGoldbachRep_mutant",
+        "GoldbachResidueCoverings.isComposite_mutant",
+        "GoldbachResidueCoverings.isPairedCoprimeWindow_mutant",
+        "GoldbachResidueCoverings.leastGoldbachPrime_mutant",
+        "GoldbachResidueCoverings.leastUncoveredRelaxed_mutant",
+        "GoldbachResidueCoverings.leastUncoveredStrict_mutant",
+        "GoldbachResidueCoverings.nthPrime_mutant",
+        "GoldbachResidueCoverings.oddPrimeCount_mutant",
+        "GoldbachResidueCoverings.oddPrimesUpTo_mutant",
+        "GoldbachResidueCoverings.pairedJacobsthal_mutant",
+        "GoldbachResidueCoverings.partitionChild_mutant",
+        "GoldbachResidueCoverings.prevOddPrime_mutant",
+        "GoldbachResidueCoverings.primorial_mutant",
+        "GoldbachResidueCoverings.relaxedCoversUpTo_mutant",
+        "GoldbachResidueCoverings.relaxedCovers_mutant",
+        "GoldbachResidueCoverings.relaxedReach_mutant",
+        "GoldbachResidueCoverings.residueVectors_mutant",
+        "GoldbachResidueCoverings.rootState_mutant",
+        "GoldbachResidueCoverings.searchStateFree_mutant",
+        "GoldbachResidueCoverings.stateCompatible_mutant",
+        "GoldbachResidueCoverings.strictCoversUpTo_mutant",
+        "GoldbachResidueCoverings.strictCovers_mutant",
+        "GoldbachResidueCoverings.strictReach_mutant",
+        "GoldbachResidueCoverings.wit41Rel_mutant",
+        "GoldbachResidueCoverings.wit41Str_mutant",
+        "GoldbachResidueCoverings.wit43Str_mutant",
+        "GoldbachResidueCoverings.wit47Str_mutant",
+        "GoldbachResidueCoverings.wit53Str_mutant",
+        "GoldbachResidueCoverings.zStar_mutant"
+      ]
+    }
+  },
+  "target": "GoldbachResidueCoverings",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "GoldbachResidueCoverings/Sanity.lean",
+  "source_files": 14,
+  "sources_sha256": "63357118fab52c24b08153027904fd36a9b2b603fe811810a0eebed3aa176beb",
+  "per_file_sha256": {
+    "GoldbachResidueCoverings.lean": "31cdce9bcfa4d466aa3c93a3c72d863e2997dea9c46a1114dc4d116a8d5df641",
+    "GoldbachResidueCoverings/Cert41.lean": "beec590cf8cc7de728f8b600b5d8fd4306a44f62c002dc4943b0ccf8d4990275",
+    "GoldbachResidueCoverings/Cert43.lean": "7bd302dd87c32d944ab1f2ea68db4f1056a054b59fc17db34a852439f78fb1d2",
+    "GoldbachResidueCoverings/Cert47.lean": "0b5c314d9d3c21ee4e00a7c938db1aaace532673bc8ea76adae62bebe17d419b",
+    "GoldbachResidueCoverings/Cert53.lean": "433e267e0005e10f354d23bf332fb0b8961a25aa5d0a9b53d1625f692b03f589",
+    "GoldbachResidueCoverings/CertKernel.lean": "5e47ede62e7ac6a1edc4790856a4cff86d3f234fc891ef15db396c88cb401119",
+    "GoldbachResidueCoverings/CertSmall.lean": "d3d3bc0a9551b5f62bb4bdbd65394aa4af6370db1e2e433e46864aef1c829e29",
+    "GoldbachResidueCoverings/Defs.lean": "4f08f8b12f0160bbfac70d8c0bae26136cab217ba200f8a0b7502acfc05a83b3",
+    "GoldbachResidueCoverings/ExactValues.lean": "ec4c92d7ae959102d06ee27b5012fca83ab1abe28237f609c03e51889a2e3ac0",
+    "GoldbachResidueCoverings/PaperDraft2.lean": "8bbe3dad0a53cf8be52616bb3b2c7f804f28e211d61ad217f88f0b4491c8c907",
+    "GoldbachResidueCoverings/Sanity.lean": "adb38e7b23846bf33f4efd62b128b04f3d8b08620428626470b7213d6d3588e8",
+    "GoldbachResidueCoverings/Structural.lean": "7bcacbff07f0fabd15292b33964a940d4382d300862277ded362d2afd5647718",
+    "GoldbachResidueCoverings/Verify.lean": "d4547ecc500e7f8f3df0e168a7814abcd8e33971b0839fd1ade2b5d9f3ca5790",
+    "GoldbachResidueCoverings/VerifyDraft2.lean": "f42546ba8aeefe06604283e9cac4176d9b8b970c8c27e5591715cacedab52fad"
+  },
+  "inputs_sha256": {
+    "GoldbachResidueCoverings/Verify.lean": "d4547ecc500e7f8f3df0e168a7814abcd8e33971b0839fd1ade2b5d9f3ca5790",
+    "GoldbachResidueCoverings.lean": "31cdce9bcfa4d466aa3c93a3c72d863e2997dea9c46a1114dc4d116a8d5df641",
+    "GoldbachResidueCoverings/Cert41.lean": "beec590cf8cc7de728f8b600b5d8fd4306a44f62c002dc4943b0ccf8d4990275",
+    "GoldbachResidueCoverings/Cert43.lean": "7bd302dd87c32d944ab1f2ea68db4f1056a054b59fc17db34a852439f78fb1d2",
+    "GoldbachResidueCoverings/Cert47.lean": "0b5c314d9d3c21ee4e00a7c938db1aaace532673bc8ea76adae62bebe17d419b",
+    "GoldbachResidueCoverings/Cert53.lean": "433e267e0005e10f354d23bf332fb0b8961a25aa5d0a9b53d1625f692b03f589",
+    "GoldbachResidueCoverings/CertKernel.lean": "5e47ede62e7ac6a1edc4790856a4cff86d3f234fc891ef15db396c88cb401119",
+    "GoldbachResidueCoverings/CertSmall.lean": "d3d3bc0a9551b5f62bb4bdbd65394aa4af6370db1e2e433e46864aef1c829e29",
+    "GoldbachResidueCoverings/Defs.lean": "4f08f8b12f0160bbfac70d8c0bae26136cab217ba200f8a0b7502acfc05a83b3",
+    "GoldbachResidueCoverings/ExactValues.lean": "ec4c92d7ae959102d06ee27b5012fca83ab1abe28237f609c03e51889a2e3ac0",
+    "GoldbachResidueCoverings/PaperDraft2.lean": "8bbe3dad0a53cf8be52616bb3b2c7f804f28e211d61ad217f88f0b4491c8c907",
+    "GoldbachResidueCoverings/Structural.lean": "7bcacbff07f0fabd15292b33964a940d4382d300862277ded362d2afd5647718",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "ed6e925d7a9d3e2fbae2564f754dbf0c03ffd0b1805d6bdc29435076d37f12e9"
+  },
+  "per_file_code_signatures": {
+    "GoldbachResidueCoverings.lean": {
+      "code_sha256": "e0e7c205570b4ec52aa20c0a687d9589e126c88bb58a0a92ac02d2c476fd0e69",
+      "code_lines": 11,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/Cert41.lean": {
+      "code_sha256": "cc9ff83646ad0f971b0fc48cd4f8e4326c5258215eb31cbce4df8ea20a1ca3b9",
+      "code_lines": 93,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/Cert43.lean": {
+      "code_sha256": "ae3862369b5eb6ec3bc430712c13b96038b7025fc11b8a51209bbf0567c70651",
+      "code_lines": 107,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/Cert47.lean": {
+      "code_sha256": "230959634b5f12a2bc5dddf566d997bd04adb85d8d63fd60d66b9eda9c6e029b",
+      "code_lines": 112,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/Cert53.lean": {
+      "code_sha256": "7b45d982309dc225365ebc92d5e7640c479138d212e4e00d6bdee8e60b33e127",
+      "code_lines": 141,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/CertKernel.lean": {
+      "code_sha256": "33ab57b55015ad6cabca47a2371cd3615be2bbdb9331b62d95411feb60c85c39",
+      "code_lines": 468,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ],
+        [
+          128,
+          false,
+          "mod_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "mod_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          431,
+          false,
+          "decl_doc"
+        ],
+        [
+          443,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/CertSmall.lean": {
+      "code_sha256": "ed100163108c83ed355f6d76b20158cd6129920af27bab384418a40f6c397731",
+      "code_lines": 128,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/Defs.lean": {
+      "code_sha256": "f9eb2ee5f7262eaeaed86493289caa52fbf053c2f4927cdfa1d43b1a874dcdb3",
+      "code_lines": 489,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "mod_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "mod_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "mod_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          428,
+          false,
+          "decl_doc"
+        ],
+        [
+          458,
+          false,
+          "mod_doc"
+        ],
+        [
+          458,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "decl_doc"
+        ],
+        [
+          477,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/ExactValues.lean": {
+      "code_sha256": "afd4689c4817d0766bdafaf624da147aeaa2bebadda903f7db655f3851df56c6",
+      "code_lines": 663,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "mod_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          256,
+          false,
+          "mod_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "mod_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "mod_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          419,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          559,
+          false,
+          "decl_doc"
+        ],
+        [
+          563,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          571,
+          false,
+          "decl_doc"
+        ],
+        [
+          575,
+          false,
+          "decl_doc"
+        ],
+        [
+          580,
+          false,
+          "decl_doc"
+        ],
+        [
+          593,
+          false,
+          "decl_doc"
+        ],
+        [
+          628,
+          false,
+          "decl_doc"
+        ],
+        [
+          645,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/PaperDraft2.lean": {
+      "code_sha256": "f36ad1c0e2c4a1b69a5dffc0dc592771ff9e0345f08a43767487e617713bbb17",
+      "code_lines": 198,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "mod_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "mod_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/Sanity.lean": {
+      "code_sha256": "e645c00265ff59f6ab84a9b301c3e2cf7f15368dc8d4f874cd02b8be04f5b791",
+      "code_lines": 235,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/Structural.lean": {
+      "code_sha256": "261d080d991d9f01560229a9d6c358835900887226d72d93d4ea8f97f0314c8d",
+      "code_lines": 621,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "mod_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "mod_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          530,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/Verify.lean": {
+      "code_sha256": "f43ad6cbbb82aafe90582aceb814509201c503253a8df52fb95c4ad10098bed7",
+      "code_lines": 170,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GoldbachResidueCoverings/VerifyDraft2.lean": {
+      "code_sha256": "f43ad6cbbb82aafe90582aceb814509201c503253a8df52fb95c4ad10098bed7",
+      "code_lines": 170,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "ed6e925d7a9d3e2fbae2564f754dbf0c03ffd0b1805d6bdc29435076d37f12e9",
+    "lakefile.toml": "c0e89f2ea0c5b7781e12545e496a9f95979a055c4ed502a4d9b89b1c77504a62"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "GoldbachResidueCoverings.residueVectors_mutant",
+      "GoldbachResidueCoverings.rootState_mutant",
+      "GoldbachResidueCoverings.strictCoversUpTo_mutant",
+      "GoldbachResidueCoverings.relaxedReach_ground",
+      "GoldbachResidueCoverings.bestGain_ground",
+      "GoldbachResidueCoverings.strictReach_mutant",
+      "GoldbachResidueCoverings.wit53Str_ground",
+      "GoldbachResidueCoverings.oddPrimeCount_mutant",
+      "GoldbachResidueCoverings.leastGoldbachPrime_ground",
+      "GoldbachResidueCoverings.residueVectors_ground",
+      "GoldbachResidueCoverings.leastUncoveredStrict_mutant",
+      "GoldbachResidueCoverings.primorial_mutant",
+      "GoldbachResidueCoverings.partitionChild_ground",
+      "GoldbachResidueCoverings.ZStrict_mutant",
+      "GoldbachResidueCoverings.capacitySum_ground",
+      "GoldbachResidueCoverings.wit41Rel_ground",
+      "GoldbachResidueCoverings.prevOddPrime_mutant",
+      "GoldbachResidueCoverings.oddPrimesUpTo_ground",
+      "GoldbachResidueCoverings.strictCovers_mutant",
+      "GoldbachResidueCoverings.relaxedCovers_mutant",
+      "GoldbachResidueCoverings.pairedJacobsthal_ground",
+      "GoldbachResidueCoverings.paired_jacobsthal_upper_bound_nonvacuous",
+      "GoldbachResidueCoverings.relaxedCoversUpTo_ground",
+      "GoldbachResidueCoverings.bnbRefutation_ground",
+      "GoldbachResidueCoverings.paper_prop_crt_lift_nonvacuous",
+      "GoldbachResidueCoverings.relaxedCoversUpTo_mutant",
+      "GoldbachResidueCoverings.exists_uncovered_odd_prime_nonvacuous",
+      "GoldbachResidueCoverings.strictCovers_ground",
+      "GoldbachResidueCoverings.ZStrict_ground",
+      "GoldbachResidueCoverings.zStar_mutant",
+      "GoldbachResidueCoverings.isPairedCoprimeWindow_mutant",
+      "GoldbachResidueCoverings.wit41Rel_mutant",
+      "GoldbachResidueCoverings.leastUncoveredRelaxed_ground",
+      "GoldbachResidueCoverings.leastUncoveredRelaxed_mutant",
+      "GoldbachResidueCoverings.candidateModuli_mutant",
+      "GoldbachResidueCoverings.isComposite_ground",
+      "GoldbachResidueCoverings.stateCompatible_ground",
+      "GoldbachResidueCoverings.wit47Str_ground",
+      "GoldbachResidueCoverings.bnbRefutation_mutant",
+      "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime_nonvacuous",
+      "GoldbachResidueCoverings.evalVec_ground",
+      "GoldbachResidueCoverings.relaxedCovers_ground",
+      "GoldbachResidueCoverings.prevOddPrime_ground",
+      "GoldbachResidueCoverings.strictCoversUpTo_ground",
+      "GoldbachResidueCoverings.extendVec_mutant",
+      "GoldbachResidueCoverings.wit43Str_mutant",
+      "GoldbachResidueCoverings.nthPrime_mutant",
+      "GoldbachResidueCoverings.pairedJacobsthal_mutant",
+      "GoldbachResidueCoverings.primorial_ground",
+      "GoldbachResidueCoverings.wit41Str_mutant",
+      "GoldbachResidueCoverings.zStar_ground",
+      "GoldbachResidueCoverings.wit43Str_ground",
+      "GoldbachResidueCoverings.searchStateFree_mutant",
+      "GoldbachResidueCoverings.searchStateFree_ground",
+      "GoldbachResidueCoverings.partitionChild_mutant",
+      "GoldbachResidueCoverings.oddPrimeCount_ground",
+      "GoldbachResidueCoverings.hasGoldbachRep_mutant",
+      "GoldbachResidueCoverings.oddPrimesUpTo_mutant",
+      "GoldbachResidueCoverings.evalVec_mutant",
+      "GoldbachResidueCoverings.hasGoldbachRep_ground",
+      "GoldbachResidueCoverings.nthPrime_ground",
+      "GoldbachResidueCoverings.extendVec_ground",
+      "GoldbachResidueCoverings.wit41Str_ground",
+      "GoldbachResidueCoverings.leastGoldbachPrime_mutant",
+      "GoldbachResidueCoverings.candidateModuli_ground",
+      "GoldbachResidueCoverings.leastUncoveredStrict_ground",
+      "GoldbachResidueCoverings.stateCompatible_mutant",
+      "GoldbachResidueCoverings.capacitySum_mutant",
+      "GoldbachResidueCoverings.wit47Str_mutant",
+      "GoldbachResidueCoverings.relaxedReach_mutant",
+      "GoldbachResidueCoverings.bestGain_mutant",
+      "GoldbachResidueCoverings.exists_pairedCoprimeWindow_nonvacuous",
+      "GoldbachResidueCoverings.isComposite_mutant",
+      "GoldbachResidueCoverings.wit53Str_mutant",
+      "GoldbachResidueCoverings.strictReach_ground",
+      "GoldbachResidueCoverings.rootState_ground",
+      "GoldbachResidueCoverings.isPairedCoprimeWindow_ground"
+    ],
+    "nonvacuous_witnesses": 1,
+    "positive_tests": 36,
+    "negative_tests": 36,
+    "errors": []
   }
 }
