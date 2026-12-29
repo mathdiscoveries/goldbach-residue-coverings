@@ -19,10 +19,14 @@ import Mathlib.Tactic
 /-!
 # Exact Residue Coverings of the Odd Primes for Moduli up to 53 — Palomar Challenge Specification
 
-Standalone, Mathlib-only specification of all 16 compared theorems (covering all 5 of 5 proved
+Standalone, Mathlib-only specification of all 18 compared theorems (covering all 5 of 5 proved
 main results, the `h₂(3) = 18` sanity witness, unconditional Dirichlet finiteness, brute-force
-counts, explicit CRT lifts, and worked examples) from *Exact Residue Coverings of the Odd Primes
-for Moduli up to 53*.
+counts, compositeness of `n - p` for four explicit CRT lift values `n`, and the stated conclusions
+of worked examples) from *Exact Residue Coverings of the Odd Primes for Moduli up to 53*. Range,
+evenness and congruence checks of the CRT lifts, and the `y = 7` residue vector `wit7Rel` used in
+the proof of `p(98) = 19`, live in the library and are not part of the compared statements. The
+`y = 41` vectors `wit41Rel` and `wit41Str` of the relaxed-versus-strict worked example, like the
+other headline witnesses, are defined in this file and are part of the comparison.
 
 Every `sorry` below is discharged unconditionally in `Solution.lean` (pure-kernel Lean 4.35 +
 Mathlib, zero `sorry`, zero `native_decide`, standard axioms only).
@@ -216,7 +220,7 @@ def wit53Str : List (ℕ × ℕ) :=
   [(3, 2), (5, 2), (7, 6), (11, 10), (13, 8), (17, 11), (19, 8), (23, 18), (29, 19), (31, 3),
    (37, 14), (41, 31), (43, 34), (47, 23), (53, 8)]
 
-/-! ## 16 Compared Theorems -/
+/-! ## 18 Compared Theorems -/
 
 /-- **Theorem 1 (`thm:exact-values`, complete bundle):** exact values, odd-prime counts, strict
 witnesses `1 ≤ a_q < q`, strict coverage, least uncovered primes, and universal relaxed
@@ -254,7 +258,8 @@ theorem theorem1_exact_values :
     zStar 53 = 607 ∧ ZStrict 53 = 607 := by
   sorry
 
-/-- **Proposition 2 (`prop:small-values`):** exact `z*(y)` and `Z(y)` for `y ≤ 37`. -/
+/-- **Proposition 2 (`prop:small-values`):** exact `z*(y)` and `Z(y)` for
+`y ∈ {3, 5, 7, 11, 13, 17, 19, 29, 37}` (not `y = 23` or `y = 31`). -/
 theorem proposition1_small_values :
     zStar 3 = 3 ∧ ZStrict 3 = 0 ∧
     zStar 5 = 5 ∧ ZStrict 5 = 5 ∧

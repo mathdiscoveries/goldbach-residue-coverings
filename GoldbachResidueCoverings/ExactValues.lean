@@ -19,7 +19,7 @@ Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 
-# Exact Covering Values for All Moduli `y ≤ 53` (Theorem 1, Proposition 1, Witnesses & Worked Examples)
+# Exact Covering Values for the Cutoffs `y ∈ {3, 5, 7, 11, 13, 17, 19, 29, 37, 41, 43, 47, 53}` (Theorem 1, Proposition 2, Witnesses & Worked Examples)
 
 Discharges 100% unconditionally inside Lean 4's pure kernel (zero `sorry`, zero `native_decide`,
 standard 3 axioms only):
@@ -31,7 +31,7 @@ standard 3 axioms only):
    - `z*(43) = Z(43) = 409`,
    - `z*(47) = Z(47) = 491`,
    - `z*(53) = Z(53) = 607`.
-3. **Proposition 1 (`proposition1_small_values`)**:
+3. **Proposition 2 (`proposition1_small_values`)**:
    - Exact `z*(y)` and `Z(y)` across all `y ∈ {3, 5, 7, 11, 13, 17, 19, 29, 37}`,
    - Strict separations `Z(3) = 0 < 3 = z*(3)` and `Z(7) = 11 < 17 = z*(7)`,
    - Plateau identities `z*(20) = z*(19)`, `z*(30) = z*(29)`, `z*(40) = z*(37)`,
@@ -325,7 +325,7 @@ def wit53Str : List (ℕ × ℕ) :=
   [(3, 2), (5, 2), (7, 6), (11, 10), (13, 8), (17, 11), (19, 8), (23, 18), (29, 19), (31, 3),
    (37, 14), (41, 31), (43, 34), (47, 23), (53, 8)]
 
-/-! ## 4. Exact Values for Small Moduli (`y ≤ 37`, Proposition 1) -/
+/-! ## 4. Exact Values for Small Moduli (`y ∈ {3, 5, 7, 11, 13, 17, 19, 29, 37}`, Proposition 2) -/
 
 theorem zStar_3 : zStar 3 = 3 := by
   have hz := prime_and_ge3_of_fast (n := 3) (by omega) rfl
@@ -429,7 +429,7 @@ theorem exact_37 : zStar 37 = 269 ∧ ZStrict 37 = 269 :=
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) (by decide +kernel) check_y37_t271
 
-/-- **Proposition 1 (`prop:small-values`)**: Complete exact determination of `z*(y)` and `Z(y)`
+/-- **Proposition 2 (`prop:small-values`)**: Complete exact determination of `z*(y)` and `Z(y)`
 for `y ∈ {3, 5, 7, 11, 13, 17, 19, 29, 37}`, including strict separations at `y = 3` and `y = 7`. -/
 theorem proposition1_small_values :
     zStar 3 = 3 ∧ ZStrict 3 = 0 ∧
@@ -512,7 +512,8 @@ theorem headline_counts :
       oddPrimeCount_eq_length (N := 331) (by omega)]
   decide +kernel
 
-/-- Table 1 small-modulus counts `k(y)` and covered odd-prime counts `π_odd(z)` for `y ≤ 37`. -/
+/-- Table 1 small-modulus counts `k(y)` and covered odd-prime counts `π_odd(z)` for
+`y ∈ {3, 5, 7, 11, 13, 17, 19, 29, 37}`. -/
 theorem small_table_counts :
     oddPrimeCount 3 = 1 ∧ oddPrimeCount 5 = 2 ∧ oddPrimeCount 7 = 3 ∧ oddPrimeCount 11 = 4 ∧
     oddPrimeCount 13 = 5 ∧ oddPrimeCount 17 = 6 ∧ oddPrimeCount 19 = 7 ∧ oddPrimeCount 29 = 9 ∧
@@ -563,9 +564,10 @@ theorem worked_example_y3 :
     rfl
   exact ⟨hQ, by decide, by decide, isComposite_of_prime_dvd_lt Nat.prime_three (by decide) (by omega)⟩
 
-/-- Worked example 1b (`y = 7`): relaxed vector `(2, 3, 0)` covers all 6 odd primes `≤ 17`,
-misses `19`, lifts to `n = 98 > 17 + 7 = 24` with `98 - p` composite for all odd primes `p ≤ 17`,
-and `98 - 19 = 79` prime, realizing the exact Goldbach record `p(98) = 19`. -/
+/-- Worked example 1b (`y = 7`): the stated conclusion is `p(98) = 19`. The proof uses the
+relaxed vector `(2, 3, 0)`, which covers the 6 odd primes `≤ 17` and lifts to `n = 98`, to show
+`98 - p` composite for every odd prime `p ≤ 17`, and `98 - 19 = 79` is prime. The vector and lift
+are proof ingredients, not part of the statement. -/
 theorem worked_example_y7_goldbach_98 :
     ∃ hgb : HasGoldbachRep 98, leastGoldbachPrime 98 hgb = 19 := by
   have h19 : Nat.Prime 19 := (prime_and_ge3_of_fast (n := 19) (by omega) rfl).1
@@ -735,8 +737,11 @@ theorem coverage_profile_41_and_53 :
     modulusTotalCount 53 8 607 = 3 ∧ modulusUniqueCount wit53Str 53 8 607 = 2 := by
   decide +kernel
 
-/-- Pure-kernel check that an explicit integer `n` is the unique CRT lift in `(z + y, z + y + Q(y)]`
-for witness `qa` (making `n - p` composite for every odd prime `p ≤ z`). -/
+/-- Pure-kernel check of the CRT-lift data only: `Q = Q(y)`, the range `z + y < n ≤ z + y + Q`,
+evenness of `n`, and `n % q = a_q` for every pair `(q, a_q)` in `qa` (uniqueness in the window
+follows from its length `Q(y)`). It does not check coverage: compositeness of `n - p` for odd
+primes `p ≤ z` needs the separate relaxed-coverage premise `checkWitness false qa
+(oddPrimesFastList z) = true` of `crt_lift_composite_of_check`. -/
 def checkCrtLift (y z n Q : ℕ) (qa : List (ℕ × ℕ)) : Bool :=
   Nat.beq (2 * (oddPrimesFastList y).prod) Q &&
   Nat.blt (z + y) n && Nat.ble n (z + y + Q) &&
@@ -774,8 +779,10 @@ theorem crt_lift_composite_of_check {y z n Q : ℕ} {qa : List (ℕ × ℕ)}
     exact hrem
   exact ⟨hprim, hgt, hle, heven, crt_lift_composite hcov hgt hmod⟩
 
-/-- Explicit verified CRT lifts for the four headline Theorem 1 strict coverings (`y = 41, 43, 47, 53`),
-each forcing `n - p` composite for all `65, 79, 93, 110` odd primes `p ≤ z*(y)`. -/
+/-- Compositeness of `n - p` for all `65, 79, 93, 110` odd primes `p ≤ z*(y)`, where `n` is the CRT
+lift of each headline Theorem 1 strict covering (`y = 41, 43, 47, 53`). The statement records only
+compositeness; range, evenness and congruences of each `n` are checked in
+`all_15_crt_lifts_verified`. -/
 theorem headline_crt_lifts_composite :
     (∀ p ∈ oddPrimesUpTo 317, IsComposite (144519147931868 - p)) ∧
     (∀ p ∈ oddPrimesUpTo 409, IsComposite (6814588972726858 - p)) ∧

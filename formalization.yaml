@@ -6,15 +6,17 @@ project:
   description: >-
     Determines exact relaxed and strict odd-prime residue-covering maxima z*(41) = Z(41) = 317,
     z*(43) = Z(43) = 409, z*(47) = Z(47) = 491, and z*(53) = Z(53) = 607 (65, 79, 93, and 110
-    odd primes covered; infeasibility at 331, 419, 499, and 613 certified inside Lean's kernel by
-    compact Farkas and modulus-splitting trees), together with exact values for all smaller moduli
-    y <= 37 including strict separation Z(7) = 11 < 17 = z*(7). Also proves Chinese Remainder
-    Theorem lifting to even n forcing least Goldbach prime p(n) > z, partitioned branch-and-bound
-    soundness, the paired-Jacobsthal upper bound z*(p_n) < h_2(n), and h_2(3) = 18. Pure-kernel
-    Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results (168 audited
-    declarations, 18 compared theorems, zero sorry, zero native_decide, standard axioms only).
-    Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion paper and verification
-    archive: https://mathdiscoveries.org/results/goldbach-residue-coverings.
+    odd primes covered; infeasibility at 331, 419, 499, and 613 kernel-certified by Farkas and
+    modulus-splitting trees), together with exact values for the smaller cutoffs
+    y in {3, 5, 7, 11, 13, 17, 19, 29, 37} (excluding 23 and 31), including strict separation
+    Z(7) = 11 < 17 = z*(7). Also proves that for y >= 3 the even Chinese Remainder Theorem lift n
+    of a covering through z has least Goldbach prime p(n) > z whenever n admits a Goldbach
+    representation, partitioned branch-and-bound soundness, the conditional paired-Jacobsthal bound
+    z*(p_n) < h_2(n) for n >= 3 whenever h_2(n) is even and h_2(n) + 1 < p_{n+1}^2, and
+    h_2(3) = 18. Pure-kernel Lean 4.35 + Mathlib formalization of all 5 proved main results (168
+    audited declarations, 18 compared theorems, zero sorry, zero native_decide, standard axioms
+    only). Unrefereed work produced with AI systems. Paper and verification archive:
+    https://mathdiscoveries.org/results/goldbach-residue-coverings.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +25,7 @@ project:
 
 classification:
   arxiv: ["math.NT"]
-  msc2020: ["11P32", "11A07", "11Y99", "68V20"]
+  msc2020: ["11P32", "11A07", "11Y99"]
 
 sources:
   - title: "Exact Residue Coverings of the Odd Primes for Moduli up to 53"
@@ -35,49 +37,39 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion Draft 2 preprint. All 5 of 5 proved main results (Theorem 1, Proposition 2,
+      Companion version 2 preprint. All 5 of 5 proved main results (Theorem 1, Proposition 2,
       Proposition 3, Lemma 4, and Proposition 5; Conjecture 6 is explicitly open) are formalized
       unconditionally in pure-kernel Lean 4 (168 audited declarations in
-      GoldbachResidueCoverings.VerifyDraft2, 18 compared theorems). Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet
+      GoldbachResidueCoverings.VerifyDraft2, 18 compared theorems). Generated and checked by AI systems. No human mathematician has yet
       refereed the proof.
   - title: "Divisibility in paired progressions, Goldbach's conjecture, and the infinitude of prime pairs"
     authors:
       - "Mario Ziller"
       - "John F. Morack"
-    id: "https://arxiv.org/abs/1706.00317"
+    id: "arXiv:1706.00317"
     type: paper
     location: "https://arxiv.org/abs/1706.00317"
     relationship: background
-    author_endorsement: n/a
-    note: "Ziller and Morack (2017, arXiv:1706.00317) introduce paired residue coverings and the generalized Jacobsthal function h_2(n) for Goldbach-type paired progressions."
-  - title: "A short note on the computation of the generalised Jacobsthal function for paired progressions"
-    authors:
-      - "Mario Ziller"
-      - "John F. Morack"
-    id: "https://arxiv.org/abs/1706.03668"
-    type: paper
-    location: "https://arxiv.org/abs/1706.03668"
-    relationship: background
-    author_endorsement: n/a
-    note: "Ziller and Morack (2017, arXiv:1706.03668; OEIS A288815) compute exact values of the paired Jacobsthal function h_2(n)."
+    author_endorsement: not-contacted
+    note: "Paired-progression divisibility framework behind the residue coverings."
   - title: "Computation of Jacobsthal's function h(n) for n < 50"
     authors:
       - "Thomas R. Hagedorn"
     id: "https://doi.org/10.1090/S0025-5718-08-02166-2"
     type: paper
-    location: "https://doi.org/10.1090/S0025-5718-08-02166-2"
+    location: "Mathematics of Computation 78 (2009), no. 266, 1073-1087"
     relationship: background
-    author_endorsement: n/a
-    note: "Hagedorn (2009), Math. Comp. 78(266), 1073-1087 (DOI 10.1090/S0025-5718-08-02166-2), computes Jacobsthal's function h(n) for primorials (OEIS A048670; bibliographic metadata and exact values verified via OpenAlex/OEIS, publisher PDF paywalled)."
-  - title: "OEIS A048670: Jacobsthal's function h(n) evaluated at primorials"
+    author_endorsement: not-contacted
+    note: "Primorial Jacobsthal values used for comparison."
+  - title: "OEIS A048670"
     authors:
       - "OEIS Foundation Inc."
     id: "https://oeis.org/A048670"
     type: other
-    location: "https://oeis.org/A048670"
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A048670"
     relationship: background
-    author_endorsement: n/a
-    note: "OEIS A048670 (alongside A288815 and A072753) records Jacobsthal's primorial covering function compared against the odd-prime covering function studied here."
+    author_endorsement: not-contacted
+    note: "Jacobsthal function of the primorials, for comparison."
   - title: "Long gaps between primes"
     authors:
       - "Kevin Ford"
@@ -91,15 +83,16 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background reference on large prime gaps cited in the companion paper."
-  - title: "A note on the least prime in an arithmetic progression"
+  - title: "On the least prime in certain arithmetic progressions"
     authors:
+      - "Andrew Granville"
       - "Carl Pomerance"
-    id: "https://doi.org/10.1016/0022-314X(80)90056-6"
+    id: "https://doi.org/10.1112/jlms/s2-41.2.193"
     type: paper
-    location: "Journal of Number Theory 12 (1980), no. 2, 218-223"
+    location: "Journal of the London Mathematical Society s2-41 (1990), no. 2, 193-200"
     relationship: background
     author_endorsement: not-contacted
-    note: "Full text read (author PDF scan). Classical Jacobsthal-type residue-covering method cited as background in the companion paper."
+    note: "Full text read (author PDF scan). Background covering bounds for the least prime in arithmetic progressions cited in the companion paper."
   - title: "Unusually large gaps between consecutive primes"
     authors:
       - "Helmut Maier"
@@ -121,16 +114,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Publisher PDF gated and not read; scope and records verified via author project page, bibliographic record, and OEIS A025018/A025019. Background empirical Goldbach verification cited in the companion paper."
-  - title: "On the least prime in certain arithmetic progressions"
+  - title: "A note on the least prime in an arithmetic progression"
     authors:
-      - "Andrew Granville"
       - "Carl Pomerance"
-    id: "https://doi.org/10.1112/jlms/s2-41.2.193"
+    id: "https://doi.org/10.1016/0022-314X(80)90056-6"
     type: paper
-    location: "Journal of the London Mathematical Society s2-41 (1990), no. 2, 193-200"
+    location: "Journal of Number Theory 12 (1980), no. 2, 218-223"
     relationship: background
     author_endorsement: not-contacted
-    note: "Full text read (author PDF scan). Background covering bounds for the least prime in arithmetic progressions cited in the companion paper."
+    note: "Full text read (author PDF scan). Classical Jacobsthal-type residue-covering method cited as background in the companion paper."
   - title: "Additive complements to the primes and large gaps between Romanoff numbers"
     authors:
       - "Artyom Radomskii"
@@ -140,16 +132,30 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Statements read (arXiv v3, abstract and Section 1). Background: for every set B of nonnegative integers, long blocks of integers outside the sums of a prime and an element of B (Theorem 1.1), cited in Section 6 of the companion paper as a neighbouring asymptotic question."
+  - title: "A short note on the computation of the generalised Jacobsthal function for paired progressions"
+    authors:
+      - "Mario Ziller"
+      - "John F. Morack"
+    id: "https://arxiv.org/abs/1706.03668"
+    type: paper
+    location: "Preprint (2017), arXiv:1706.03668"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read (arXiv v1 PDF, 3 pp.). Background computation of the generalized Jacobsthal function for paired progressions cited in the companion paper."
 
 related_formalizations: []
 
 status:
   scope: >-
-    All 18 compared theorems in comparator.json and all 168 public declarations in
-    GoldbachResidueCoverings.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with
-    Mathlib, zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
-    Quot.sound]. sorry_count does not count the sorry bodies of the statements in Challenge.lean,
-    which Solution.lean proves. Conjecture 6 (moduli y >= 59 and asymptotic scaling) remains open.
+    All 18 compared theorems in comparator.json and all 168 public theorems and lemmas
+    explicitly listed in GoldbachResidueCoverings/VerifyDraft2.lean (separate from the
+    library's public definitions and certificate data) compile cleanly under
+    leanprover/lean4:v4.35.0 with Mathlib, zero sorry in Solution.lean and the audited
+    library modules, zero native_decide, and only standard axioms [propext, Classical.choice,
+    Quot.sound]. sorry_count does not count the intentional Palomar Comparator sorry
+    placeholders in Challenge.lean, prepared for post-submission Palomar Comparator
+    verification against Solution.lean.
+    Conjecture 6 (moduli y >= 59 and asymptotic scaling) remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -158,27 +164,44 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel and local Comparator checks."
   spend_usd: "not tracked"
-  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "None on the 5 proved main results; blind cross-family statement-fidelity audits graded all 5 main results exact. Conjecture 6 (y >= 59 and asymptotic scaling) remains open."
+  divergences: "None on the 5 proved main results. GoldbachResidueCoverings/fidelity.json records a per-claim statement-fidelity check by one AI auditor, which graded all 18 compared statements exact. The shipped file is an edited reader export of that audit record: internal identifiers are removed and source digests recomputed (see READER_CHECKSUMS.json), and the auditor justifications on the seven footgun signoffs listed under reader_corrections are superseded by the corrections given there. Three of the auditor's justifications are wrong as written. (1) The pairedJacobsthal note claims an independent recomputation of h_2(3) = 18; no artifact of that recomputation ships, and the shipped evidence for h_2(3) = 18 is the Lean theorem pairedJacobsthal_three. The four other notes that claim recomputed values are attributed to their Lean theorems in the same way. (2) The paper_prop_crt_lift modulo note calls nonzero residues precisely the condition turning a relaxed cover into a strict one; given relaxed coverage they are sufficient but not necessary (y = 5, a(3) = 0, a(5) = 3 strictly covers through z = 3). (3) The prevOddPrime note says a reach of 0 means no odd prime is covered; it means only that 3 is uncovered (y = 3, a(3) = 2 leaves 3 uncovered but covers 5). None of these affects a compared statement. Conjecture 6 (y >= 59 and asymptotic scaling) remains open."
+  reader_corrections:
+    - declaration: pairedJacobsthal
+      kind: junk_value_api
+      note: "No artifact of the independent recomputation ships. The shipped evidence for pairedJacobsthal 3 = 18 is the Lean theorem pairedJacobsthal_three."
+    - declaration: paper_prop_crt_lift
+      kind: modulo_operator
+      note: "Given relaxed coverage, nonzero residues are sufficient but not necessary for a strict cover: y = 5, a(3) = 0, a(5) = 3 strictly covers through z = 3."
+    - declaration: prevOddPrime
+      kind: junk_value_api
+      note: "A value of 0 means only that 3 is uncovered, not that no odd prime is covered: y = 3, a(3) = 2 leaves 3 uncovered but covers 5."
+    - declaration: headline_crt_lifts_composite
+      kind: nat_truncating_sub
+      note: "No artifact of the recomputation ships. The shipped evidence that each n - p is composite is the Lean theorem headline_crt_lifts_composite."
+    - declaration: leastUncoveredRelaxed
+      kind: junk_value_api
+      note: "No artifact of the recomputation ships. The shipped evidence for the C6 and C17 values is the Lean theorems proposition1_small_values and worked_example_y41_relaxed_vs_strict."
+    - declaration: leastUncoveredStrict
+      kind: junk_value_api
+      note: "No artifact of the recomputation ships. The shipped evidence for the values 331, 419, 499 and 613 is the Lean theorem paper_thm_exact_values."
+    - declaration: zStar
+      kind: junk_value_api
+      note: "No artifact of the recomputation ships. The shipped evidence for zStar at y <= 13 is the Lean theorem proposition1_small_values."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
-  notes: >-
-    All 5 proved main results passed independent cross-family statement-fidelity audits and
-    axiom verification in GoldbachResidueCoverings/VerifyDraft2.lean (168/168 declarations). No
-    human mathematician has yet refereed the proof.
+  status: unchecked
+  reviewers: []
+  notes: "Checked via GoldbachResidueCoverings/VerifyDraft2.lean (168 axiom queries; zero sorry, zero native_decide, standard axioms only). Apart from the AI statement-fidelity audit recorded in GoldbachResidueCoverings/fidelity.json, no separate automated or human review is claimed beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "GoldbachResidueCoverings"

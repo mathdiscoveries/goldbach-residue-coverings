@@ -14,7 +14,7 @@ Authors: Tyler B. Hughes
 # Headline Infeasibility Certificate for `y = 53` at `T = 613` (`z*(53) ≤ 607`)
 
 Zero-Mathlib (`Init`-only) pure-kernel infeasibility certificate(s) verified directly by
-kernel reduction (`rfl`), with zero `native_decide` and zero `sorry`.
+kernel reduction (`decide +kernel`), with zero `native_decide` and zero `sorry`.
 -/
 
 @[expose] public section

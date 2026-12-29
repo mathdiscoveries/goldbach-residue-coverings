@@ -110,8 +110,10 @@ theorem paper_thm_exact_values :
 
 /-- **Proposition 3 (`prop:crt-lift`)**: Complete bundled statement of strict–relaxed
 monotonicity, equality under a strict maximizer (and in particular under a nonzero maximizer
-`a_q ≢ 0 (mod q)`), CRT lift existence-and-uniqueness in `(z + y, z + y + Q(y)]`,
-compositeness of `n - p` for all odd primes `p ≤ z`, and `p(n) > z` whenever `y ≥ 3`. -/
+`a_q ≢ 0 (mod q)`), CRT lift existence-and-uniqueness in `(z + y, z + y + Q(y)]` for any
+residue assignment `a`; and, when `a` is a relaxed covering through `z`, compositeness of
+`n - p` for all odd primes `p ≤ z` for every even lift `n > z + y`, together with
+`p(n) > z` when additionally `y ≥ 3` and `n` admits a Goldbach representation. -/
 theorem paper_prop_crt_lift (y z : ℕ) (a : ℕ → ℕ) :
     ZStrict y ≤ zStar y ∧
     (StrictCoversUpTo y a (zStar y) → ZStrict y = zStar y) ∧

@@ -1,0 +1,1112 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "7a01e7e9979ede4fd5c8197955ea322bc0ba222b8c510bd253343c2b018170f9",
+      "source_lines": 35,
+      "reader_sha256": "c0f2f4ff98c6b7f3dec610bb1b0c3d979ad7c58053eccf891c6212858e52c89d",
+      "reader_lines": 60,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "38e7d567d1998d5cd2bd339a922a80cfcc41321aa92b8c45ae9c700afbae5418",
+      "source_lines": 355,
+      "reader_sha256": "38e7d567d1998d5cd2bd339a922a80cfcc41321aa92b8c45ae9c700afbae5418",
+      "reader_lines": 355,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f8e047be4baf68e6a8487cfb8bbd81a54e0cc97ee438a8aad22aa2c41e69291f",
+      "dossier_code_sha256": "90bee9a027397b125c19f73402b46ed5f1ac504bca14ccfaffabb732fbdc332b",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          128,
+          false,
+          "mod_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings.lean",
+      "source_sha256": "31cdce9bcfa4d466aa3c93a3c72d863e2997dea9c46a1114dc4d116a8d5df641",
+      "source_lines": 39,
+      "reader_sha256": "31cdce9bcfa4d466aa3c93a3c72d863e2997dea9c46a1114dc4d116a8d5df641",
+      "reader_lines": 39,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "fe1936b64915c72fd1be5c6c8c44a700d97bf851c9e70f4019725f57f487ef7d",
+      "dossier_code_sha256": "e0e7c205570b4ec52aa20c0a687d9589e126c88bb58a0a92ac02d2c476fd0e69",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/Cert41.lean",
+      "source_sha256": "beec590cf8cc7de728f8b600b5d8fd4306a44f62c002dc4943b0ccf8d4990275",
+      "source_lines": 120,
+      "reader_sha256": "beec590cf8cc7de728f8b600b5d8fd4306a44f62c002dc4943b0ccf8d4990275",
+      "reader_lines": 120,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e0142ccfb60fe2bcd156de43f7c7832c1caedd57a864d90286cfa8dbb915682c",
+      "dossier_code_sha256": "cc9ff83646ad0f971b0fc48cd4f8e4326c5258215eb31cbce4df8ea20a1ca3b9",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/Cert43.lean",
+      "source_sha256": "7bd302dd87c32d944ab1f2ea68db4f1056a054b59fc17db34a852439f78fb1d2",
+      "source_lines": 134,
+      "reader_sha256": "7bd302dd87c32d944ab1f2ea68db4f1056a054b59fc17db34a852439f78fb1d2",
+      "reader_lines": 134,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "15497e17f4f6d590e665c7f44d0f3d74057f1aaf091522b1073552be0b66fe87",
+      "dossier_code_sha256": "ae3862369b5eb6ec3bc430712c13b96038b7025fc11b8a51209bbf0567c70651",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/Cert47.lean",
+      "source_sha256": "0b5c314d9d3c21ee4e00a7c938db1aaace532673bc8ea76adae62bebe17d419b",
+      "source_lines": 139,
+      "reader_sha256": "0b5c314d9d3c21ee4e00a7c938db1aaace532673bc8ea76adae62bebe17d419b",
+      "reader_lines": 139,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7aea09375b94828a257e9c982bfac29489707a7cc22db1942f1b6717c45beabf",
+      "dossier_code_sha256": "230959634b5f12a2bc5dddf566d997bd04adb85d8d63fd60d66b9eda9c6e029b",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/Cert53.lean",
+      "source_sha256": "433e267e0005e10f354d23bf332fb0b8961a25aa5d0a9b53d1625f692b03f589",
+      "source_lines": 168,
+      "reader_sha256": "433e267e0005e10f354d23bf332fb0b8961a25aa5d0a9b53d1625f692b03f589",
+      "reader_lines": 168,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1b878686ed11b551dfb658c370aafa23d3766636c10d67da76cb0568e6c0afe7",
+      "dossier_code_sha256": "7b45d982309dc225365ebc92d5e7640c479138d212e4e00d6bdee8e60b33e127",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/CertKernel.lean",
+      "source_sha256": "64166019fc86f61e8ea9a94e745255414ea5050d56cf27434adb9b31df254494",
+      "source_lines": 586,
+      "reader_sha256": "64166019fc86f61e8ea9a94e745255414ea5050d56cf27434adb9b31df254494",
+      "reader_lines": 586,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5b497b84b0bd5e3dd873cda23646d5ebe0576cf3b8a596879fc6372e482081ed",
+      "dossier_code_sha256": "33ab57b55015ad6cabca47a2371cd3615be2bbdb9331b62d95411feb60c85c39",
+      "dossier_doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ],
+        [
+          128,
+          false,
+          "mod_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "mod_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          431,
+          false,
+          "decl_doc"
+        ],
+        [
+          443,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/CertSmall.lean",
+      "source_sha256": "d3d3bc0a9551b5f62bb4bdbd65394aa4af6370db1e2e433e46864aef1c829e29",
+      "source_lines": 229,
+      "reader_sha256": "d3d3bc0a9551b5f62bb4bdbd65394aa4af6370db1e2e433e46864aef1c829e29",
+      "reader_lines": 229,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e14b1781830c6280f89afe413bf9bf38074109ed1bea7ae4a73fecdf4e70fb86",
+      "dossier_code_sha256": "ed100163108c83ed355f6d76b20158cd6129920af27bab384418a40f6c397731",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/ExactValues.lean",
+      "source_sha256": "5a5c1167ab50b6323e42e06f19222d778d55f97f11108f5da592d3a7872315be",
+      "source_lines": 823,
+      "reader_sha256": "5a5c1167ab50b6323e42e06f19222d778d55f97f11108f5da592d3a7872315be",
+      "reader_lines": 823,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "57680965d48d5a6bd9adaf656a2527325edced2d8af8a532598a47d5028c6c26",
+      "dossier_code_sha256": "1ad1dc36e49db51ca6e8ab5d6b28923f2e39475c17bec76d1466efb257df6d0b",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "mod_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "mod_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "mod_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          417,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          438,
+          false,
+          "decl_doc"
+        ],
+        [
+          445,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          557,
+          false,
+          "decl_doc"
+        ],
+        [
+          561,
+          false,
+          "decl_doc"
+        ],
+        [
+          563,
+          false,
+          "decl_doc"
+        ],
+        [
+          569,
+          false,
+          "decl_doc"
+        ],
+        [
+          573,
+          false,
+          "decl_doc"
+        ],
+        [
+          578,
+          false,
+          "decl_doc"
+        ],
+        [
+          591,
+          false,
+          "decl_doc"
+        ],
+        [
+          626,
+          false,
+          "decl_doc"
+        ],
+        [
+          643,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/PaperDraft2.lean",
+      "source_sha256": "1ec6a7b06e50da24e36257e179c25a61bb8c64b1ac0f5243cc7b0699ebab7892",
+      "source_lines": 254,
+      "reader_sha256": "1ec6a7b06e50da24e36257e179c25a61bb8c64b1ac0f5243cc7b0699ebab7892",
+      "reader_lines": 254,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ddda327d3463134d800b0b1f02c65f3829414ba970483a65face7acad0ee8047",
+      "dossier_code_sha256": "2e4be2c154007862f18a16911b61a7ae1fc0a019b77f67ffa23b5f154eb29e42",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "mod_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "mod_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/Sanity.lean",
+      "source_sha256": "1c4e0c86351445ba77a5ccb0199dade7bc92b19024396a6028f0081718d8bcf2",
+      "source_lines": 314,
+      "reader_sha256": "1c4e0c86351445ba77a5ccb0199dade7bc92b19024396a6028f0081718d8bcf2",
+      "reader_lines": 314,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "bd6562b229db36e54c756d52a72b49651c574dbaf55f6a54a7f13b78602f277a",
+      "dossier_code_sha256": "86e3075ec366de74c63838dbe20d7afd6d3012b1ba5aa3594df67b6d8edfc5ce",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/Structural.lean",
+      "source_sha256": "030d065cf2c88e24ccc02a9c6c9d34629ae2a1b4a2138d0120c3588666a0345b",
+      "source_lines": 760,
+      "reader_sha256": "030d065cf2c88e24ccc02a9c6c9d34629ae2a1b4a2138d0120c3588666a0345b",
+      "reader_lines": 760,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9d7e92e7686eb197c431c101769cd96180ec1fa707295328f3a6be8d25c36a04",
+      "dossier_code_sha256": "c466014e4cf2cb5ca18f468457c97db61693223b4680cc43cb57551188d8a011",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "mod_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          521,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/VerifyDraft2.lean",
+      "source_sha256": "f42546ba8aeefe06604283e9cac4176d9b8b970c8c27e5591715cacedab52fad",
+      "source_lines": 201,
+      "reader_sha256": "f42546ba8aeefe06604283e9cac4176d9b8b970c8c27e5591715cacedab52fad",
+      "reader_lines": 201,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "0556d8cbf7dd40edc043e9459e983510d9d0f9b49febde9a67334fcf2647fc46",
+      "dossier_code_sha256": "f43ad6cbbb82aafe90582aceb814509201c503253a8df52fb95c4ad10098bed7",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GoldbachResidueCoverings/fidelity.json",
+      "source_sha256": "9cda17eff511cc3898e2d1028c500aba3423f5a18337a1bca1b422abe0df439c",
+      "source_lines": 309,
+      "reader_sha256": "e99909a2f792c3d0ba0f204aa2571235bf61cc33c6663e40f414fc3d8f6d5a71",
+      "reader_lines": 277,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "GoldbachResidueCoverings/receipt.json",
+      "source_sha256": "39caf0dedd64291b32546e6e2493a9431cc6ba1be4b14f09045b3de6cab948a8",
+      "source_lines": 3614,
+      "reader_sha256": "44fd3dccaaaf2a283feed4457ecf6cc6a0279d14909a0de8944f5cfab4bcedb3",
+      "reader_lines": 3344,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "6bf9806b1b49c566dbdc69a5f640b4e914b03fd885c50a2e8d3f457e33100c14",
+      "source_lines": 35,
+      "reader_sha256": "94a6c49e569b28518da01700a0ddb2856635c330184745ff6bd3f372a32c7699",
+      "reader_lines": 37,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "3c662048abb22d2c2f978c21008b9d6a937c1c6f7aa991fb7d255909f7d7f517",
+      "source_lines": 284,
+      "reader_sha256": "784bfcb8600c75061a8f0695549d40a8b76869b919d21e7370ad54512ce07463",
+      "reader_lines": 282,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

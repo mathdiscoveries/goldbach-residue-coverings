@@ -1,0 +1,201 @@
+module
+
+public import GoldbachResidueCoverings
+
+/-!
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+
+# Axiom Verification Audit for `GoldbachResidueCoverings`
+
+Prints the Lean 4 kernel axioms used by 100% of public theorems and lemmas in
+`GoldbachResidueCoverings` (`168` declarations across `CertKernel`, `CertSmall`, `Cert41`,
+`Cert43`, `Cert47`, `Cert53`, `Defs`, `Structural`, `ExactValues`, and `PaperDraft2`).
+
+A clean pure-kernel audit must show ONLY Lean's standard axioms
+(`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`,
+`Lean.trustCompiler`, or any custom axiom.
+-/
+
+-- CertKernel.lean (16 theorems)
+#print axioms GoldbachResidueCoverings.Cert.covers_eq_true
+#print axioms GoldbachResidueCoverings.Cert.memNat_eq_true
+#print axioms GoldbachResidueCoverings.Cert.memNat_eq_false
+#print axioms GoldbachResidueCoverings.Cert.allInLive_sound
+#print axioms GoldbachResidueCoverings.Cert.hitWeightProj_eq_hitWeight
+#print axioms GoldbachResidueCoverings.Cert.projMod_map_one
+#print axioms GoldbachResidueCoverings.Cert.hitWeightProj_map_one
+#print axioms GoldbachResidueCoverings.Cert.maxHitProjAux_map_one
+#print axioms GoldbachResidueCoverings.Cert.maxHitUnif_eq_maxHitW
+#print axioms GoldbachResidueCoverings.Cert.sumMaxHitUnif_eq_sumMaxHitW
+#print axioms GoldbachResidueCoverings.Cert.sumWeights_map_one
+#print axioms GoldbachResidueCoverings.Cert.hitWeight_le_maxHitW
+#print axioms GoldbachResidueCoverings.Cert.checkRefute_sound
+#print axioms GoldbachResidueCoverings.Cert.witnessCovers_eq_true
+#print axioms GoldbachResidueCoverings.Cert.checkWitness_sound
+#print axioms GoldbachResidueCoverings.Cert.evalVec_eq_of_nodup
+
+-- CertSmall.lean (10 theorems)
+#print axioms GoldbachResidueCoverings.Cert.check_y3_t5
+#print axioms GoldbachResidueCoverings.Cert.check_y5_t7
+#print axioms GoldbachResidueCoverings.Cert.check_y7_t13_strict
+#print axioms GoldbachResidueCoverings.Cert.check_y7_t19
+#print axioms GoldbachResidueCoverings.Cert.check_y11_t31
+#print axioms GoldbachResidueCoverings.Cert.check_y13_t43
+#print axioms GoldbachResidueCoverings.Cert.check_y17_t67
+#print axioms GoldbachResidueCoverings.Cert.check_y19_t103
+#print axioms GoldbachResidueCoverings.Cert.check_y29_t181
+#print axioms GoldbachResidueCoverings.Cert.check_y37_t271
+
+-- Cert41.lean, Cert43.lean, Cert47.lean, Cert53.lean (4 theorems)
+#print axioms GoldbachResidueCoverings.Cert.check_y41_t331
+#print axioms GoldbachResidueCoverings.Cert.check_y43_t419
+#print axioms GoldbachResidueCoverings.Cert.check_y47_t499
+#print axioms GoldbachResidueCoverings.Cert.check_y53_t613
+
+-- Defs.lean (56 theorems)
+#print axioms GoldbachResidueCoverings.mem_oddPrimesUpTo
+#print axioms GoldbachResidueCoverings.oddPrimesUpTo_mono
+#print axioms GoldbachResidueCoverings.oddPrimesUpTo_pos
+#print axioms GoldbachResidueCoverings.oddPrimesUpTo_pairwise_coprime
+#print axioms GoldbachResidueCoverings.two_coprime_prod_oddPrimesUpTo
+#print axioms GoldbachResidueCoverings.prod_oddPrimesUpTo_pos
+#print axioms GoldbachResidueCoverings.primorial_pos
+#print axioms GoldbachResidueCoverings.two_dvd_primorial
+#print axioms GoldbachResidueCoverings.dvd_primorial_of_mem
+#print axioms GoldbachResidueCoverings.finset_crt
+#print axioms GoldbachResidueCoverings.finset_crt_unique
+#print axioms GoldbachResidueCoverings.StrictCovers.toRelaxed
+#print axioms GoldbachResidueCoverings.StrictCoversUpTo.toRelaxed
+#print axioms GoldbachResidueCoverings.RelaxedCoversUpTo.mono
+#print axioms GoldbachResidueCoverings.StrictCoversUpTo.mono
+#print axioms GoldbachResidueCoverings.relaxedCovers_to_strict_of_nonzero
+#print axioms GoldbachResidueCoverings.exists_uncovered_odd_prime
+#print axioms GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime
+#print axioms GoldbachResidueCoverings.prevOddPrime_eq_zero_or_odd_prime
+#print axioms GoldbachResidueCoverings.prevOddPrime_lt
+#print axioms GoldbachResidueCoverings.le_prevOddPrime_of_lt
+#print axioms GoldbachResidueCoverings.leastUncoveredRelaxed_spec
+#print axioms GoldbachResidueCoverings.leastUncoveredStrict_spec
+#print axioms GoldbachResidueCoverings.relaxedCovers_of_lt_leastUncovered
+#print axioms GoldbachResidueCoverings.strictCovers_of_lt_leastUncovered
+#print axioms GoldbachResidueCoverings.relaxedReach_covers
+#print axioms GoldbachResidueCoverings.strictReach_covers
+#print axioms GoldbachResidueCoverings.le_relaxedReach_iff
+#print axioms GoldbachResidueCoverings.le_strictReach_iff
+#print axioms GoldbachResidueCoverings.relaxedReach_lt_of_not_covers
+#print axioms GoldbachResidueCoverings.strictReach_lt_of_not_covers
+#print axioms GoldbachResidueCoverings.strictReach_le_relaxedReach
+#print axioms GoldbachResidueCoverings.card_residueVectors
+#print axioms GoldbachResidueCoverings.residueVectors_nonempty
+#print axioms GoldbachResidueCoverings.restrictMod_mem
+#print axioms GoldbachResidueCoverings.relaxedCovers_extend_restrict
+#print axioms GoldbachResidueCoverings.strictCovers_extend_restrict
+#print axioms GoldbachResidueCoverings.relaxedReach_extend_restrict
+#print axioms GoldbachResidueCoverings.strictReach_extend_restrict
+#print axioms GoldbachResidueCoverings.relaxedReach_le_zStar
+#print axioms GoldbachResidueCoverings.strictReach_le_ZStrict
+#print axioms GoldbachResidueCoverings.exists_zStar_maximizer
+#print axioms GoldbachResidueCoverings.exists_ZStrict_maximizer
+#print axioms GoldbachResidueCoverings.zStar_eq_zero_or_odd_prime
+#print axioms GoldbachResidueCoverings.ZStrict_eq_zero_or_odd_prime
+#print axioms GoldbachResidueCoverings.le_zStar_of_covers
+#print axioms GoldbachResidueCoverings.le_ZStrict_of_covers
+#print axioms GoldbachResidueCoverings.zStar_lt_of_infeasible
+#print axioms GoldbachResidueCoverings.ZStrict_lt_of_infeasible
+#print axioms GoldbachResidueCoverings.zStar_eq_of_witness_and_infeasible
+#print axioms GoldbachResidueCoverings.ZStrict_eq_of_witness_and_infeasible
+#print axioms GoldbachResidueCoverings.zStar_eq_of_oddPrimesUpTo_eq
+#print axioms GoldbachResidueCoverings.ZStrict_eq_of_oddPrimesUpTo_eq
+#print axioms GoldbachResidueCoverings.isComposite_of_prime_dvd_lt
+#print axioms GoldbachResidueCoverings.leastGoldbachPrime_spec
+#print axioms GoldbachResidueCoverings.leastGoldbachPrime_le
+
+-- Structural.lean (24 theorems)
+#print axioms GoldbachResidueCoverings.ZStrict_le_zStar
+#print axioms GoldbachResidueCoverings.ZStrict_eq_zStar_of_strict_maximizer
+#print axioms GoldbachResidueCoverings.ZStrict_eq_zStar_of_nonzero_maximizer
+#print axioms GoldbachResidueCoverings.crt_lift_composite
+#print axioms GoldbachResidueCoverings.crt_lift_exists_unique
+#print axioms GoldbachResidueCoverings.crt_lift_leastGoldbachPrime_gt
+#print axioms GoldbachResidueCoverings.proposition2_crt_lift
+#print axioms GoldbachResidueCoverings.stateCompatible_root_iff
+#print axioms GoldbachResidueCoverings.mem_candidateModuli
+#print axioms GoldbachResidueCoverings.nodup_candidateModuli
+#print axioms GoldbachResidueCoverings.bnb_partition_branching
+#print axioms GoldbachResidueCoverings.bnb_no_candidates_infeasible
+#print axioms GoldbachResidueCoverings.bnb_capacity_pruning
+#print axioms GoldbachResidueCoverings.bnb_refutation_sound
+#print axioms GoldbachResidueCoverings.bnb_root_refutation_implies_zStar_lt
+#print axioms GoldbachResidueCoverings.nthPrime_one
+#print axioms GoldbachResidueCoverings.nthPrime_two
+#print axioms GoldbachResidueCoverings.nthPrime_three
+#print axioms GoldbachResidueCoverings.nthPrime_prime
+#print axioms GoldbachResidueCoverings.nthPrime_strictMono
+#print axioms GoldbachResidueCoverings.prime_le_nthPrime_of_lt_succ
+#print axioms GoldbachResidueCoverings.exists_pairedCoprimeWindow
+#print axioms GoldbachResidueCoverings.pairedJacobsthal_spec
+#print axioms GoldbachResidueCoverings.paired_jacobsthal_upper_bound
+
+-- ExactValues.lean (54 theorems)
+#print axioms GoldbachResidueCoverings.isOddPrimeFast_iff
+#print axioms GoldbachResidueCoverings.mem_oddPrimesFastList
+#print axioms GoldbachResidueCoverings.oddPrimesUpTo_eq_toFinset
+#print axioms GoldbachResidueCoverings.nodup_oddPrimesFastList
+#print axioms GoldbachResidueCoverings.oddPrimeCount_eq_length
+#print axioms GoldbachResidueCoverings.prime_and_ge3_of_fast
+#print axioms GoldbachResidueCoverings.gap_of_oddPrimesFastList_eq
+#print axioms GoldbachResidueCoverings.infeasible_relaxed_of_cert
+#print axioms GoldbachResidueCoverings.infeasible_strict_of_cert
+#print axioms GoldbachResidueCoverings.relaxedCoversUpTo_of_checkWitness
+#print axioms GoldbachResidueCoverings.strictCoversUpTo_of_checkWitness
+#print axioms GoldbachResidueCoverings.not_relaxedCovers_of_witnessCovers_false
+#print axioms GoldbachResidueCoverings.not_strictCovers_of_witnessCovers_false
+#print axioms GoldbachResidueCoverings.zStar_3
+#print axioms GoldbachResidueCoverings.ZStrict_3
+#print axioms GoldbachResidueCoverings.ZStrict_3_lt_zStar_3
+#print axioms GoldbachResidueCoverings.exact_5
+#print axioms GoldbachResidueCoverings.zStar_7
+#print axioms GoldbachResidueCoverings.ZStrict_7
+#print axioms GoldbachResidueCoverings.ZStrict_7_lt_zStar_7
+#print axioms GoldbachResidueCoverings.exact_11
+#print axioms GoldbachResidueCoverings.exact_13
+#print axioms GoldbachResidueCoverings.exact_17
+#print axioms GoldbachResidueCoverings.exact_19
+#print axioms GoldbachResidueCoverings.exact_29
+#print axioms GoldbachResidueCoverings.exact_37
+#print axioms GoldbachResidueCoverings.proposition1_small_values
+#print axioms GoldbachResidueCoverings.zStar_plateau_identities
+#print axioms GoldbachResidueCoverings.exact_41
+#print axioms GoldbachResidueCoverings.exact_43
+#print axioms GoldbachResidueCoverings.exact_47
+#print axioms GoldbachResidueCoverings.exact_53
+#print axioms GoldbachResidueCoverings.zStar_41
+#print axioms GoldbachResidueCoverings.ZStrict_41
+#print axioms GoldbachResidueCoverings.zStar_43
+#print axioms GoldbachResidueCoverings.ZStrict_43
+#print axioms GoldbachResidueCoverings.zStar_47
+#print axioms GoldbachResidueCoverings.ZStrict_47
+#print axioms GoldbachResidueCoverings.zStar_53
+#print axioms GoldbachResidueCoverings.ZStrict_53
+#print axioms GoldbachResidueCoverings.theorem1_exact_values
+#print axioms GoldbachResidueCoverings.headline_counts
+#print axioms GoldbachResidueCoverings.small_table_counts
+#print axioms GoldbachResidueCoverings.headline_witnesses_strict_and_details
+#print axioms GoldbachResidueCoverings.brute_force_vector_counts
+#print axioms GoldbachResidueCoverings.worked_example_y3
+#print axioms GoldbachResidueCoverings.worked_example_y7_goldbach_98
+#print axioms GoldbachResidueCoverings.worked_example_y41_relaxed_vs_strict
+#print axioms GoldbachResidueCoverings.headline_least_uncovered
+#print axioms GoldbachResidueCoverings.single_class_perturbations_drop_reach
+#print axioms GoldbachResidueCoverings.coverage_profile_41_and_53
+#print axioms GoldbachResidueCoverings.crt_lift_composite_of_check
+#print axioms GoldbachResidueCoverings.headline_crt_lifts_composite
+#print axioms GoldbachResidueCoverings.all_15_crt_lifts_verified
+
+-- PaperDraft2.lean (4 theorems: Draft 2 wrappers + pairedJacobsthal_three sanity witness)
+#print axioms GoldbachResidueCoverings.paper_thm_exact_values
+#print axioms GoldbachResidueCoverings.paper_prop_crt_lift
+#print axioms GoldbachResidueCoverings.paper_lem_bnb_soundness
+#print axioms GoldbachResidueCoverings.pairedJacobsthal_three

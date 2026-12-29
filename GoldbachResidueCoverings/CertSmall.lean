@@ -10,10 +10,12 @@ Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 
-# Small-Modulus Infeasibility Certificates (`y ≤ 37`, Including Strict `Z(7) ≤ 11`)
+# Small-Modulus Infeasibility Certificates (`y ∈ {3, 5, 7, 11, 13, 17, 19, 29, 37}`, Including
+Strict `Z(7) ≤ 11`)
 
 Zero-Mathlib (`Init`-only) pure-kernel infeasibility certificate(s) verified directly by
-kernel reduction (`rfl`), with zero `native_decide` and zero `sorry`.
+kernel reduction (`rfl` for `y ≤ 29` and strict `Z(7) ≤ 11`, `decide +kernel` for `y = 37`), with
+zero `native_decide` and zero `sorry`.
 -/
 
 @[expose] public section

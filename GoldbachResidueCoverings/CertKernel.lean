@@ -12,11 +12,14 @@ Provides a minimal, zero-Mathlib (`Init`-only) pure-kernel verifier for:
    combining modulus residue-class splitting with nonnegative integer Farkas (LP dual) weighted
    capacity pruning, supporting both relaxed (`strict = false`) and strict (`strict = true`)
    odd-prime residue coverings.
-2. **Explicit covering witness verification (`checkWitness`, `checkStrictWitness`)** and
-   **exact trial-division odd-prime enumeration (`oddPrimesList`)**.
+2. **Explicit covering witness verification (`checkWitness`)**, with `strict = true` for strict
+   coverings. The odd-prime target lists these checkers are run against in the shipped proofs
+   come from the bounded trial-division bridge `oddPrimesFastList` in `ExactValues` (exact for
+   `N ≤ 840`), not from this module.
 
 Every certificate in `CertSmall`, `Cert41`, `Cert43`, `Cert47`, and `Cert53` is discharged by
-pure kernel reduction (`rfl` / `Eq.refl true`), with zero `native_decide` and zero Mathlib load.
+kernel reduction (`rfl` for `y ≤ 29` and strict `Z(7) ≤ 11`; `decide +kernel` for `y = 37` and
+`y = 41, 43, 47, 53`), with zero `native_decide` and zero Mathlib load.
 -/
 
 @[expose] public section

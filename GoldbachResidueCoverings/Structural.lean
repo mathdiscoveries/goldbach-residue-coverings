@@ -19,15 +19,17 @@ Authors: Tyler B. Hughes
 
 Formalizes all three written structural results of Section 3 of
 *Exact Residue Coverings of the Odd Primes for Moduli up to 53*:
-1. **Proposition 2 (`prop:crt-lift`)**: Strict–relaxed monotonicity (`Z(y) ≤ z*(y)`, with equality
-   under a strict or nonzero maximizer) and Chinese Remainder Theorem lifting to a unique even
-   integer `n ∈ (z + y, z + y + Q(y)]` such that `n - p` is composite for every odd prime `p ≤ z`
-   and `p(n) > z` whenever `n` admits a Goldbach representation.
-2. **Lemma 1 (`lem:bnb-soundness`)**: Exact soundness of the paper's smallest-uncovered
+1. **Proposition 3 (`prop:crt-lift`)**: Strict–relaxed monotonicity (`Z(y) ≤ z*(y)`, with equality
+   under a strict or nonzero maximizer); Chinese Remainder Theorem lifting of any residue
+   assignment `a` to a unique even integer `n ∈ (z + y, z + y + Q(y)]`; if `a` is a relaxed
+   covering through `z`, then every even `n > z + y` with `n ≡ a q (mod q)` for all odd primes
+   `q ≤ y` has `n - p` composite for every odd prime `p ≤ z`; and if additionally `y ≥ 3` and
+   `n` admits a Goldbach representation, then `p(n) > z`.
+2. **Lemma 4 (`lem:bnb-soundness`)**: Exact soundness of the paper's smallest-uncovered
    partitioned branch-and-bound formulation `(L, A, B)` — pairwise disjoint child solution sets,
    admissible capacity-sum pruning `∑_{q ∈ F} best(q; L, B) < |L|`, and finite-tree refutation
    implying `z*(y) < T`.
-3. **Proposition 3 (`prop:h2-bound`)**: Unconditional existence of Ziller and Morack's paired
+3. **Proposition 5 (`prop:h2-bound`)**: Unconditional existence of Ziller and Morack's paired
    Jacobsthal function `h₂(n)` and proof that `z*(p_n) < h₂(n)` for every `n ≥ 3` whenever
    `h₂(n)` is even and `h₂(n) + 1 < p_{n+1}^2`.
 -/
@@ -38,15 +40,15 @@ namespace GoldbachResidueCoverings
 
 open Finset
 
-/-! ## 1. Proposition 2 (`prop:crt-lift`): Strict–Relaxed Monotonicity & CRT Lifting -/
+/-! ## 1. Proposition 3 (`prop:crt-lift`): Strict–Relaxed Monotonicity & CRT Lifting -/
 
-/-- **Proposition 2(1), part A**: `Z(y) ≤ z*(y)` for every `y`. -/
+/-- **Proposition 3(1), part A**: `Z(y) ≤ z*(y)` for every `y`. -/
 theorem ZStrict_le_zStar (y : ℕ) : ZStrict y ≤ zStar y := by
   obtain ⟨v, _, hv⟩ := exists_ZStrict_maximizer y
   rw [← hv]
   exact le_trans (strictReach_le_relaxedReach y _) (relaxedReach_le_zStar y _)
 
-/-- **Proposition 2(1), part B**: `Z(y) = z*(y)` whenever some maximizing relaxed covering
+/-- **Proposition 3(1), part B**: `Z(y) = z*(y)` whenever some maximizing relaxed covering
 strictly covers every odd prime `p ≤ z*(y)`. -/
 theorem ZStrict_eq_zStar_of_strict_maximizer {y : ℕ} {a : ℕ → ℕ}
     (hstrict : StrictCoversUpTo y a (zStar y)) :
@@ -56,7 +58,7 @@ theorem ZStrict_eq_zStar_of_strict_maximizer {y : ℕ} {a : ℕ → ℕ}
   · rw [h0]; exact Nat.zero_le _
   · exact le_ZStrict_of_covers hp h3 hstrict
 
-/-- **Proposition 2(1), corollary**: `Z(y) = z*(y)` whenever some maximizing relaxed covering
+/-- **Proposition 3(1), corollary**: `Z(y) = z*(y)` whenever some maximizing relaxed covering
 has `a q % q ≠ 0` for every odd prime `q ≤ y`. -/
 theorem ZStrict_eq_zStar_of_nonzero_maximizer {y : ℕ} {a : ℕ → ℕ}
     (hmax : RelaxedCoversUpTo y a (zStar y))
@@ -65,7 +67,7 @@ theorem ZStrict_eq_zStar_of_nonzero_maximizer {y : ℕ} {a : ℕ → ℕ}
   ZStrict_eq_zStar_of_strict_maximizer
     (fun p hp => relaxedCovers_to_strict_of_nonzero hnz (hmax p hp))
 
-/-- **Proposition 2(2), compositeness**: if `a` covers every odd prime `p ≤ z` (even relaxed),
+/-- **Proposition 3(2), compositeness**: if `a` covers every odd prime `p ≤ z` (even relaxed),
 then for every even `n > z + y` satisfying `n ≡ a q [MOD q]` for all `q ∈ 𝒫_y`, the difference
 `n - p` is composite for every odd prime `p ≤ z`. -/
 theorem crt_lift_composite {y z n : ℕ} {a : ℕ → ℕ}
@@ -84,7 +86,7 @@ theorem crt_lift_composite {y z n : ℕ} {a : ℕ → ℕ}
   have hlt : q < n - p := by omega
   exact isComposite_of_prime_dvd_lt hqp hdvd hlt
 
-/-- **Proposition 2(2), unique CRT lift in `(z + y, z + y + Q(y)]`**:
+/-- **Proposition 3(2), unique CRT lift in `(z + y, z + y + Q(y)]`**:
 for any `y` and `z` and any residue vector `a`, there is a unique integer `n` in
 `(z + y, z + y + Q(y)]` satisfying `n ≡ 0 [MOD 2]` and `∀ q ∈ 𝒫_y, n ≡ a q [MOD q]`. -/
 theorem crt_lift_exists_unique (y z : ℕ) (a : ℕ → ℕ) :
@@ -143,7 +145,7 @@ theorem crt_lift_exists_unique (y z : ℕ) (a : ℕ → ℕ) :
     have hzero : n' - n = 0 := Nat.eq_zero_of_dvd_of_lt hdvd hltQ
     omega
 
-/-- **Proposition 2(2), least Goldbach prime lower bound**: for any even `n > z + y` (with `y ≥ 3`)
+/-- **Proposition 3(2), least Goldbach prime lower bound**: for any even `n > z + y` (with `y ≥ 3`)
 lifted from a covering `a` reaching `z`, every Goldbach prime `p` with `n - p` prime satisfies
 `z < p`, and hence `z < leastGoldbachPrime n h`. -/
 theorem crt_lift_leastGoldbachPrime_gt {y z n : ℕ} {a : ℕ → ℕ}
@@ -168,7 +170,7 @@ theorem crt_lift_leastGoldbachPrime_gt {y z n : ℕ} {a : ℕ → ℕ}
   · have hp_mem : p ∈ oddPrimesUpTo z := mem_oddPrimesUpTo.mpr ⟨hspec.1, hp3, hle⟩
     exact (crt_lift_composite hcov hn_gt hmod p hp_mem).2 hspec.2.1
 
-/-- **Proposition 2 (`prop:crt-lift`, bundled statement)**:
+/-- **Proposition 3 (`prop:crt-lift`, bundled statement)**:
 (1) `Z(y) ≤ z*(y)` with equality whenever some maximizing relaxed covering strictly covers up to `z*(y)` (in particular whenever `a q % q ≠ 0` for all `q ∈ 𝒫_y`);
 (2) any covering reaching `z` lifts to a unique even `n ∈ (z + y, z + y + Q(y)]` with `n - p` composite for all odd primes `p ≤ z` and `z < leastGoldbachPrime n hgb` whenever `y ≥ 3` and `n` admits a Goldbach representation. -/
 theorem proposition2_crt_lift (y z : ℕ) (a : ℕ → ℕ) :
@@ -187,7 +189,7 @@ theorem proposition2_crt_lift (y z : ℕ) (a : ℕ → ℕ) :
      ⟨crt_lift_composite hcov hgt hmod,
       fun hy hgb => crt_lift_leastGoldbachPrime_gt hy hcov hgt heven hmod hgb⟩⟩
 
-/-! ## 2. Lemma 1 (`lem:bnb-soundness`): Partitioned Branch-and-Bound Soundness -/
+/-! ## 2. Lemma 4 (`lem:bnb-soundness`): Partitioned Branch-and-Bound Soundness -/
 
 /-- Search state `(L, A, B)` for `(y, T)` in Section 3:
 - `L ⊆ 𝒫_T` is the set of currently uncovered odd-prime targets;
@@ -206,7 +208,9 @@ def SearchState.free {y T : ℕ} (s : SearchState y T) : Finset ℕ :=
   oddPrimesUpTo y \ s.D
 
 /-- A residue vector `a : ℕ → ℕ` (evaluated modulo `q`) is compatible with search state `s` if:
-- `a q % q = s.A q % q` for all `q ∈ s.D` (with canonical `s.A q < q`, this is `a q % q = s.A q`);
+- `a q % q = s.A q` for all `q ∈ s.D`, comparing against the raw stored residue (a state with
+  some `s.A q ≥ q` therefore admits no compatible vector on that coordinate; the search stores
+  canonical residues `s.A q < q`);
 - `a q % q ∉ s.B q` for all `q ∈ s.free`;
 - every `p ∈ s.L` is covered by some free modulus `q ∈ s.free` (`p % q = a q % q`). -/
 def StateCompatible {y T : ℕ} (s : SearchState y T) (a : ℕ → ℕ) : Prop :=
@@ -261,7 +265,7 @@ def partitionChild {y T : ℕ} (s : SearchState y T) (t : ℕ)
           ((Finset.mem_filter.mp ((Finset.mem_sort (· ≤ ·)).mp (List.getElem_mem j.2))).1)).1)
         (fun h => s.hD h) }
 
-/-- **Lemma 1(1) (`lem:bnb-soundness`, Partition Branching)**:
+/-- **Lemma 4(1) (`lem:bnb-soundness`, Partition Branching)**:
 for `t ∈ s.L` (in particular `t = min s.L`), the set of compatible vectors of `s` is the
 **disjoint union** of the compatible sets of `partitionChild s t j` over `j : Fin r`. -/
 theorem bnb_partition_branching {y T : ℕ} (s : SearchState y T) {t : ℕ} (ht : t ∈ s.L) :
@@ -400,7 +404,7 @@ theorem bnb_partition_branching {y T : ℕ} (s : SearchState y T) {t : ℕ} (ht 
     simp only [hq1_take, ↓reduceIte, Finset.mem_insert, not_or] at hban
     exact hban.1 ha1
 
-/-- **Lemma 1(1), empty-candidates corollary**: if `t ∈ s.L` has no non-forbidden candidate
+/-- **Lemma 4(1), empty-candidates corollary**: if `t ∈ s.L` has no non-forbidden candidate
 modulus (`(candidateModuli s t).length = 0`), then no vector is compatible with `s`. -/
 theorem bnb_no_candidates_infeasible {y T : ℕ} (s : SearchState y T) {t : ℕ} (ht : t ∈ s.L)
     (hzero : (candidateModuli s t).length = 0) :
@@ -417,7 +421,7 @@ def bestGain (q : ℕ) (L : Finset ℕ) (B : Finset ℕ) : ℕ :=
 def capacitySum {y T : ℕ} (s : SearchState y T) : ℕ :=
   ∑ q ∈ s.free, bestGain q s.L (s.B q)
 
-/-- **Lemma 1(2) (`lem:bnb-soundness`, Admissible Capacity Pruning)**:
+/-- **Lemma 4(2) (`lem:bnb-soundness`, Admissible Capacity Pruning)**:
 if `∑_{q ∈ F} best(q; L, B) < |L|`, then no vector is compatible with `s`. -/
 theorem bnb_capacity_pruning {y T : ℕ} (s : SearchState y T)
     (hcap : capacitySum s < s.L.card) :
@@ -447,7 +451,7 @@ inductive BnBRefutation (y T : ℕ) : SearchState y T → Prop where
         BnBRefutation y T (partitionChild s (s.L.min' hL) j)) :
       BnBRefutation y T s
 
-/-- **Lemma 1 (Global Soundness)**: if a finite B&B refutation tree refutes state `s`, then
+/-- **Lemma 4 (Global Soundness)**: if a finite B&B refutation tree refutes state `s`, then
 no vector is compatible with `s`. -/
 theorem bnb_refutation_sound {y T : ℕ} {s : SearchState y T} (h : BnBRefutation y T s) :
     ∀ a : ℕ → ℕ, ¬ StateCompatible s a := by
@@ -459,7 +463,7 @@ theorem bnb_refutation_sound {y T : ℕ} {s : SearchState y T} (h : BnBRefutatio
     obtain ⟨j, hj⟩ := ((bnb_partition_branching s hmin_mem).1 a).mp hcomp
     exact ih j a hj
 
-/-- **Lemma 1 (Corollary for `z*(y)`)**: a finite B&B refutation tree at the root `(𝒫_T, ∅, ∅)`
+/-- **Lemma 4 (Corollary for `z*(y)`)**: a finite B&B refutation tree at the root `(𝒫_T, ∅, ∅)`
 proves `z*(y) < T`. -/
 theorem bnb_root_refutation_implies_zStar_lt {y T : ℕ} (hT : Nat.Prime T) (h3 : 3 ≤ T)
     (h : BnBRefutation y T (rootState y T)) :
@@ -468,7 +472,7 @@ theorem bnb_root_refutation_implies_zStar_lt {y T : ℕ} (hT : Nat.Prime T) (h3 
   intro a hcov
   exact bnb_refutation_sound h a (stateCompatible_root_iff.mpr hcov)
 
-/-! ## 3. Proposition 3 (`prop:h2-bound`): Paired-Jacobsthal Upper Bound `z*(p_n) < h₂(n)` -/
+/-! ## 3. Proposition 5 (`prop:h2-bound`): Paired-Jacobsthal Upper Bound `z*(p_n) < h₂(n)` -/
 
 /-- The 1-indexed `n`-th prime (`p_1 = 2, p_2 = 3, p_3 = 5, ...`), with `nthPrime 0 = 0`. -/
 noncomputable def nthPrime (n : ℕ) : ℕ :=
@@ -654,7 +658,7 @@ open Classical in
 theorem pairedJacobsthal_spec (n : ℕ) : IsPairedCoprimeWindow n (pairedJacobsthal n) :=
   Nat.find_spec (exists_pairedCoprimeWindow n)
 
-/-- **Proposition 3 (`prop:h2-bound`)**:
+/-- **Proposition 5 (`prop:h2-bound`)**:
 Let `n ≥ 3` (so `p_n ≥ 5`). If `h₂(n)` is even and `h₂(n) + 1 < p_{n+1}^2`, then
 `z*(p_n) < h₂(n)`. -/
 theorem paired_jacobsthal_upper_bound {n : ℕ} (hn : 3 ≤ n)

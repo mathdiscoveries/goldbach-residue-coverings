@@ -6,7 +6,7 @@
     }
   ],
   "title": "Exact Residue Coverings of the Odd Primes for Moduli up to 53 (Lean 4 Formalization)",
-  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results (168 audited declarations in GoldbachResidueCoverings.VerifyDraft2, 16 compared theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only). Conjecture 6 (moduli y >= 59 and asymptotic scaling) remains open. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results (168 public theorems and lemmas explicitly listed in GoldbachResidueCoverings/VerifyDraft2.lean, 18 compared theorems stated in Challenge.lean with intentional Palomar Comparator sorry placeholders and proved in Solution.lean, prepared for post-submission Palomar Comparator verification; zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only). Conjecture 6 (moduli y >= 59 and asymptotic scaling) remains open. AI systems generated and checked this work. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -24,7 +24,37 @@
       "identifier": "https://mathdiscoveries.org/results/goldbach-residue-coverings",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.1090/S0025-5718-08-02166-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/jams/876",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/jlms/s2-41.2.193",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9947-1990-0972703-X",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0025-5718-2013-02787-1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0022-314X(80)90056-6",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }
