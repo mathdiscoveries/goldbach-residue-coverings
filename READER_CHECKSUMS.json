@@ -1080,7 +1080,7 @@
       "path": "GoldbachResidueCoverings/fidelity.json",
       "source_sha256": "9cda17eff511cc3898e2d1028c500aba3423f5a18337a1bca1b422abe0df439c",
       "source_lines": 309,
-      "reader_sha256": "e99909a2f792c3d0ba0f204aa2571235bf61cc33c6663e40f414fc3d8f6d5a71",
+      "reader_sha256": "fee7ecac3de77595ad96fc6cefccddc2f36c42333fe99af66a650c3c3eb4ccd1",
       "reader_lines": 277,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },

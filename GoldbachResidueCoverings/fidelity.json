@@ -235,7 +235,7 @@
     {
       "kind": "junk_value_api",
       "declaration": "GoldbachResidueCoverings.pairedJacobsthal",
-      "justification": "Nat.find over IsPairedCoprimeWindow n m, with existence from the compared theorem exists_pairedCoprimeWindow (C3). The predicate builds in 1 <= m, so the result is the genuine least positive window length and never a default. I checked externally (not included in this standalone package) pairedJacobsthal 3 = 18 by exhausting all same-parity residue pairs mod 30."
+      "justification": "Nat.find over IsPairedCoprimeWindow n m, with existence from the compared theorem exists_pairedCoprimeWindow (C3). The predicate builds in 1 <= m, so the result is the genuine least positive window length and never a default. I checked externally pairedJacobsthal 3 = 18 by exhausting all same-parity residue pairs mod 30."
     },
     {
       "kind": "modulo_operator",
