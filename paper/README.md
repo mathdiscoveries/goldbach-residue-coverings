@@ -4,17 +4,18 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact computation for goldbach-residue-coverings, Draft 4. | Sections 1, 3, 4, 7 | 21 s |
+| `paper/compute.py` | Hermetic exact computation for goldbach-residue-coverings, Draft 4. | Sections 1, 3, 4, 7 | 25 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## How to run
 
 Start Python programs with `python3` from the directory containing the program.
-The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. The `numbers.json` that they gave is the copy here, not the original that Checksums names beside it.
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-30-v9 of the paper.
+These files belong to the edition 2027-01-01-v10 of the paper.
+<!-- edition folder 2027-01-01-v10 -->
 
 ## Checksums
 
