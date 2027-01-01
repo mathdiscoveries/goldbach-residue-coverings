@@ -18,12 +18,12 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Int.GCD
 
 /-!
-# Exact Residue Coverings of the Odd Primes for Moduli up to 53 — Palomar Challenge Specification
+# Goldbach: exact residue coverings for moduli up to 53 — Palomar Challenge Specification
 
 Standalone, Mathlib-only specification of all 18 compared theorems (covering all 5 of 5 proved
 main results, the `h₂(3) = 18` sanity witness, unconditional Dirichlet finiteness, brute-force
 counts, compositeness of `n - p` for four explicit CRT lift values `n`, and the stated conclusions
-of worked examples) from *Exact Residue Coverings of the Odd Primes for Moduli up to 53*. Range,
+of worked examples) from *Goldbach: exact residue coverings for moduli up to 53*. Range,
 evenness and congruence checks of the CRT lifts, and the `y = 7` residue vector `wit7Rel` used in
 the proof of `p(98) = 19`, live in the library and are not part of the compared statements. The
 `y = 41` vectors `wit41Rel` and `wit41Str` of the relaxed-versus-strict worked example, like the

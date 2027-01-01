@@ -26,7 +26,7 @@ Authors: Tyler B. Hughes
 # Draft 2 Paper Statement Wrappers & `h₂(3) = 18` Sanity Witness (`GoldbachResidueCoverings.PaperDraft2`)
 
 Provides single-declaration wrappers matching every numbered theorem, proposition,
-and lemma of Draft 2 of *Exact Residue Coverings of the Odd Primes for Moduli up to 53*:
+and lemma of Draft 2 of *Goldbach: exact residue coverings for moduli up to 53*:
 - `paper_thm_exact_values` (`thm:exact-values`, Theorem 1),
 - `proposition1_small_values` (`prop:small-values`, Proposition 2; already in `ExactValues.lean`),
 - `paper_prop_crt_lift` (`prop:crt-lift`, Proposition 3),

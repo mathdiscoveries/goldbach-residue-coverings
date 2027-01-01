@@ -26,9 +26,9 @@ Authors: Tyler B. Hughes
 # Core Definitions for Goldbach Residue Coverings (`z*(y)`, `Z(y)`, and `p(n)`)
 
 Formalizes the standing definitions of Section 2 of
-*Exact Residue Coverings of the Odd Primes for Moduli up to 53*:
+*Goldbach: exact residue coverings for moduli up to 53*:
 - `oddPrimesUpTo x`: the set `𝒫_x = {q odd prime : q ≤ x}` and cardinality `k(x) = |𝒫_x|`;
-- `primorial y`: `Q(y) = 2 * ∏_{3 ≤ q ≤ y} q`;
+- `primorial y`: `Q(y) = 2 * ∏_{q ∈ 𝒫_y} q`, the product over the odd primes `q ≤ y`;
 - `RelaxedCovers`, `StrictCovers`, `RelaxedCoversUpTo`, `StrictCoversUpTo`;
 - Unconditional finiteness via Dirichlet's theorem (`exists_uncovered_odd_prime`);
 - Exact reach functions `relaxedReach` (`ρ*(a)`) and `strictReach` (`ρ(a)`), and the finite maxima
@@ -49,7 +49,7 @@ open Finset
 def oddPrimesUpTo (x : ℕ) : Finset ℕ :=
   (Finset.Icc 3 x).filter Nat.Prime
 
-/-- Number of odd primes `≤ x`, matching `k(x) = |𝒫_x| = π(x) - 1`. -/
+/-- Number of odd primes `≤ x`, `k(x) = |𝒫_x|`, which is `π(x) - 1` for `x ≥ 2`. -/
 def oddPrimeCount (x : ℕ) : ℕ :=
   (oddPrimesUpTo x).card
 
@@ -532,9 +532,9 @@ theorem ZStrict_lt_of_infeasible {y T : ℕ}
   rw [← hv]
   exact strictReach_lt_of_not_covers hT h3 (hinf (extendVec y v))
 
-/-- Exact determination criterion for `z*(y)`: if `z` is an odd prime covered by some vector,
-`T` is an odd prime with no odd prime strictly between `z` and `T`, and no vector covers up to `T`,
-then `z*(y) = z`. -/
+/-- Exact determination criterion for `z*(y)`: if `z` is an odd prime and some vector covers every
+odd prime `p ≤ z`, `T` is an odd prime with no odd prime strictly between `z` and `T`, and no vector
+covers every odd prime `p ≤ T`, then `z*(y) = z`. -/
 theorem zStar_eq_of_witness_and_infeasible {y z T : ℕ}
     (hz : Nat.Prime z) (hz3 : 3 ≤ z) (hT : Nat.Prime T) (hT3 : 3 ≤ T)
     (hgap : ∀ p, Nat.Prime p → 3 ≤ p → p < T → p ≤ z)
@@ -564,7 +564,7 @@ theorem ZStrict_eq_of_witness_and_infeasible {y z T : ℕ}
   · have hle : ZStrict y ≤ z := hgap (ZStrict y) hp h3 hlt
     omega
 
-/-- Both `z*(y)` and `Z(y)` depend only on `𝒫_y`. -/
+/-- `z*(y)` depends only on `𝒫_y`; `ZStrict_eq_of_oddPrimesUpTo_eq` below is the same for `Z(y)`. -/
 theorem zStar_eq_of_oddPrimesUpTo_eq {y₁ y₂ : ℕ}
     (heq : oddPrimesUpTo y₁ = oddPrimesUpTo y₂) : zStar y₁ = zStar y₂ := by
   have hcov : ∀ a p, RelaxedCovers y₁ a p ↔ RelaxedCovers y₂ a p := by

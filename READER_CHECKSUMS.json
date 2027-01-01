@@ -3,11 +3,19 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "8669ae46a1ed53588e8994bf2d5ef40cab044061584861e7f1b4cfe19f95e3e0",
+      "source_lines": 60,
+      "reader_sha256": "3f6737d28bd2b31983089550a95260da380a4ad437ceb1e6a008f9c4b69bc862",
+      "reader_lines": 90,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "GoldbachResidueCoverings.lean",
-      "source_sha256": "31cdce9bcfa4d466aa3c93a3c72d863e2997dea9c46a1114dc4d116a8d5df641",
-      "source_lines": 39,
-      "reader_sha256": "31cdce9bcfa4d466aa3c93a3c72d863e2997dea9c46a1114dc4d116a8d5df641",
-      "reader_lines": 39,
+      "source_sha256": "7497bca153fb7ae965b0e31736647a1c67c06c884b760ff325a7046bf9c9d1f2",
+      "source_lines": 40,
+      "reader_sha256": "7497bca153fb7ae965b0e31736647a1c67c06c884b760ff325a7046bf9c9d1f2",
+      "reader_lines": 40,
       "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "fe1936b64915c72fd1be5c6c8c44a700d97bf851c9e70f4019725f57f487ef7d",
       "dossier_code_sha256": "e0e7c205570b4ec52aa20c0a687d9589e126c88bb58a0a92ac02d2c476fd0e69",
@@ -552,31 +560,31 @@
       "path": "GoldbachResidueCoverings/fidelity.json",
       "source_sha256": "73333ec89857b9f8c8cd2199d8a0df3cb9355af20e8644851964f252f0508f45",
       "source_lines": 339,
-      "reader_sha256": "8a719ee95c54cef60e75aaf46a094aa2f9160cf583dbbbc084b5d556d2bf7e3d",
-      "reader_lines": 321,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "f0bd3739e487e6d14be14c94aa1033bb7945cc574ce0986fd44bddfca5ad53fe",
+      "reader_lines": 322,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "GoldbachResidueCoverings/receipt.json",
-      "source_sha256": "aa4737b2e12505e0e9c3b5ef842310458213883cf33aaa01fa4f222502618903",
-      "source_lines": 3811,
-      "reader_sha256": "829f0bf33e096e75567ffa0e77283660b5af9961aa98d11f2254c67d8932a952",
-      "reader_lines": 3491,
+      "source_sha256": "f824954b0808ca3f66f1c2b724f3b1ee1c785068a9b65de5d6a5a43111a98608",
+      "source_lines": 3830,
+      "reader_sha256": "b3b831a7444144914b691c10e2956cf8831f02d28b9532bf00a5af93bc8a60be",
+      "reader_lines": 3492,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "a9b3982cdf3cac7cb35daaac123a166802024a7ef2ce19ad07dbf7f5702dfcb9",
-      "source_lines": 35,
-      "reader_sha256": "a83849ebc23100b639bd70d3393b30cb0f64102e0a9384fa45db17d7d96fc661",
-      "reader_lines": 37,
+      "source_sha256": "3569f75a4a1fec437effca9e569c7788f89fff1937b6a1f657e7c4d8ed17d53a",
+      "source_lines": 41,
+      "reader_sha256": "21fd0ea8ad5048e389bd4b6b49cf1498379d7047128921b0a9a5a78db2da23df",
+      "reader_lines": 43,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "37ffae75e606ac0e0976ac13daf91ed3353f6a1f308ec5e69d77da9188a6f47a",
-      "source_lines": 284,
-      "reader_sha256": "7c7ee1caef44877f73345274b16750fcf8cce9274a8af81b64d7f0f179505615",
+      "source_sha256": "a1a878e5f191b918fd59c5eeb077cf915d36c29b7c5992b96ff7aa388f5e3f4c",
+      "source_lines": 287,
+      "reader_sha256": "59345edf01d571e068e428de5b1d9d39ee0dbc697b02640cfd05a8b9f7750116",
       "reader_lines": 282,
       "summary": "standalone reader metadata export"
     }

@@ -22,7 +22,7 @@ Authors: Tyler B. Hughes
 # Structural Proofs: CRT Lifting, Branch-and-Bound Soundness, and Paired-Jacobsthal Bound
 
 Formalizes all three written structural results of Section 3 of
-*Exact Residue Coverings of the Odd Primes for Moduli up to 53*:
+*Goldbach: exact residue coverings for moduli up to 53*:
 1. **Proposition 3 (`prop:crt-lift`)**: Strict–relaxed monotonicity (`Z(y) ≤ z*(y)`, with equality
    under a strict or nonzero maximizer); Chinese Remainder Theorem lifting of any residue
    assignment `a` to a unique even integer `n ∈ (z + y, z + y + Q(y)]`; if `a` is a relaxed
@@ -31,8 +31,8 @@ Formalizes all three written structural results of Section 3 of
    `n` admits a Goldbach representation, then `p(n) > z`.
 2. **Lemma 4 (`lem:bnb-soundness`)**: Exact soundness of the paper's smallest-uncovered
    partitioned branch-and-bound formulation `(L, A, B)` — pairwise disjoint child solution sets,
-   admissible capacity-sum pruning `∑_{q ∈ F} best(q; L, B) < |L|`, and finite-tree refutation
-   implying `z*(y) < T`.
+   admissible capacity-sum pruning `∑_{q ∈ F} best(q; L, B) < |L|`, and, for an odd prime `T`,
+   a finite-tree refutation of the root state for `(y, T)` implying `z*(y) < T`.
 3. **Proposition 5 (`prop:h2-bound`)**: Unconditional existence of Ziller and Morack's paired
    Jacobsthal function `h₂(n)` and proof that `z*(p_n) < h₂(n)` for every `n ≥ 3` whenever
    `h₂(n)` is even and `h₂(n) + 1 < p_{n+1}^2`.
@@ -476,7 +476,7 @@ theorem bnb_root_refutation_implies_zStar_lt {y T : ℕ} (hT : Nat.Prime T) (h3 
   intro a hcov
   exact bnb_refutation_sound h a (stateCompatible_root_iff.mpr hcov)
 
-/-! ## 3. Proposition 5 (`prop:h2-bound`): Paired-Jacobsthal Upper Bound `z*(p_n) < h₂(n)` -/
+/-! ## 3. Proposition 5 (`prop:h2-bound`): Conditional Paired-Jacobsthal Bound `z*(p_n) < h₂(n)` -/
 
 /-- The 1-indexed `n`-th prime (`p_1 = 2, p_2 = 3, p_3 = 5, ...`), with `nthPrime 0 = 0`. -/
 noncomputable def nthPrime (n : ℕ) : ℕ :=

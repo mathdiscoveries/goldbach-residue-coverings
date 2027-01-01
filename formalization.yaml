@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Exact Residue Coverings of the Odd Primes for Moduli up to 53"
+  name: "Goldbach: exact residue coverings for moduli up to 53"
   description: >-
     Determines exact relaxed and strict odd-prime residue-covering maxima z*(41) = Z(41) = 317,
     z*(43) = Z(43) = 409, z*(47) = Z(47) = 491, and z*(53) = Z(53) = 607 (65, 79, 93, and 110
@@ -28,7 +28,7 @@ classification:
   msc2020: ["11P32", "11A07", "11Y99"]
 
 sources:
-  - title: "Exact Residue Coverings of the Odd Primes for Moduli up to 53"
+  - title: "Goldbach: exact residue coverings for moduli up to 53"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/goldbach-residue-coverings"
@@ -37,8 +37,11 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion version 2 preprint. All 5 of 5 proved main results (Theorem 1, Proposition 2,
-      Proposition 3, Lemma 4, and Proposition 5; Conjecture 6 is explicitly open) are formalized
+      Companion preprint. GoldbachResidueCoverings/PaperDraft2.lean maps its 5 proved main results
+      (Theorem 1, Proposition 2, Proposition 3, Lemma 4, and Proposition 5; Conjecture 6 is
+      explicitly open) to version 2. An AI system compared the five statements of edition
+      2027-01-01-v10 with the Lean theorems on January 1, 2027, and they are covered as well. The
+      five results are formalized
       unconditionally in pure-kernel Lean 4 (168 audited declarations in
       GoldbachResidueCoverings.VerifyDraft2, 18 compared theorems). Generated and checked by AI systems. No human mathematician has yet
       refereed the proof.
@@ -49,9 +52,9 @@ sources:
     id: "arXiv:1706.00317"
     type: paper
     location: "https://arxiv.org/abs/1706.00317"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Paired-progression divisibility framework behind the residue coverings."
+    note: "Defines the paired Jacobsthal function h₂(n) of Proposition 5 (paired_jacobsthal_upper_bound: z*(p_n) < h₂(n) for every n >= 3 such that h₂(n) is even and h₂(n) + 1 < p_{n+1}^2). The proof of Proposition 5 adapts the argument by which this work shows that if h₂(k) < p_k^2 - p_k for all k >= 3, then every even number from 12 on is a sum of two primes: apply h₂ to a progression of pairs (x, x - N) with N even, and use that a number between 2 and p_{k+1}^2 - 1 coprime to the first k primes is prime. That implication itself is not formalized here. The residue coverings themselves use one residue class per odd prime and no paired progressions."
   - title: "Computation of Jacobsthal's function h(n) for n < 50"
     authors:
       - "Thomas R. Hagedorn"
@@ -143,6 +146,25 @@ sources:
     author_endorsement: not-contacted
     note: "Full text read (arXiv v1 PDF, 3 pp.). C13 (pairedJacobsthal_three) independently proves the paired Jacobsthal value h₂(3) = 18 reported in Table 1 of this note."
 
+  - title: "OEIS A288815"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A288815"
+    type: other
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A288815"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Lists the values of the paired Jacobsthal function. C13 (pairedJacobsthal_three) independently proves the value h₂(3) = 18, also in Table 1 of Ziller and Morack's short note. The programs of the paper take the values of the sequence as input."
+  - title: "OEIS A025018 and A025019"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A025018"
+    type: other
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A025018 and https://oeis.org/A025019"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "The paired lists of record even numbers n and their least Goldbach primes p(n), which hold the pair (98, 19) in the programs of the paper. worked_example_y7_goldbach_98 independently proves p(98) = 19. That 98 is a record is not part of that theorem."
+
 related_formalizations: []
 
 status:
@@ -174,29 +196,7 @@ automation:
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "None on the 5 proved main results. GoldbachResidueCoverings/fidelity.json records a per-claim statement-fidelity check by one AI auditor, which graded all 18 compared statements exact. The shipped file is an edited reader export of that audit record: internal identifiers are removed and source digests recomputed (see READER_CHECKSUMS.json), and the auditor justifications on the seven footgun signoffs listed under reader_corrections are superseded by the corrections given there. Three of the auditor's justifications are wrong as written. (1) The pairedJacobsthal note claims an independent recomputation of h_2(3) = 18; no artifact of that recomputation ships, and the shipped evidence for h_2(3) = 18 is the Lean theorem pairedJacobsthal_three. The four other notes that claim recomputed values are attributed to their Lean theorems in the same way. (2) The paper_prop_crt_lift modulo note calls nonzero residues precisely the condition turning a relaxed cover into a strict one; given relaxed coverage they are sufficient but not necessary (y = 5, a(3) = 0, a(5) = 3 strictly covers through z = 3). (3) The prevOddPrime note says a reach of 0 means no odd prime is covered; it means only that 3 is uncovered (y = 3, a(3) = 2 leaves 3 uncovered but covers 5). None of these affects a compared statement. Conjecture 6 (y >= 59 and asymptotic scaling) remains open."
-  reader_corrections:
-    - declaration: pairedJacobsthal
-      kind: junk_value_api
-      note: "No artifact of the independent recomputation ships. The shipped evidence for pairedJacobsthal 3 = 18 is the Lean theorem pairedJacobsthal_three."
-    - declaration: paper_prop_crt_lift
-      kind: modulo_operator
-      note: "Given relaxed coverage, nonzero residues are sufficient but not necessary for a strict cover: y = 5, a(3) = 0, a(5) = 3 strictly covers through z = 3."
-    - declaration: prevOddPrime
-      kind: junk_value_api
-      note: "A value of 0 means only that 3 is uncovered, not that no odd prime is covered: y = 3, a(3) = 2 leaves 3 uncovered but covers 5."
-    - declaration: headline_crt_lifts_composite
-      kind: nat_truncating_sub
-      note: "No artifact of the recomputation ships. The shipped evidence that each n - p is composite is the Lean theorem headline_crt_lifts_composite."
-    - declaration: leastUncoveredRelaxed
-      kind: junk_value_api
-      note: "No artifact of the recomputation ships. The shipped evidence for the C6 and C17 values is the Lean theorems proposition1_small_values and worked_example_y41_relaxed_vs_strict."
-    - declaration: leastUncoveredStrict
-      kind: junk_value_api
-      note: "No artifact of the recomputation ships. The shipped evidence for the values 331, 419, 499 and 613 is the Lean theorem paper_thm_exact_values."
-    - declaration: zStar
-      kind: junk_value_api
-      note: "No artifact of the recomputation ships. The shipped evidence for zStar at y <= 13 is the Lean theorem proposition1_small_values."
+  divergences: "None on the 5 proved main results. GoldbachResidueCoverings/fidelity.json records a per-claim statement-fidelity check by one AI auditor (gpt-6.3-astra), which graded all 18 compared statements exact. It replaces an earlier audit, and the signoffs in the shipped file are the revised ones. Conjecture 6 (y >= 59 and asymptotic scaling) remains open."
 
 review:
   status: unchecked

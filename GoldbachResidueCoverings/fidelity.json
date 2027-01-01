@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "63357118fab52c24b08153027904fd36a9b2b603fe811810a0eebed3aa176beb",
+  "sources_sha256": "4f87385192934549f43f7688f76b21d061f7623bb4b2ad3ccee144f1f82a9f5e",
   "scope": {
     "axiom_reports": 168,
     "compared_theorems": 18,
@@ -317,5 +317,6 @@
       "kind": "junk_value_api",
       "justification": "The all-zero vector belongs to residueVectors y for every y, including when there are no coordinates. exists_zStar_maximizer proves attainment of the relaxed supremum."
     }
-  ]
+  ],
+  "shipped_source_files": 14
 }
