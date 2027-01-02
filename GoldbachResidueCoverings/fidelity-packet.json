@@ -1,0 +1,624 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "s",
+              "type": "GoldbachResidueCoverings.SearchState y T"
+            },
+            {
+              "binder": "explicit",
+              "name": "hcap",
+              "type": "GoldbachResidueCoverings.capacitySum s < s.L.card"
+            }
+          ],
+          "name": "GoldbachResidueCoverings.BnBRefutation.capacityPrune",
+          "type": "∀ {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T),\n  GoldbachResidueCoverings.capacitySum s < s.L.card → GoldbachResidueCoverings.BnBRefutation y T s"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "s",
+              "type": "GoldbachResidueCoverings.SearchState y T"
+            },
+            {
+              "binder": "explicit",
+              "name": "hL",
+              "type": "s.L.Nonempty"
+            },
+            {
+              "binder": "explicit",
+              "name": "hchildren",
+              "type": "∀ (j : Fin (GoldbachResidueCoverings.candidateModuli s (s.L.min' hL)).length), GoldbachResidueCoverings.BnBRefutation y T (GoldbachResidueCoverings.partitionChild s (s.L.min' hL) j)"
+            }
+          ],
+          "name": "GoldbachResidueCoverings.BnBRefutation.branch",
+          "type": "∀ {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) (hL : s.L.Nonempty),\n  (∀ (j : Fin (GoldbachResidueCoverings.candidateModuli s (s.L.min' hL)).length),\n      GoldbachResidueCoverings.BnBRefutation y T (GoldbachResidueCoverings.partitionChild s (s.L.min' hL) j)) →\n    GoldbachResidueCoverings.BnBRefutation y T s"
+        }
+      ],
+      "kind": "inductive",
+      "name": "GoldbachResidueCoverings.BnBRefutation",
+      "type": "(y T : ℕ) → GoldbachResidueCoverings.SearchState y T → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.Cert.evalVec",
+      "type": "List (ℕ × ℕ) → ℕ → ℕ",
+      "value": "fun (qa : List (ℕ × ℕ)) (q : ℕ) => List.foldr (fun (x : ℕ × ℕ) (acc : ℕ) => if x.1.beq q = true then x.2 else acc) 0 qa"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.HasGoldbachRep",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => ∃ (p : ℕ), Nat.Prime p ∧ Nat.Prime (n - p) ∧ p ≤ n"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.IsComposite",
+      "type": "ℕ → Prop",
+      "value": "fun (m : ℕ) => 4 ≤ m ∧ ¬Nat.Prime m"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.IsPairedCoprimeWindow",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (n m : ℕ) =>\n  1 ≤ m ∧\n    ∀ (a b : ℤ),\n      2 ∣ b - a →\n        ∃ (i : ℕ),\n          1 ≤ i ∧\n            i ≤ m ∧\n              (a + ↑i).gcd ↑(GoldbachResidueCoverings.primorial (GoldbachResidueCoverings.nthPrime n)) = 1 ∧\n                (b + ↑i).gcd ↑(GoldbachResidueCoverings.primorial (GoldbachResidueCoverings.nthPrime n)) = 1",
+      "value_typed": "fun (n m : ℕ) =>\n  1 ≤ m ∧\n    ∀ (a b : ℤ),\n      2 ∣ b - a →\n        ∃ (i : ℕ),\n          1 ≤ i ∧\n            i ≤ m ∧\n              (a + (↑i : ℤ)).gcd (↑(GoldbachResidueCoverings.primorial (GoldbachResidueCoverings.nthPrime n)) : ℤ) = 1 ∧\n                (b + (↑i : ℤ)).gcd (↑(GoldbachResidueCoverings.primorial (GoldbachResidueCoverings.nthPrime n)) : ℤ) = 1"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.RelaxedCovers",
+      "type": "ℕ → (ℕ → ℕ) → ℕ → Prop",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) (p : ℕ) => ∃ q ∈ GoldbachResidueCoverings.oddPrimesUpTo y, p ≡ a q [MOD q]"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.RelaxedCoversUpTo",
+      "type": "ℕ → (ℕ → ℕ) → ℕ → Prop",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) (z : ℕ) =>\n  ∀ p ∈ GoldbachResidueCoverings.oddPrimesUpTo z, GoldbachResidueCoverings.RelaxedCovers y a p"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "L",
+              "type": "Finset ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "D",
+              "type": "Finset ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "A",
+              "type": "ℕ → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "B",
+              "type": "ℕ → Finset ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "hL",
+              "type": "L ⊆ GoldbachResidueCoverings.oddPrimesUpTo T"
+            },
+            {
+              "binder": "explicit",
+              "name": "hD",
+              "type": "D ⊆ GoldbachResidueCoverings.oddPrimesUpTo y"
+            }
+          ],
+          "name": "GoldbachResidueCoverings.SearchState.mk",
+          "type": "{y T : ℕ} →\n  (L D : Finset ℕ) →\n    (ℕ → ℕ) →\n      (ℕ → Finset ℕ) →\n        L ⊆ GoldbachResidueCoverings.oddPrimesUpTo T →\n          D ⊆ GoldbachResidueCoverings.oddPrimesUpTo y → GoldbachResidueCoverings.SearchState y T"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "L",
+          "projection": "GoldbachResidueCoverings.SearchState.L",
+          "type": "Finset ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "D",
+          "projection": "GoldbachResidueCoverings.SearchState.D",
+          "type": "Finset ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "A",
+          "projection": "GoldbachResidueCoverings.SearchState.A",
+          "type": "ℕ → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "B",
+          "projection": "GoldbachResidueCoverings.SearchState.B",
+          "type": "ℕ → Finset ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "hL",
+          "projection": "GoldbachResidueCoverings.SearchState.hL",
+          "type": "L ⊆ GoldbachResidueCoverings.oddPrimesUpTo T"
+        },
+        {
+          "binder": "explicit",
+          "name": "hD",
+          "projection": "GoldbachResidueCoverings.SearchState.hD",
+          "type": "D ⊆ GoldbachResidueCoverings.oddPrimesUpTo y"
+        }
+      ],
+      "kind": "structure",
+      "name": "GoldbachResidueCoverings.SearchState",
+      "type": "ℕ → ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.SearchState.free",
+      "type": "{y T : ℕ} → GoldbachResidueCoverings.SearchState y T → Finset ℕ",
+      "value": "fun {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) => GoldbachResidueCoverings.oddPrimesUpTo y \\ s.D"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.StateCompatible",
+      "type": "{y T : ℕ} → GoldbachResidueCoverings.SearchState y T → (ℕ → ℕ) → Prop",
+      "value": "fun {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) (a : ℕ → ℕ) =>\n  (∀ q ∈ s.D, a q % q = s.A q) ∧ (∀ q ∈ s.free, a q % q ∉ s.B q) ∧ ∀ p ∈ s.L, ∃ q ∈ s.free, p ≡ a q [MOD q]"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.StrictCovers",
+      "type": "ℕ → (ℕ → ℕ) → ℕ → Prop",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) (p : ℕ) => ∃ q ∈ GoldbachResidueCoverings.oddPrimesUpTo y, q ≠ p ∧ p ≡ a q [MOD q]"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.StrictCoversUpTo",
+      "type": "ℕ → (ℕ → ℕ) → ℕ → Prop",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) (z : ℕ) =>\n  ∀ p ∈ GoldbachResidueCoverings.oddPrimesUpTo z, GoldbachResidueCoverings.StrictCovers y a p"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.ZStrict",
+      "type": "ℕ → ℕ",
+      "value": "fun (y : ℕ) =>\n  (GoldbachResidueCoverings.residueVectors y).sup fun (v : ↥(GoldbachResidueCoverings.oddPrimesUpTo y) → ℕ) =>\n    GoldbachResidueCoverings.strictReach y (GoldbachResidueCoverings.extendVec y v)"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.bestGain",
+      "type": "ℕ → Finset ℕ → Finset ℕ → ℕ",
+      "value": "fun (q : ℕ) (L B : Finset ℕ) => {a ∈ Finset.range q | a ∉ B}.sup fun (a : ℕ) => {p ∈ L | p % q = a}.card"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.candidateModuli",
+      "type": "{y T : ℕ} → GoldbachResidueCoverings.SearchState y T → ℕ → List ℕ",
+      "value": "fun {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) (t : ℕ) =>\n  {q ∈ s.free | t % q ∉ s.B q}.sort fun (x1 x2 : ℕ) => x1 ≤ x2"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.capacitySum",
+      "type": "{y T : ℕ} → GoldbachResidueCoverings.SearchState y T → ℕ",
+      "value": "fun {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) =>\n  ∑ q ∈ s.free, GoldbachResidueCoverings.bestGain q s.L (s.B q)"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.extendVec",
+      "type": "(y : ℕ) → (↥(GoldbachResidueCoverings.oddPrimesUpTo y) → ℕ) → ℕ → ℕ",
+      "value": "fun (y : ℕ) (v : ↥(GoldbachResidueCoverings.oddPrimesUpTo y) → ℕ) (q : ℕ) =>\n  if h : q ∈ GoldbachResidueCoverings.oddPrimesUpTo y then v ⟨q, h⟩ else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "GoldbachResidueCoverings.instDecidableRelaxedCovers.eq_1",
+          "statement": "∀ (y : ℕ) (a : ℕ → ℕ) (p : ℕ), GoldbachResidueCoverings.instDecidableRelaxedCovers y a p = { decide := decide (∃ (a_1 : ℕ) (_ : a_1 ∈ GoldbachResidueCoverings.oddPrimesUpTo y), (fun (q : ℕ) => p ≡ a q [MOD q]) a_1), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "GoldbachResidueCoverings.instDecidableRelaxedCovers",
+      "type": "(y : ℕ) → (a : ℕ → ℕ) → (p : ℕ) → Decidable (GoldbachResidueCoverings.RelaxedCovers y a p)",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) (p : ℕ) =>\n  {\n    decide :=\n      decide (∃ (a_1 : ℕ) (_ : a_1 ∈ GoldbachResidueCoverings.oddPrimesUpTo y), (fun (q : ℕ) => p ≡ a q [MOD q]) a_1),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "GoldbachResidueCoverings.instDecidableStrictCovers.eq_1",
+          "statement": "∀ (y : ℕ) (a : ℕ → ℕ) (p : ℕ), GoldbachResidueCoverings.instDecidableStrictCovers y a p = { decide := decide (∃ (a_1 : ℕ) (_ : a_1 ∈ GoldbachResidueCoverings.oddPrimesUpTo y), (fun (q : ℕ) => q ≠ p ∧ p ≡ a q [MOD q]) a_1), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "GoldbachResidueCoverings.instDecidableStrictCovers",
+      "type": "(y : ℕ) → (a : ℕ → ℕ) → (p : ℕ) → Decidable (GoldbachResidueCoverings.StrictCovers y a p)",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) (p : ℕ) =>\n  {\n    decide :=\n      decide\n        (∃ (a_1 : ℕ) (_ : a_1 ∈ GoldbachResidueCoverings.oddPrimesUpTo y),\n          (fun (q : ℕ) => q ≠ p ∧ p ≡ a q [MOD q]) a_1),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.leastGoldbachPrime",
+      "type": "(n : ℕ) → GoldbachResidueCoverings.HasGoldbachRep n → ℕ",
+      "value": "fun (n : ℕ) (h : GoldbachResidueCoverings.HasGoldbachRep n) => Nat.find h"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.leastUncoveredRelaxed",
+      "type": "ℕ → (ℕ → ℕ) → ℕ",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) => Nat.find ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.leastUncoveredStrict",
+      "type": "ℕ → (ℕ → ℕ) → ℕ",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) => Nat.find ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.nthPrime",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n = 0 then 0 else Nat.nth Nat.Prime (n - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.oddPrimeCount",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => (GoldbachResidueCoverings.oddPrimesUpTo x).card"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.oddPrimesUpTo",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (x : ℕ) => Finset.filter Nat.Prime (Finset.Icc 3 x)"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.pairedJacobsthal",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => Nat.find ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "GoldbachResidueCoverings.partitionChild.eq_1",
+          "statement": "∀ {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) (t : ℕ) (j : Fin (GoldbachResidueCoverings.candidateModuli s t).length), GoldbachResidueCoverings.partitionChild s t j = { L := {p ∈ s.L | p % (GoldbachResidueCoverings.candidateModuli s t)[j] ≠ t % (GoldbachResidueCoverings.candidateModuli s t)[j]}, D := insert (GoldbachResidueCoverings.candidateModuli s t)[j] s.D, A := Function.update s.A (GoldbachResidueCoverings.candidateModuli s t)[j] (t % (GoldbachResidueCoverings.candidateModuli s t)[j]), B := fun (q : ℕ) => if q ∈ List.take (↑j : ℕ) (GoldbachResidueCoverings.candidateModuli s t) then insert (t % q) (s.B q) else s.B q, hL := ⋯, hD := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.partitionChild",
+      "type": "{y T : ℕ} →\n  (s : GoldbachResidueCoverings.SearchState y T) →\n    (t : ℕ) → Fin (GoldbachResidueCoverings.candidateModuli s t).length → GoldbachResidueCoverings.SearchState y T",
+      "value": "fun {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) (t : ℕ)\n    (j : Fin (GoldbachResidueCoverings.candidateModuli s t).length) =>\n  let cands := GoldbachResidueCoverings.candidateModuli s t;\n  let qj := cands[j];\n  { L := {p ∈ s.L | p % qj ≠ t % qj}, D := insert qj s.D, A := Function.update s.A qj (t % qj),\n    B := fun (q : ℕ) => if q ∈ List.take (↑j) cands then insert (t % q) (s.B q) else s.B q, hL := ⋯, hD := ⋯ }",
+      "value_typed": "fun {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) (t : ℕ)\n    (j : Fin (GoldbachResidueCoverings.candidateModuli s t).length) =>\n  let cands := GoldbachResidueCoverings.candidateModuli s t;\n  let qj := cands[j];\n  { L := {p ∈ s.L | p % qj ≠ t % qj}, D := insert qj s.D, A := Function.update s.A qj (t % qj),\n    B := fun (q : ℕ) => if q ∈ List.take (↑j : ℕ) cands then insert (t % q) (s.B q) else s.B q, hL := ⋯, hD := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.prevOddPrime",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => (Finset.filter Nat.Prime (Finset.Ico 3 m)).sup id"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.primorial",
+      "type": "ℕ → ℕ",
+      "value": "fun (y : ℕ) => 2 * ∏ q ∈ GoldbachResidueCoverings.oddPrimesUpTo y, q"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.relaxedReach",
+      "type": "ℕ → (ℕ → ℕ) → ℕ",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) => GoldbachResidueCoverings.prevOddPrime (GoldbachResidueCoverings.leastUncoveredRelaxed y a)"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.residueVectors",
+      "type": "(y : ℕ) → Finset (↥(GoldbachResidueCoverings.oddPrimesUpTo y) → ℕ)",
+      "value": "fun (y : ℕ) => Fintype.piFinset fun (q : ↥(GoldbachResidueCoverings.oddPrimesUpTo y)) => Finset.range ↑q",
+      "value_typed": "fun (y : ℕ) => Fintype.piFinset fun (q : ↥(GoldbachResidueCoverings.oddPrimesUpTo y)) => Finset.range (↑q : ℕ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "GoldbachResidueCoverings.rootState.eq_1",
+          "statement": "∀ (y T : ℕ), GoldbachResidueCoverings.rootState y T = { L := GoldbachResidueCoverings.oddPrimesUpTo T, D := ∅, A := fun (x : ℕ) => 0, B := fun (x : ℕ) => ∅, hL := ⋯, hD := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.rootState",
+      "type": "(y T : ℕ) → GoldbachResidueCoverings.SearchState y T",
+      "value": "fun (y T : ℕ) =>\n  { L := GoldbachResidueCoverings.oddPrimesUpTo T, D := ∅, A := fun (x : ℕ) => 0, B := fun (x : ℕ) => ∅, hL := ⋯,\n    hD := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.strictReach",
+      "type": "ℕ → (ℕ → ℕ) → ℕ",
+      "value": "fun (y : ℕ) (a : ℕ → ℕ) => GoldbachResidueCoverings.prevOddPrime (GoldbachResidueCoverings.leastUncoveredStrict y a)"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.wit41Rel",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(3, 2), (5, 3), (7, 3), (11, 6), (13, 8), (17, 7), (19, 10), (23, 1), (29, 10), (31, 19), (37, 0), (41, 38)]"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.wit41Str",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(3, 2), (5, 3), (7, 3), (11, 6), (13, 8), (17, 7), (19, 10), (23, 1), (29, 10), (31, 6), (37, 19), (41, 38)]"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.wit43Str",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(3, 1), (5, 3), (7, 1), (11, 4), (13, 11), (17, 13), (19, 17), (23, 18), (29, 21), (31, 14), (37, 5), (41, 19),\n  (43, 11)]"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.wit47Str",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(3, 2), (5, 2), (7, 5), (11, 2), (13, 4), (17, 3), (19, 14), (23, 7), (29, 2), (31, 8), (37, 3), (41, 29), (43, 30),\n  (47, 40)]"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.wit53Str",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(3, 2), (5, 2), (7, 6), (11, 10), (13, 8), (17, 11), (19, 8), (23, 18), (29, 19), (31, 3), (37, 14), (41, 31),\n  (43, 34), (47, 23), (53, 8)]"
+    },
+    {
+      "kind": "def",
+      "name": "GoldbachResidueCoverings.zStar",
+      "type": "ℕ → ℕ",
+      "value": "fun (y : ℕ) =>\n  (GoldbachResidueCoverings.residueVectors y).sup fun (v : ↥(GoldbachResidueCoverings.oddPrimesUpTo y) → ℕ) =>\n    GoldbachResidueCoverings.relaxedReach y (GoldbachResidueCoverings.extendVec y v)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "GoldbachResidueCoverings.HasGoldbachRep",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.StateCompatible",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.ZStrict",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.bestGain",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.bestGain",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.candidateModuli",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.headline_crt_lifts_composite",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.leastGoldbachPrime",
+      "details": [
+        "Nat.find"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.leastGoldbachPrime",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.leastUncoveredRelaxed",
+      "details": [
+        "Nat.find"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.leastUncoveredStrict",
+      "details": [
+        "Nat.find"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.nthPrime",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.pairedJacobsthal",
+      "details": [
+        "Nat.find"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.paper_prop_crt_lift",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.paper_prop_crt_lift",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.partitionChild",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.prevOddPrime",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.worked_example_y3",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.worked_example_y3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GoldbachResidueCoverings.zStar",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "GoldbachResidueCoverings.ZStrict_3_lt_zStar_3",
+      "statement": "GoldbachResidueCoverings.ZStrict 3 < GoldbachResidueCoverings.zStar 3",
+      "statement_sha256": "ac9b409210aa3fa30bbe069ba91406a513c4c3c7e7df466379aebf439a3e0818"
+    },
+    {
+      "name": "GoldbachResidueCoverings.ZStrict_7_lt_zStar_7",
+      "statement": "GoldbachResidueCoverings.ZStrict 7 < GoldbachResidueCoverings.zStar 7",
+      "statement_sha256": "ddfbf2182d739d3d62a0e9b5ca0587555e9bbe168ac06932f0a16e8dcd04c802"
+    },
+    {
+      "name": "GoldbachResidueCoverings.brute_force_vector_counts",
+      "statement": "(GoldbachResidueCoverings.residueVectors 3).card = 3 ∧ (GoldbachResidueCoverings.residueVectors 5).card = 15 ∧ (GoldbachResidueCoverings.residueVectors 7).card = 105 ∧ (GoldbachResidueCoverings.residueVectors 11).card = 1155 ∧ (GoldbachResidueCoverings.residueVectors 13).card = 15015 ∧ (GoldbachResidueCoverings.residueVectors 17).card = 255255",
+      "statement_sha256": "a62eab0497b1c45907e92847566af9a885fb4fe89440f535de93f99ae19472c1"
+    },
+    {
+      "name": "GoldbachResidueCoverings.exists_pairedCoprimeWindow",
+      "statement": "∀ (n : ℕ), ∃ (m : ℕ), GoldbachResidueCoverings.IsPairedCoprimeWindow n m",
+      "statement_sha256": "e2e2c8c0c1db9b52db06583a471739df5978e2b35d5b22eda017c9c8b1ac186a"
+    },
+    {
+      "name": "GoldbachResidueCoverings.exists_strictly_uncovered_odd_prime",
+      "statement": "∀ (y : ℕ) (a : ℕ → ℕ), ∃ (p : ℕ), Nat.Prime p ∧ 3 ≤ p ∧ ¬GoldbachResidueCoverings.StrictCovers y a p",
+      "statement_sha256": "077ae6528333dc18cd3604f41a48b6ec1127cc8c4b2f8afb112f40baf2d2ef75"
+    },
+    {
+      "name": "GoldbachResidueCoverings.exists_uncovered_odd_prime",
+      "statement": "∀ (y : ℕ) (a : ℕ → ℕ), ∃ (p : ℕ), Nat.Prime p ∧ 3 ≤ p ∧ ¬GoldbachResidueCoverings.RelaxedCovers y a p",
+      "statement_sha256": "24715e5a376f31b870bfb9fa218e7b6274def8ab14e2123086082448dd09c343"
+    },
+    {
+      "name": "GoldbachResidueCoverings.headline_crt_lifts_composite",
+      "statement": "(∀ p ∈ GoldbachResidueCoverings.oddPrimesUpTo 317, GoldbachResidueCoverings.IsComposite (144519147931868 - p)) ∧ (∀ p ∈ GoldbachResidueCoverings.oddPrimesUpTo 409, GoldbachResidueCoverings.IsComposite (6814588972726858 - p)) ∧ (∀ p ∈ GoldbachResidueCoverings.oddPrimesUpTo 491, GoldbachResidueCoverings.IsComposite (566671167283642412 - p)) ∧ ∀ p ∈ GoldbachResidueCoverings.oddPrimesUpTo 607, GoldbachResidueCoverings.IsComposite (20515530269698679522 - p)",
+      "statement_sha256": "b94b60a8d24236afad4a64547133268f9a9eea0e770ede002e3922e9a3f8663e"
+    },
+    {
+      "name": "GoldbachResidueCoverings.pairedJacobsthal_three",
+      "statement": "GoldbachResidueCoverings.pairedJacobsthal 3 = 18",
+      "statement_sha256": "7703882e2059878681d69351f318c4547956e2f0c707b7b5c309b6ca5f849c21"
+    },
+    {
+      "name": "GoldbachResidueCoverings.paired_jacobsthal_upper_bound",
+      "statement": "∀ {n : ℕ}, 3 ≤ n → Even (GoldbachResidueCoverings.pairedJacobsthal n) → GoldbachResidueCoverings.pairedJacobsthal n + 1 < GoldbachResidueCoverings.nthPrime (n + 1) ^ 2 → GoldbachResidueCoverings.zStar (GoldbachResidueCoverings.nthPrime n) < GoldbachResidueCoverings.pairedJacobsthal n",
+      "statement_sha256": "725bbc53d241a23002da95b032168d0eb6ccb3dab95a07c3fceb05a3dfb82799"
+    },
+    {
+      "name": "GoldbachResidueCoverings.paper_lem_bnb_soundness",
+      "statement": "(∀ {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T) {t : ℕ}, t ∈ s.L → (∀ (a : ℕ → ℕ), GoldbachResidueCoverings.StateCompatible s a ↔ ∃ (j : Fin (GoldbachResidueCoverings.candidateModuli s t).length), GoldbachResidueCoverings.StateCompatible (GoldbachResidueCoverings.partitionChild s t j) a) ∧ (∀ (j₁ j₂ : Fin (GoldbachResidueCoverings.candidateModuli s t).length), j₁ ≠ j₂ → ∀ (a : ℕ → ℕ), ¬(GoldbachResidueCoverings.StateCompatible (GoldbachResidueCoverings.partitionChild s t j₁) a ∧ GoldbachResidueCoverings.StateCompatible (GoldbachResidueCoverings.partitionChild s t j₂) a)) ∧ ((GoldbachResidueCoverings.candidateModuli s t).length = 0 → ∀ (a : ℕ → ℕ), ¬GoldbachResidueCoverings.StateCompatible s a)) ∧ (∀ {y T : ℕ} (s : GoldbachResidueCoverings.SearchState y T), GoldbachResidueCoverings.capacitySum s < s.L.card → ∀ (a : ℕ → ℕ), ¬GoldbachResidueCoverings.StateCompatible s a) ∧ (∀ {y T : ℕ} {s : GoldbachResidueCoverings.SearchState y T}, GoldbachResidueCoverings.BnBRefutation y T s → ∀ (a : ℕ → ℕ), ¬GoldbachResidueCoverings.StateCompatible s a) ∧ ∀ {y T : ℕ}, Nat.Prime T → 3 ≤ T → GoldbachResidueCoverings.BnBRefutation y T (GoldbachResidueCoverings.rootState y T) → (∀ (a : ℕ → ℕ), ¬GoldbachResidueCoverings.RelaxedCoversUpTo y a T) ∧ GoldbachResidueCoverings.zStar y < T",
+      "statement_sha256": "83828de1d18437d9108e867699d7a0bf0ba7acbb404a3e22e2cb377637473708"
+    },
+    {
+      "name": "GoldbachResidueCoverings.paper_prop_crt_lift",
+      "statement": "∀ (y z : ℕ) (a : ℕ → ℕ), GoldbachResidueCoverings.ZStrict y ≤ GoldbachResidueCoverings.zStar y ∧ (GoldbachResidueCoverings.StrictCoversUpTo y a (GoldbachResidueCoverings.zStar y) → GoldbachResidueCoverings.ZStrict y = GoldbachResidueCoverings.zStar y) ∧ (GoldbachResidueCoverings.RelaxedCoversUpTo y a (GoldbachResidueCoverings.zStar y) → (∀ q ∈ GoldbachResidueCoverings.oddPrimesUpTo y, a q % q ≠ 0) → GoldbachResidueCoverings.ZStrict y = GoldbachResidueCoverings.zStar y) ∧ (∃! n : ℕ, z + y < n ∧ n ≤ z + y + GoldbachResidueCoverings.primorial y ∧ n ≡ 0 [MOD 2] ∧ ∀ q ∈ GoldbachResidueCoverings.oddPrimesUpTo y, n ≡ a q [MOD q]) ∧ (GoldbachResidueCoverings.RelaxedCoversUpTo y a z → ∀ (n : ℕ), z + y < n → n ≡ 0 [MOD 2] → (∀ q ∈ GoldbachResidueCoverings.oddPrimesUpTo y, n ≡ a q [MOD q]) → (∀ p ∈ GoldbachResidueCoverings.oddPrimesUpTo z, GoldbachResidueCoverings.IsComposite (n - p)) ∧ (3 ≤ y → ∀ (hgb : GoldbachResidueCoverings.HasGoldbachRep n), z < GoldbachResidueCoverings.leastGoldbachPrime n hgb))",
+      "statement_sha256": "4b919a09aa5d31e9398f3ec9354085b99a6709017b740d997150d91a24f826cc"
+    },
+    {
+      "name": "GoldbachResidueCoverings.paper_thm_exact_values",
+      "statement": "(GoldbachResidueCoverings.zStar 41 = 317 ∧ GoldbachResidueCoverings.ZStrict 41 = 317 ∧ GoldbachResidueCoverings.zStar 43 = 409 ∧ GoldbachResidueCoverings.ZStrict 43 = 409 ∧ GoldbachResidueCoverings.zStar 47 = 491 ∧ GoldbachResidueCoverings.ZStrict 47 = 491 ∧ GoldbachResidueCoverings.zStar 53 = 607 ∧ GoldbachResidueCoverings.ZStrict 53 = 607) ∧ (GoldbachResidueCoverings.oddPrimeCount 317 = 65 ∧ GoldbachResidueCoverings.oddPrimeCount 409 = 79 ∧ GoldbachResidueCoverings.oddPrimeCount 491 = 93 ∧ GoldbachResidueCoverings.oddPrimeCount 607 = 110) ∧ ((GoldbachResidueCoverings.wit41Str.all fun (x : ℕ × ℕ) => Nat.ble 1 x.2 && x.2.blt x.1) = true ∧ (GoldbachResidueCoverings.wit43Str.all fun (x : ℕ × ℕ) => Nat.ble 1 x.2 && x.2.blt x.1) = true ∧ (GoldbachResidueCoverings.wit47Str.all fun (x : ℕ × ℕ) => Nat.ble 1 x.2 && x.2.blt x.1) = true ∧ (GoldbachResidueCoverings.wit53Str.all fun (x : ℕ × ℕ) => Nat.ble 1 x.2 && x.2.blt x.1) = true) ∧ (GoldbachResidueCoverings.StrictCoversUpTo 41 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit41Str) 317 ∧ GoldbachResidueCoverings.StrictCoversUpTo 43 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit43Str) 409 ∧ GoldbachResidueCoverings.StrictCoversUpTo 47 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit47Str) 491 ∧ GoldbachResidueCoverings.StrictCoversUpTo 53 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit53Str) 607) ∧ (GoldbachResidueCoverings.leastUncoveredStrict 41 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit41Str) = 331 ∧ GoldbachResidueCoverings.leastUncoveredStrict 43 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit43Str) = 419 ∧ GoldbachResidueCoverings.leastUncoveredStrict 47 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit47Str) = 499 ∧ GoldbachResidueCoverings.leastUncoveredStrict 53 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit53Str) = 613) ∧ (∀ (a : ℕ → ℕ), ¬GoldbachResidueCoverings.RelaxedCoversUpTo 41 a 331) ∧ (∀ (a : ℕ → ℕ), ¬GoldbachResidueCoverings.RelaxedCoversUpTo 43 a 419) ∧ (∀ (a : ℕ → ℕ), ¬GoldbachResidueCoverings.RelaxedCoversUpTo 47 a 499) ∧ ∀ (a : ℕ → ℕ), ¬GoldbachResidueCoverings.RelaxedCoversUpTo 53 a 613",
+      "statement_sha256": "c486c50e11cdd8726b74c4b3d2096ddd89dc308cdcbf06a5fe83efb12446e5e5"
+    },
+    {
+      "name": "GoldbachResidueCoverings.proposition1_small_values",
+      "statement": "GoldbachResidueCoverings.zStar 3 = 3 ∧ GoldbachResidueCoverings.ZStrict 3 = 0 ∧ GoldbachResidueCoverings.zStar 5 = 5 ∧ GoldbachResidueCoverings.ZStrict 5 = 5 ∧ GoldbachResidueCoverings.zStar 7 = 17 ∧ GoldbachResidueCoverings.ZStrict 7 = 11 ∧ GoldbachResidueCoverings.zStar 11 = 29 ∧ GoldbachResidueCoverings.ZStrict 11 = 29 ∧ GoldbachResidueCoverings.zStar 13 = 41 ∧ GoldbachResidueCoverings.ZStrict 13 = 41 ∧ GoldbachResidueCoverings.zStar 17 = 61 ∧ GoldbachResidueCoverings.ZStrict 17 = 61 ∧ GoldbachResidueCoverings.zStar 19 = 101 ∧ GoldbachResidueCoverings.ZStrict 19 = 101 ∧ GoldbachResidueCoverings.zStar 29 = 179 ∧ GoldbachResidueCoverings.ZStrict 29 = 179 ∧ GoldbachResidueCoverings.zStar 37 = 269 ∧ GoldbachResidueCoverings.ZStrict 37 = 269",
+      "statement_sha256": "05fe038d0d4f7412280f1d731748cdf5cdd8dc02d698ca58e7036fdad1d63bf8"
+    },
+    {
+      "name": "GoldbachResidueCoverings.theorem1_exact_values",
+      "statement": "GoldbachResidueCoverings.zStar 41 = 317 ∧ GoldbachResidueCoverings.ZStrict 41 = 317 ∧ GoldbachResidueCoverings.zStar 43 = 409 ∧ GoldbachResidueCoverings.ZStrict 43 = 409 ∧ GoldbachResidueCoverings.zStar 47 = 491 ∧ GoldbachResidueCoverings.ZStrict 47 = 491 ∧ GoldbachResidueCoverings.zStar 53 = 607 ∧ GoldbachResidueCoverings.ZStrict 53 = 607",
+      "statement_sha256": "20ba1273b87cd3be295bdb73e3eb3b6ab331fb19782d81dc630fc1d8a6961dce"
+    },
+    {
+      "name": "GoldbachResidueCoverings.worked_example_y3",
+      "statement": "GoldbachResidueCoverings.primorial 3 = 6 ∧ 12 % 2 = 0 ∧ 12 % 3 = 0 ∧ GoldbachResidueCoverings.IsComposite (12 - 3)",
+      "statement_sha256": "a56a5cb2b2bf3d544785992655ef40317d2bc3a7cc45cf35cb7e67ce7978fe49"
+    },
+    {
+      "name": "GoldbachResidueCoverings.worked_example_y41_relaxed_vs_strict",
+      "statement": "GoldbachResidueCoverings.relaxedReach 41 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit41Rel) = 317 ∧ GoldbachResidueCoverings.strictReach 41 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit41Rel) = 31 ∧ GoldbachResidueCoverings.strictReach 41 (GoldbachResidueCoverings.Cert.evalVec GoldbachResidueCoverings.wit41Str) = 317",
+      "statement_sha256": "fccb33050e06c508327c81ea8fbf8e735d4166d5d25cff26dd4140dcf44c495c"
+    },
+    {
+      "name": "GoldbachResidueCoverings.worked_example_y7_goldbach_98",
+      "statement": "∃ (hgb : GoldbachResidueCoverings.HasGoldbachRep 98), GoldbachResidueCoverings.leastGoldbachPrime 98 hgb = 19",
+      "statement_sha256": "a8df62933e5b8b3567f4be41da3ad286e58db62ad90596f612ed7b3ea30a7cb3"
+    },
+    {
+      "name": "GoldbachResidueCoverings.zStar_plateau_identities",
+      "statement": "GoldbachResidueCoverings.zStar 20 = GoldbachResidueCoverings.zStar 19 ∧ GoldbachResidueCoverings.zStar 30 = GoldbachResidueCoverings.zStar 29 ∧ GoldbachResidueCoverings.zStar 40 = GoldbachResidueCoverings.zStar 37",
+      "statement_sha256": "6e40383ed6034e5f684625e0a2f7f26fa5cd1a98897b92ef7ab9c58ccb68b6ed"
+    }
+  ]
+}

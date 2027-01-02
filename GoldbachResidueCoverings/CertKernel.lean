@@ -553,8 +553,8 @@ theorem checkWitness_sound {strict : Bool} {qa : List (Nat × Nat)} :
     · exact (witnessCovers_eq_true strict p).mp hchk.1
     · exact checkWitness_sound hchk.2 p htail
 
-/-- Pure-kernel deterministic witness lookup: `evalVec qa q` returns the assigned `a` if `(q, a) ∈ qa`,
-else `0`. -/
+/-- Pure-kernel deterministic witness lookup: `evalVec qa q` returns the second component of the
+first pair with first component `q`, or `0` if there is no match. -/
 def evalVec (qa : List (Nat × Nat)) (q : Nat) : Nat :=
   qa.foldr (fun x acc => if Nat.beq x.1 q then x.2 else acc) 0
 

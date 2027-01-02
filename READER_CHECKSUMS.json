@@ -6,8 +6,8 @@
       "path": ".zenodo.json",
       "source_sha256": "8669ae46a1ed53588e8994bf2d5ef40cab044061584861e7f1b4cfe19f95e3e0",
       "source_lines": 60,
-      "reader_sha256": "3f6737d28bd2b31983089550a95260da380a4ad437ceb1e6a008f9c4b69bc862",
-      "reader_lines": 90,
+      "reader_sha256": "c0e16d2354adb636ff415b856d2037d070d40b1fc0786a9e5720ecfb93415c13",
+      "reader_lines": 95,
       "summary": "standalone reader metadata export"
     },
     {
@@ -177,12 +177,12 @@
     },
     {
       "path": "GoldbachResidueCoverings/CertKernel.lean",
-      "source_sha256": "5e47ede62e7ac6a1edc4790856a4cff86d3f234fc891ef15db396c88cb401119",
+      "source_sha256": "fbb90d6d33ff13c02174933db47988147cdbe73a98cd47637df25972ce59f407",
       "source_lines": 586,
-      "reader_sha256": "5e47ede62e7ac6a1edc4790856a4cff86d3f234fc891ef15db396c88cb401119",
+      "reader_sha256": "fbb90d6d33ff13c02174933db47988147cdbe73a98cd47637df25972ce59f407",
       "reader_lines": 586,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "5b497b84b0bd5e3dd873cda23646d5ebe0576cf3b8a596879fc6372e482081ed",
+      "dossier_sha256": "5e47ede62e7ac6a1edc4790856a4cff86d3f234fc891ef15db396c88cb401119",
       "dossier_code_sha256": "33ab57b55015ad6cabca47a2371cd3615be2bbdb9331b62d95411feb60c85c39",
       "dossier_doc_slots": [
         [
@@ -320,6 +320,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "5e47ede62e7ac6a1edc4790856a4cff86d3f234fc891ef15db396c88cb401119",
+        "5b497b84b0bd5e3dd873cda23646d5ebe0576cf3b8a596879fc6372e482081ed"
       ]
     },
     {
@@ -557,18 +561,26 @@
       ]
     },
     {
+      "path": "GoldbachResidueCoverings/fidelity-packet-record.json",
+      "source_sha256": "9e0c3655a3774c914207f0a382f16a188db879f6ee632b4c1ecb7a79f08c8e30",
+      "source_lines": 211,
+      "reader_sha256": "d0436a54a95ab8839a2e6efa872710edce866f9f6418ce547d47e734d106706a",
+      "reader_lines": 206,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "GoldbachResidueCoverings/fidelity.json",
       "source_sha256": "73333ec89857b9f8c8cd2199d8a0df3cb9355af20e8644851964f252f0508f45",
       "source_lines": 339,
-      "reader_sha256": "f0bd3739e487e6d14be14c94aa1033bb7945cc574ce0986fd44bddfca5ad53fe",
+      "reader_sha256": "115ef817088a660bff85861d4035e93666e367e68d488e23c30833e56d14c8cf",
       "reader_lines": 322,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "GoldbachResidueCoverings/receipt.json",
-      "source_sha256": "f824954b0808ca3f66f1c2b724f3b1ee1c785068a9b65de5d6a5a43111a98608",
-      "source_lines": 3830,
-      "reader_sha256": "b3b831a7444144914b691c10e2956cf8831f02d28b9532bf00a5af93bc8a60be",
+      "source_sha256": "7a764aa6258525048ef076a55af95cbebc4c8b930c941c6200a9924d595a3c5d",
+      "source_lines": 3828,
+      "reader_sha256": "5bf019a2870614573f4bd893c9fca1c2ca53347f245ed71cef1f9782b8f15dc6",
       "reader_lines": 3492,
       "summary": "standalone reader metadata export"
     },
@@ -576,7 +588,7 @@
       "path": "README.md",
       "source_sha256": "3569f75a4a1fec437effca9e569c7788f89fff1937b6a1f657e7c4d8ed17d53a",
       "source_lines": 41,
-      "reader_sha256": "21fd0ea8ad5048e389bd4b6b49cf1498379d7047128921b0a9a5a78db2da23df",
+      "reader_sha256": "63f98e0684b312d5b8a23410d090452dc774511f0c43390f45f7259b811003b8",
       "reader_lines": 43,
       "summary": "reader checksum note added"
     },
@@ -584,8 +596,8 @@
       "path": "formalization.yaml",
       "source_sha256": "6e33d5eb953b09bf759580878a40183bd8070abf2e2bc744aa401b81d88e0251",
       "source_lines": 287,
-      "reader_sha256": "4eb77fd73989dd348285d32e2d34e5b2033c583362549d39dc164a3ba508f845",
-      "reader_lines": 282,
+      "reader_sha256": "e720f3b712b1440ea83a41e0a13f34fdc4d4050a0701f812c528a52e5918c3d0",
+      "reader_lines": 283,
       "summary": "standalone reader metadata export"
     }
   ]

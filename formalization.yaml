@@ -31,9 +31,9 @@ sources:
   - title: "Goldbach: exact residue coverings for moduli up to 53"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/goldbach-residue-coverings"
+    id: "https://doi.org/10.5281/zenodo.25891018"
     type: paper
-    location: "https://mathdiscoveries.org/results/goldbach-residue-coverings"
+    location: "https://doi.org/10.5281/zenodo.25891018"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -45,6 +45,7 @@ sources:
       unconditionally in pure-kernel Lean 4 (168 audited declarations in
       GoldbachResidueCoverings.VerifyDraft2, 18 compared theorems). Generated and checked by AI systems. No human mathematician has yet
       refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/goldbach-residue-coverings.
   - title: "Divisibility in paired progressions, Goldbach's conjecture, and the infinitude of prime pairs"
     authors:
       - "Mario Ziller"

@@ -37,8 +37,8 @@ Mathlib, zero `sorry`, zero `native_decide`, standard axioms only).
 
 namespace GoldbachResidueCoverings.Cert
 
-/-- Pure-kernel deterministic witness lookup: `evalVec qa q` returns the assigned `a` if
-`(q, a) ∈ qa`, else `0`. -/
+/-- Pure-kernel deterministic witness lookup: `evalVec qa q` returns the second component of the
+first pair with first component `q`, or `0` if there is no match. -/
 def evalVec (qa : List (Nat × Nat)) (q : Nat) : Nat :=
   qa.foldr (fun x acc => if Nat.beq x.1 q then x.2 else acc) 0
 
