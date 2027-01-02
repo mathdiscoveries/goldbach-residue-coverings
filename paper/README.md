@@ -14,8 +14,8 @@ The timed programs ran in a fresh copy without their recorded output. They ended
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2027-01-02-v13 of the paper.
-<!-- edition folder 2027-01-02-v13 -->
+These files belong to the edition 2027-01-02-v14 of the paper.
+<!-- edition folder 2027-01-02-v14 -->
 
 ## Checksums
 
