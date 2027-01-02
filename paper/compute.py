@@ -19,7 +19,8 @@ computed:
 Single-threaded and deterministic; no wall-clock timings are recorded.
 The values h(Q(y)), h_2(n) and the least-Goldbach-prime records are cited
 inputs (OEIS A048670, A288815, A025018/A025019), stored below as literals
-and not computed here; those the manuscript prints pass through numbers.json;
+and not computed here; those printed in Table 3 and the text of Section 4
+pass through numbers.json (Figure 2's plotting script holds its own copy);
 the node counts of the Lean certificates (69, 71, 81, 85, 111) are counted
 in the certificate modules, which this script does not read.
 """

@@ -4,7 +4,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact computation for goldbach-residue-coverings. | Sections 1, 3, 4, 7 | 22 s |
+| `paper/compute.py` | Hermetic exact computation for goldbach-residue-coverings. | Sections 1, 3, 4, 7 | 27 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## How to run
@@ -14,8 +14,8 @@ The timed programs ran in a fresh copy without their recorded output. They ended
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2027-01-01-v11 of the paper.
-<!-- edition folder 2027-01-01-v11 -->
+These files belong to the edition 2027-01-02-v12 of the paper.
+<!-- edition folder 2027-01-02-v12 -->
 
 ## Checksums
 
