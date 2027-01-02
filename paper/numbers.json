@@ -715,7 +715,7 @@
     "h2_ratio_max": {
       "auxiliary": false,
       "key": "h2_ratio_max",
-      "note": "max h_2/z* over 13 <= y <= 53",
+      "note": "max h_2/z*, Table 3 rows 13 <= y <= 53",
       "ratio": null,
       "raw": "3.7",
       "tex": "3.7",
@@ -724,7 +724,7 @@
     "h2_ratio_min": {
       "auxiliary": false,
       "key": "h2_ratio_min",
-      "note": "min h_2/z* over 13 <= y <= 53",
+      "note": "min h_2/z*, Table 3 rows 13 <= y <= 53",
       "ratio": null,
       "raw": "2.3",
       "tex": "2.3",

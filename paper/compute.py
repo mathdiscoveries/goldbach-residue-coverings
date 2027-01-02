@@ -1,4 +1,4 @@
-"""Hermetic exact computation for goldbach-residue-coverings, Draft 4.
+"""Hermetic exact computation for goldbach-residue-coverings.
 
 Checks the supplied covering witnesses and computes, from the definitions
 of Section 2, the values of Sections 2 and 4 that the manuscript marks as
@@ -18,7 +18,8 @@ computed:
 
 Single-threaded and deterministic; no wall-clock timings are recorded.
 The values h(Q(y)), h_2(n) and the least-Goldbach-prime records are cited
-inputs (OEIS A048670, A288815, A025018/A025019), not computed here, and
+inputs (OEIS A048670, A288815, A025018/A025019), stored below as literals
+and not computed here; those the manuscript prints pass through numbers.json;
 the node counts of the Lean certificates (69, 71, 81, 85, 111) are counted
 in the certificate modules, which this script does not read.
 """
@@ -540,9 +541,9 @@ def main():
     e.emit_table('tab_summary', '\n'.join(t3))
     e.emit('n_summary_rows', len(t3), note='rows of Table 3')
     e.emit('h2_ratio_min', round(min(h2_ratios), 1), fmt='.1f',
-           note='min h_2/z* over 13 <= y <= 53')
+           note='min h_2/z*, Table 3 rows 13 <= y <= 53')
     e.emit('h2_ratio_max', round(max(h2_ratios), 1), fmt='.1f',
-           note='max h_2/z* over 13 <= y <= 53')
+           note='max h_2/z*, Table 3 rows 13 <= y <= 53')
     e.emit('ratio_lny_first', round(lny_ratios[0], 3), fmt='.3f',
            note='z*/(y ln y) at y = 5')
     e.emit('ratio_lny_last', round(lny_ratios[-1], 3), fmt='.3f',
